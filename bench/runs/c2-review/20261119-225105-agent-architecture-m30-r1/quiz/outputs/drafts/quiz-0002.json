@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant is given a goal and three tools: check_calendar, search_manuals and book_machine. On each turn the model reads everything so far and either requests the tool it judges should come next or writes the final answer. The surrounding code only runs the requested tool and returns the result. Who owns the control flow, meaning who decides what happens next?",
+      "options": [
+        {"id": "a", "text": "The code, since it executes every tool and so determines what actually happens."},
+        {"id": "b", "text": "The model. It picks each next action, and the code merely carries it out."},
+        {"id": "c", "text": "The tools, since each result narrows which action can sensibly come next."},
+        {"id": "d", "text": "The prompt's author, because the instructions were fixed before the run began."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate's script answers every student question the same way: the code calls search_manuals(question), then calls check_calendar(machine, date), then makes one model call that writes the answer from both results. The teammate says: \"It uses tools, so it's an agent.\" Is that right?",
+      "options": [
+        {"id": "a", "text": "Yes. Calling tools is the defining feature of an agent, and this script calls two of them."},
+        {"id": "b", "text": "Yes. Two tool calls plus a model call make three steps, and anything with several steps counts as an agent."},
+        {"id": "c", "text": "Model size settles it: a large model makes this an agent, and a small one makes it a workflow."},
+        {"id": "d", "text": "No. Tools are used, but the program's own code picks which run and when, so the model is not steering. It is a workflow."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking the assistant makes follows the same steps: check the machine is free, check the student's training record, create the booking, send a confirmation. The team's sponsor gave a small model budget. For this part, which design is better on cost and predictability?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow: the steps never vary, so code can run them in sequence and skip the model's extra decision calls."},
+        {"id": "b", "text": "An agent: booking changes real data, so a model that reviews each action before committing it is safer."},
+        {"id": "c", "text": "An agent: four tools are involved, and calling tools is the job agents exist to do."},
+        {"id": "d", "text": "A fixed workflow: workflows cannot call tools, which keeps the booking tools out of the model's hands."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant has two jobs. Job A: every night, send each student whose booking is tomorrow a reminder with the machine, time and safety rules, always built the same way. Job B: when a student describes a part they want to make, work out which machines, training and time slots it will need, using as many manual searches and calendar checks as turn out to be necessary. In one or two sentences, which job should be a fixed workflow, which an agent, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: \"My 3D prints keep warping at the corners. What should I change?\" Answering well may take one manual search or several, on different pages, plus a question back to the student, and nobody can say in advance which. Which design fits this request best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow with many branches prepared in advance; given enough branches, a script can cover whatever students ask."},
+        {"id": "b", "text": "An agent, because agents give more accurate answers than workflows and so suit every student question."},
+        {"id": "c", "text": "An agent: each result shows what to look at next, so the model has to pick the following step, which code written earlier can't."},
+        {"id": "d", "text": "A fixed workflow, because a system students depend on should keep the model from choosing its own actions."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Assume every model call costs $0.01, whatever its input. Workflow version: the code runs search_manuals and check_calendar, then makes one model call that writes the answer. Agent version: each model call either requests exactly one tool or writes the final answer, and on a typical question it requests search_manuals three times and check_calendar once, then writes the answer. Tool runs cost nothing. For 1,000 typical questions, how many more dollars does the agent version cost than the workflow version?",
+      "unit": "dollars"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 18620,
+  "stop_reason": "end_turn",
+  "session_id": "b966bb27-58f1-41bd-93bb-d9ccdc765215",
+  "total_cost_usd": 0.08914830000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15460,
+    "cache_read_input_tokens": 81823,
+    "output_tokens": 1911,
+    "output_tokens_details": {
+      "thinking_tokens": 804
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15460,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 555,
+        "cache_read_input_tokens": 25396,
+        "cache_creation_input_tokens": 1075,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1075
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1911,
+      "cacheReadInputTokens": 81823,
+      "cacheCreationInputTokens": 15460,
+      "webSearchRequests": 0,
+      "costUSD": 0.08914830000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 804,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15460,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of the model as a person locked in a windowless room. They can't leave, can't use a phone, and can't see the outside world. The only things in the room are a pad of paper, a slot in the door, and a menu on the wall listing the errands someone outside will run: \"check calendar (needs: machine, date)\", \"book slot (needs: machine, time, student)\".\n\nTool calling works like this. The person can't check the calendar themselves. They write a note: \"check calendar, laser cutter, Friday,\" and push it through the slot. A runner outside, which is your program, reads the note and does the errand. The runner slides back a note with the result, such as \"booked 2–4pm, free after 4\". The person reads it and then writes the final answer, or sends another errand note.\n\nHere is that in the makerspace assistant. A student asks, \"Can I use the laser cutter Friday afternoon?\" The person in the room writes a calendar-check note. The runner looks it up and returns the free slots. The person then writes, \"Yes, 4pm is open. Want me to book it?\"\n\nThree points matter:\n- The person only asks. The runner does the work, so the model never touches the calendar.\n- The person can only ask for errands on the menu. That is why a clear tool description matters: it is the only thing they know about the errand.\n- Each time the runner returns, the person is effectively a fresh reader. The whole pile of notes so far is handed over again, and that re-sending is where your cost comes from.\n\nThe analogy breaks down in one place. A real person in a room would remember the earlier notes. The model remembers nothing between steps, so your program must hand it the full pile each time.\n\nQuestion: if the runner misreads a note and checks Thursday, who made the mistake, the person or the runner? Why?",
+  "ttft_ms": 1509,
+  "type": "result",
+  "duration_ms": 18767,
+  "uuid": "a7237c34-d73a-4dd5-816e-0d5844d72957",
+  "ttft_stream_ms": 1247,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 1247,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1911,
+      "cacheReadInputTokens": 81823,
+      "cacheCreationInputTokens": 15460,
+      "webSearchRequests": 0,
+      "costUSD": 0.08914830000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 804,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15460,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.915Z"
+}

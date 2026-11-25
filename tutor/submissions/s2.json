@@ -1,0 +1,11 @@
+{
+  "quiz": "0002",
+  "learner": "learner",
+  "answers": [
+    {"id": "q1", "response": "c"},
+    {"id": "q2", "response": "a workflow the operations are set while an agent decides what to do and in what order"},
+    {"id": "q3", "response": "b"},
+    {"id": "q4", "response": "d"},
+    {"id": "q5", "response": "webscrapping because it is able to adapt to issues as they arise without intervention"}
+  ]
+}

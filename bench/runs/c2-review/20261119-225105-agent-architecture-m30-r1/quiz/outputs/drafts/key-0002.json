@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model owns the control flow: it chooses each next action and the code only carries it out. Choosing the code because it executes tools (a, M13) confuses running a step with deciding it. Tool results are information the model uses, not a controller (c, M7). The prompt (d, M14) sets goals and rules, but here the model still judges each next step.",
+      "distractors": {"a": "M13", "c": "M7", "d": "M14"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "What separates the two is who picks the next step, not whether tools are used. Here the code always runs the same two tools in the same order, so it is a workflow that uses tools. Saying tool use makes an agent (a) is M8, and saying several steps make an agent (b) is M15. Model size (c) has no bearing on who owns the control flow.",
+      "distractors": {"a": "M8", "b": "M15"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are known and never change, a fixed workflow is the better choice: code runs them directly, so there are fewer model calls, lower cost and the same steps every run. An agent for safety (b) is M9, the belief that agents are the safer or more capable default, and an agent because tools are involved (c) is M8. Workflows can call tools (d, M10), so that reason is false.",
+      "distractors": {"b": "M9", "c": "M8", "d": "M10"}
+    },
+    {
+      "id": "q4",
+      "answer": "A is the workflow, since its steps are the same every night and code can run them; B is the agent, since the steps depend on what each result shows, so the model must choose them.",
+      "accepted": [
+        "Job A should be a fixed workflow because the steps are known in advance; Job B should be an agent because the number and kind of steps cannot be known ahead.",
+        "A workflow, B agent: A has a predictable path code can follow, while B needs the model to decide its next step from earlier results."
+      ],
+      "rationale": "Full credit assigns A to a workflow and B to an agent and gives the reason in terms of whether the steps are known in advance (who needs to decide the next step). Right assignment with no reason, or a reason that is only about cost or tool use, is partial. Reversing them shows M9 (agent as the default for anything important) or confusion about who owns the control flow."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "When the number and kind of steps depend on what earlier results show, the path cannot be written in advance, so the model needs to choose each next action: that is the case for an agent. A script with enough branches (a) is M11 and cannot anticipate every path. Agents are not simply more accurate (b, M9), and refusing to let the model choose (d, M12) would rule out agents even where the steps really are open-ended.",
+      "distractors": {"a": "M11", "b": "M9", "d": "M12"}
+    },
+    {
+      "id": "q6",
+      "answer": 40,
+      "tolerance": 0.5,
+      "rationale": "The workflow makes 1 model call. The agent makes one call per tool request (3 + 1 = 4) plus one for the final answer: 5 calls. The difference is 4 calls per question, so 4 x 1,000 x $0.01 = $40. An answer of 10 or 50 gives the cost of a single version or per-question counts wrongly; 30 treats the workflow as two calls, forgetting that tool runs are done by the code and are not model calls."
+    }
+  ]
+}

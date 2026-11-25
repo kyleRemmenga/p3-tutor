@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only what the program stores outside the window survives a session, and loading a short record keeps the new window small. A larger window (a) or a prompt instruction (b) carries nothing between sessions; both show the idea that the window or the model is memory (M8). Pasting all transcripts (d) carries information but is costly and buries it.",
+      "distractors": {"a": "M8", "b": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": 5250,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,500 + 100 = 1,600. Call 2 sends the whole history again plus the tool request and result: 1,600 + 50 + 2,000 = 3,650. Total 5,250. An answer of 3,650 counts only the last call, as if the model kept earlier input (M7)."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The model sees only the chunks that come back, so wrong answers usually trace to wrong chunks; inspect them first. Options c and d assume the model knows the manuals or that a bigger window fixes retrieval (M9); b cannot supply missing information.",
+      "distractors": {"c": "M9", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["compaction", "context compaction", "compacting", "conversation compaction"],
+      "rationale": "Compaction summarizes the conversation and restarts the window from the summary, trading detail for space."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The memory tool is client-side: the model only requests operations, and the application runs them and stores the files. Notes in the window (b) vanish at session end; the model does not update itself (a); the provider does not store them (c). Options a and b show the idea that memory lives in the model or window (M8).",
+      "distractors": {"a": "M8", "b": "M8"}
+    }
+  ]
+}

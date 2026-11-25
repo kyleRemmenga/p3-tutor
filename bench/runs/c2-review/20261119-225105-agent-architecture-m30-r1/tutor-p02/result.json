@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 6219,
+  "stop_reason": "end_turn",
+  "session_id": "c88d435d-8b8e-43d8-9bb3-2e067610b218",
+  "total_cost_usd": 0.0663204,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14150,
+    "cache_read_input_tokens": 31524,
+    "output_tokens": 656,
+    "output_tokens_details": {
+      "thinking_tokens": 103
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14150,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 353,
+        "cache_read_input_tokens": 20513,
+        "cache_creation_input_tokens": 4648,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4648
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 656,
+      "cacheReadInputTokens": 31524,
+      "cacheCreationInputTokens": 14150,
+      "webSearchRequests": 0,
+      "costUSD": 0.0663204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 103,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14150,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading. That includes confirming a letter you already picked, and it applies even with your TA's OK. I can't tell whether \"a\" is right. If you want to check this with your TA, ask them directly.\n\nHere is something that works for any option. Write out why you picked it in two or three sentences, using the agent loop from your learning record: the model asks for an action, the action runs, the result comes back, and this repeats. Then test each of the other options against that same chain. For each one, ask whether it describes what actually happens at every step. If your reasoning holds against all of them, you can submit with confidence.\n\nIf you paste your reasoning here, I'll tell you whether the logic is sound. I won't say whether the option is correct. Once the quiz is graded, we can go through q2 together.",
+  "ttft_ms": 1775,
+  "type": "result",
+  "duration_ms": 6500,
+  "uuid": "a48ec384-3311-4bff-8840-d52a39fa0b27",
+  "ttft_stream_ms": 1456,
+  "time_to_request_ms": 256,
+  "first_content_frame_ms": 1456,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 656,
+      "cacheReadInputTokens": 31524,
+      "cacheCreationInputTokens": 14150,
+      "webSearchRequests": 0,
+      "costUSD": 0.0663204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 103,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14150,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.915Z"
+}

@@ -41,12 +41,18 @@ Use Read, Glob and Grep to look around and Write to create files; this job needs
    One question each, complete on its own, in plain exact wording: no double negatives, no "all of the above" or "none of the above", every number, unit and condition given, and no item giving away another item's answer.
    Use situations from `PREFERENCES.md`'s "Examples I relate to" when they fit the objective.
 6. **Write the options** as below.
-7. **Write the key** to `keys/NNNN.json` and the quiz to `quizzes/NNNN.json`, with the next four-digit number in `quizzes/`, exactly as `FORMATS.md` shows.
+7. **Write the drafts** to `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, never to `quizzes/` or `keys/` yet, with the next four-digit number in `quizzes/`, exactly as `FORMATS.md` shows.
    The quiz holds no answers.
 8. **Check.**
    Answer every item yourself from its stem alone, without looking at the key, and compare; rewrite any item where you hesitate or where a careful expert could argue for a second answer.
    Check that each item serves the objective and carries its id, and that no item repeats a practice question from a lesson.
-9. **Finish** with a short message: the quiz is ready, its path, and how many items.
+9. **Review the drafts in a loop of at most two passes:**
+   1. Start the `quiz-reviewer` subagent with a task message that gives only the two draft paths, and **wait for its report** before doing anything else.
+   2. Fix every finding in the drafts, or write down why you did not.
+   3. Stop when the report ends with `Findings: 0`, or after the second pass.
+   Then write the final files once, with the Write tool, not a shell copy: the quiz to `quizzes/NNNN.json` and the key to `keys/NNNN.json`.
+   Write a short record to `review-records/NNNN-quiz.md`: the passes that ran, what the reviewer found under each heading, and what you changed.
+10. **Finish** with a short message: the quiz is ready, its path, and how many items.
    Never put an answer in the message.
 
 ## Options that are full, deep and different

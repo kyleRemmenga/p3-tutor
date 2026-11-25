@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student ends a chat with your assistant on Tuesday. On Wednesday she opens a new chat, and you want the assistant to know her usual machine. Which design does this reliably?",
+      "options": [
+        {"id": "a", "text": "Choose a model with a larger window, so Tuesday's chat is still in it"},
+        {"id": "b", "text": "Tell the model in the prompt to remember each student between chats"},
+        {"id": "c", "text": "Save a short record when a chat ends, and load it when one starts"},
+        {"id": "d", "text": "Paste every student's old transcripts into the system prompt each time"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request, the system prompt and tool definitions total 1,500 tokens and the student's question is 100 tokens. The model's first call ends with a 50-token tool request. The tool result is 2,000 tokens. A second model call then writes the answer. Counting only input tokens, how many are sent across the two calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students say your assistant sometimes gives band saw instructions that are wrong, but the model itself is fine. The assistant finds manual pages through a search tool. What is the most useful first check?",
+      "options": [
+        {"id": "a", "text": "Read which chunks the search returned for those questions"},
+        {"id": "b", "text": "Rewrite the system prompt to tell the model to be accurate"},
+        {"id": "c", "text": "Move to a model with a longer context window"},
+        {"id": "d", "text": "Add a note in memory telling the model it read every manual"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What is the name for summarizing a long conversation that is nearing the context limit, then starting a new window from that summary?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You add a file-based memory tool to the assistant. When the model asks it to create a file of notes, where are those notes actually stored?",
+      "options": [
+        {"id": "a", "text": "Inside the model, which updates itself with the new notes"},
+        {"id": "b", "text": "Only in the context window, until the session ends"},
+        {"id": "c", "text": "On the model provider's servers, tied to the student"},
+        {"id": "d", "text": "In storage your own application runs and controls"}
+      ]
+    }
+  ]
+}

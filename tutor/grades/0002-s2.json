@@ -1,0 +1,37 @@
+{
+  "quiz": "0002",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The code fixes the order, so it is a workflow, even though it uses a model and a tool. The test is who picks the next step."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Fixed operations versus the model deciding what to do and in what order is the whole distinction."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Independent checks that need to finish quickly are the case for parallelization: run them at once and combine the results in code."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Known, fixed steps call for the simplest solution, a single call or a workflow. An agent would add cost and latency with nothing gained."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and your reason is the right one: an agent adapts when the steps cannot be predicted. One precision: scraping one site with a stable layout is a fixed sequence and a workflow. It becomes agent territory when pages vary or break and the next step depends on what turns up."
+    }
+  ],
+  "summary": "5 of 5. You can tell a workflow from an agent by who picks the next step, match a pattern to a task, and you know to start with the simplest solution. Next, test the boundary: take a task you might build and decide whether you can write its steps down. If you can, it is a workflow."
+}

@@ -114,10 +114,21 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+   Write the plan, with the sections, their word budgets, the worked example and the ideas a picture should show, to `drafts/plan-NNNN.md`.
+4. **Design the figures:** start the `visual-designer` subagent with a task message that gives only the plan's path and the lesson id, and wait for it.
+   It writes `drafts/figures-NNNN.html`; read it before you write the lesson.
+5. **Write the lesson draft** to `drafts/lesson-NNNN-<slug>.html`, never to `lessons/` yet, following `FORMATS.md` and the template: beautiful and self-contained, with the designer's figures embedded as they are (change one only to fix a wording slip against the text), worked examples, practice with immediate feedback, and citations.
+   Then **add the recaps:** start the `summary-writer` subagent with a task message that gives only the draft's path and the lesson id, wait for it, and put each recap at the end of its section and the closing summary in place of the draft's own summary.
+   Then **review it in a loop of at most two passes**:
+   1. Start the `lesson-reviewer` subagent with a task message that gives only the draft's path, and **wait for its report** before doing anything else.
+   2. Fix every finding in the draft, or write down why you did not.
+      Where a finding conflicts with the template or `references/LESSONS.md`, the finding wins: it comes from this learner's own review.
+   3. Stop when the report ends with `Findings: 0`, or after the second pass.
+   Then write the final lesson once to `lessons/NNNN-<slug>.html`, with the Write tool, not a shell copy.
+   Write a short record to `review-records/NNNN-lesson.md`: the passes that ran, what the reviewer found under each heading, and what you changed.
+6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz

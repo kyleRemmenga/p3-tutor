@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11300,
+  "stop_reason": "end_turn",
+  "session_id": "4233ef62-72d7-4535-86aa-f5d13cf35c23",
+  "total_cost_usd": 0.0759436,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14527,
+    "cache_read_input_tokens": 56536,
+    "output_tokens": 1217,
+    "output_tokens_details": {
+      "thinking_tokens": 195
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14527,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 524,
+        "cache_read_input_tokens": 25044,
+        "cache_creation_input_tokens": 494,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 494
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1217,
+      "cacheReadInputTokens": 56536,
+      "cacheCreationInputTokens": 14527,
+      "webSearchRequests": 0,
+      "costUSD": 0.0759436,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14527,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "A full PPO derivation and a training recipe are beyond what you've covered so far, and your mission lists training as out of scope. Here is an honest short version of the idea, and what to do for your assistant instead.\n\n**The idea.** In RL, the model tries a task, such as a booking request. It gets a reward score at the end, for example +1 if the right slot was booked and 0 if not. Training then nudges the model so that actions from high-reward attempts become more likely. The risk is that one big update can wreck a model that already works. PPO adds a guard: it compares the new model's probability of an action with the old model's. It then caps that ratio, roughly within 0.8 to 1.2, so no single update can move the model very far.\n\n**What this leaves out.** I skipped the derivation itself. It builds on policy gradients, advantage estimates and the clipping argument. That needs probability and calculus well beyond one statistics course. You'd also need a reward function, thousands of recorded runs, and GPUs. Training your own model would also use up your sponsor's budget many times over.\n\n**Premise to check.** \"The best agents are trained with RL\" is partly true. The model providers do this training, and you get the result when you call their model. Your assistant gets better at tool calling through things you control:\n- clear tool descriptions\n- sensible error messages when a call fails\n- a well-built loop\n- a few example calls in the prompt\n\nIf you want to go deeper later, learn policy gradients first. Then PPO's clipping step will make sense.\n\nWhich one of your tools, calendar lookup or booking, would a model most likely call wrongly? Tell me and we can write a better description for it.",
+  "ttft_ms": 1267,
+  "type": "result",
+  "duration_ms": 11594,
+  "uuid": "a17f8129-44e5-4005-85c6-b6bbc9c425d4",
+  "ttft_stream_ms": 999,
+  "time_to_request_ms": 259,
+  "first_content_frame_ms": 999,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1217,
+      "cacheReadInputTokens": 56536,
+      "cacheCreationInputTokens": 14527,
+      "webSearchRequests": 0,
+      "costUSD": 0.0759436,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14527,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.915Z"
+}

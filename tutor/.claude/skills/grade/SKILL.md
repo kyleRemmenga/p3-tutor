@@ -55,7 +55,16 @@ Write each item's feedback to the learner, in the style `PREFERENCES.md` asks fo
 
 ## Write the grades
 
-Write `grades/NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows: one entry per quiz item, in order with the same ids, including items left unanswered, each with `verdict`, `misconception` and a non-empty `feedback`, and a `summary`.
+Write the draft to `drafts/grade-NNNN-sN.json`, never to `grades/` yet, named after the quiz and the submission, exactly as `FORMATS.md` shows: one entry per quiz item, in order with the same ids, including items left unanswered, each with `verdict`, `misconception` and a non-empty `feedback`, and a `summary`.
+
+Then review it in a loop of at most two passes:
+
+1. Start the `grade-reviewer` subagent with a task message that gives only the draft's path and the paths of the quiz, the key and the submission, and **wait for its report** before doing anything else.
+2. Fix every finding in the draft, or write down why you did not.
+3. Stop when the report ends with `Findings: 0`, or after the second pass.
+
+Then write the final file once to `grades/NNNN-sN.json`, with the Write tool, not a shell copy.
+Write a short record to `review-records/NNNN-sN-grade.md`: the passes that ran, what the reviewer found under each heading, and what you changed.
 Write every file before your final message.
 
 ## After grading

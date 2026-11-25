@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="15">
+  <meta name="p3-objective" content="O2">
+  <title>Workflows versus agents: who decides the next step?</title>
+  <style>
+    :root {
+      --bg: #fbfcfe; --text: #14181f; --muted: #5a6472; --rule: #dde3ec; --accent: #1d5fd1; --accent-soft: #e8f0fd;
+      --warn: #8c2f39; --warn-soft: #f9eaec; --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #eef2f7;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #12151a; --text: #e6eaf0; --muted: #98a3b3; --rule: #2b323d; --accent: #7fb0ff; --accent-soft: #1a2536;
+        --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #1b2029; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    main p, main li, main aside, main details, .box, .check, header, nav.toc { max-width: 40rem; }
+    .tablewrap { overflow-x: auto; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); } .mission .label { color: var(--accent); }
+    .misconception { background: var(--accent-soft); border-left: 4px solid var(--warn); } .misconception .label { color: var(--warn); }
+    .worked, .summary { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    figure { margin: 2rem 0; max-width: 44rem; } figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; } pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); } .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); border-width: 2px; }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; } .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; } summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --accent-soft:#f2f2f2; --warn:#000; --warn-soft:#f2f2f2; --ok:#000; --ok-soft:#fff; --code-bg:#f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 2 &middot; 15 minutes</div>
+    <h1>Workflows versus agents: who decides the next step?</h1>
+    <p class="lead">By the end of this lesson you can look at an LLM system, say whether it is a workflow or an agent, and pick which one a task needs.</p>
+    <div class="meta">
+      <span>Objective O2: workflows versus agents</span>
+      <span>About 15 minutes</span>
+      <span>Builds on <a href="0001-the-agent-loop.html">The agent loop</a></span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>No mission is set yet; tell me why you are learning this and I will tie lessons to it. For now: this lesson uses AI engineering examples, and the first design decision in any LLM application is how much control the model gets.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#idea">The idea: who holds control</a></li>
+      <li><a href="#patterns">Five workflow patterns</a></li>
+      <li><a href="#choosing">Choosing: start simple</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From <a href="0001-the-agent-loop.html">lesson 1</a>: in the agent loop, what ends the loop, and who decides that?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The loop ends when a reply has a <code>stop_reason</code> other than <code>tool_use</code>, usually <code>end_turn</code>. The model chooses when to stop, within the iteration cap your code enforces (lesson 1). </p>
+      </details>
+    </div>
+  </section>
+
+  <section id="idea">
+    <h2>The idea: who holds control <span class="section-time">5 min</span></h2>
+    <p>People call almost any LLM application an "agent", which hides a real design choice. Anthropic's engineering team separates two kinds of LLM system. In a <dfn>workflow</dfn>, "LLMs and tools are orchestrated through predefined code paths." In an <dfn>agent</dfn>, "LLMs dynamically direct their own processes and tool usage" (<a href="https://anthropic.com/engineering/building-effective-agents">Building effective agents</a>).</p>
+    <p>What separates them: who decides the next step. In a workflow, your code does. You wrote the order in advance: step one, then step two, then step three, whatever the model says in between. In an agent, the model does. It looks at the situation, picks a tool or decides it is done, and your code just runs the loop from lesson 1.</p>
+    <p>Everyday version: a recipe versus a chef. A recipe is a workflow. Anyone can follow it, and the result is predictable because the steps are fixed. A chef told to "make dinner with what is in the fridge" is an agent. They look, decide, try something, adjust, and stop when dinner is ready. You get flexibility, and you give up knowing in advance what happens or how long it takes.</p>
+    <p>Mapping it back: the recipe's fixed step list is your predefined code path, and following it is the workflow running. The chef's "look, decide, adjust" is the model choosing a tool or finishing on each lap of the loop from lesson 1, and "dinner is ready" is the model's <code>end_turn</code>.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A workflow runs four fixed steps in order; an agent loops between the model and a tool until the model chooses to finish.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="26">Workflow: your code fixes the order</text>
+          <text x="20" y="136">Agent: the model picks each step</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="40" width="120" height="50" rx="8"/>
+          <rect x="180" y="40" width="120" height="50" rx="8"/>
+          <rect x="340" y="40" width="120" height="50" rx="8"/>
+          <rect x="500" y="40" width="120" height="50" rx="8"/>
+          <line x1="140" y1="65" x2="176" y2="65" marker-end="url(#arrow1)"/>
+          <line x1="300" y1="65" x2="336" y2="65" marker-end="url(#arrow1)"/>
+          <line x1="460" y1="65" x2="496" y2="65" marker-end="url(#arrow1)"/>
+          <rect x="20" y="160" width="100" height="50" rx="8"/>
+          <rect x="190" y="160" width="140" height="50" rx="8" style="stroke: var(--accent)"/>
+          <rect x="420" y="160" width="140" height="50" rx="8"/>
+          <line x1="190" y1="185" x2="124" y2="185" marker-end="url(#arrow1)"/>
+          <line x1="330" y1="174" x2="416" y2="174" marker-end="url(#arrow1)"/>
+          <line x1="420" y1="198" x2="334" y2="198" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="80" y="71">Classify</text>
+          <text x="240" y="71">Draft</text>
+          <text x="400" y="71">Check</text>
+          <text x="560" y="71">Send</text>
+          <text x="70" y="191">Finish</text>
+          <text x="260" y="191" style="fill: var(--accent)">Model</text>
+          <text x="490" y="191">Run tool</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Top: the path is drawn before any request arrives. Bottom: the model chooses between calling a tool and finishing, as in lesson 1; the number of laps is not known in advance.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"If it calls an LLM and uses tools, it is an agent." That is tempting because both kinds do. The test is who picks the next step. A script that always runs summarize, then translate, then post, uses an LLM and tools and is still a workflow, because the order never depends on what the model says.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your code takes a support email, calls the model to extract the order number, always looks that order up, then always calls the model to draft a reply. What is it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="It uses tools, but using tools does not make an agent. The model never chooses a step here.">An agent, since it calls a tool itself</button></li>
+        <li><button type="button" data-correct="true" data-why="Your code fixes the order of every step, and the model only fills in content within each one.">A workflow, since the code fixes each step</button></li>
+        <li><button type="button" data-correct="false" data-why="Two model calls do not make it an agent. Only the model choosing the next step does.">An agent, since it makes two model calls</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <h2>Five workflow patterns <span class="section-time">4 min</span></h2>
+    <p>Workflows are not one thing. The same article names five common shapes. Each fits a different kind of task (<a href="https://anthropic.com/engineering/building-effective-agents">Building effective agents</a>).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Pattern</th><th>What it does</th><th>Use it when</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Prompt chaining</td><td>Each model call processes the output of the previous one</td><td>The task splits cleanly into fixed subtasks</td><td>Write an outline, then write the post from it</td></tr>
+        <tr><td>Routing</td><td>Classifies an input and sends it to a specialized follow-up</td><td>Distinct categories are better handled separately</td><td>Send refund questions and bug reports to different prompts</td></tr>
+        <tr><td>Parallelization</td><td>Runs calls at the same time and combines results in code</td><td>Independent subtasks can run for speed, or several attempts raise confidence</td><td>Three reviewers check one pull request at once</td></tr>
+        <tr><td>Orchestrator-workers</td><td>A central model breaks the task down and delegates to worker models</td><td>You cannot predict the subtasks in advance</td><td>A model decides which files a code change touches, workers edit each</td></tr>
+        <tr><td>Evaluator-optimizer</td><td>One call generates, another critiques, in a loop</td><td>Clear criteria exist and revision measurably helps</td><td>Draft a translation, critique it, revise it</td></tr>
+      </tbody>
+    </table></div>
+    <aside class="note">My reading: orchestrator-workers still counts as a workflow in the article's taxonomy, although a model plans the subtasks. It sits closest to an agent: the code fixes the shape (plan, delegate, combine), while the model fills in what the steps are.</aside>
+
+    <p>Walk through the routing row. A ticket arrives: "I was charged twice." Step 1, one model call classifies it as <em>billing</em>. Step 2, your code, not the model, looks up the billing handler for that label. Step 3, a prompt written only for billing, with billing tools, writes the reply. Every ticket takes this same shape, and only the label changes which handler runs, so the path stays predictable.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Incoming tickets are billing questions, bug reports or sales leads, and each needs its own prompt and tools. Which pattern fits first?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Chaining runs the same fixed steps for every input. Here the right steps depend on the ticket's category.">Prompt chaining, one fixed sequence</button></li>
+        <li><button type="button" data-correct="false" data-why="That loop polishes one output against criteria. The problem here is choosing the right handler, not refining.">Evaluator-optimizer, a critique loop</button></li>
+        <li><button type="button" data-correct="true" data-why="Classify the ticket, then hand it to the specialized prompt for its category. That is routing.">Routing, classify then hand off</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A model reads a feature request and decides which files need edits, which no one can list in advance, then hands each file to a worker model. Which pattern is this?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="A central model plans the subtasks and delegates them to workers. That is orchestrator-workers.">Orchestrator-workers, a model plans</button></li>
+        <li><button type="button" data-correct="false" data-why="Chaining uses fixed subtasks. Here the model decides what the subtasks are.">Prompt chaining, a fixed sequence</button></li>
+        <li><button type="button" data-correct="false" data-why="Routing only picks one handler for an input. It does not split the task into planned subtasks.">Routing, pick a specialist path</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="choosing">
+    <h2>Choosing: start simple <span class="section-time">3 min</span></h2>
+    <p>Handing the order to the model has a price. The article's advice is to find "the simplest solution possible, and only increasing complexity when needed", and that "might mean not building agentic systems at all." It adds that for many applications, "optimizing single LLM calls with retrieval and in-context examples is usually enough." (Retrieval means fetching relevant documents into the prompt; in-context examples are sample answers placed in the prompt.)</p>
+    <p>Workflows give "predictability and consistency for well-defined tasks", and agents are better when "flexibility and model-driven decision-making are needed at scale." Agents suit open-ended problems where you cannot predict the number of steps, and they trade latency (waiting time) and cost for better task performance (<a href="https://anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents">When (and when not) to use agents</a>)</p>
+    <p>The article also warns of compounding errors, where one wrong step feeds the next (<a href="https://anthropic.com/engineering/building-effective-agents">full article</a>).</p>
+    <p>So the decision runs in this order. Try one well-prompted call. If that fails, and you can write the steps down, build a workflow. Only when you cannot write the steps down, because they depend on what turns up along the way, and no workflow pattern fits, hand the model the loop.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Agents are the advanced version, so they are always better." Tempting because agents do more. Take the bakery question "Do you do gluten-free?". One call with the FAQ answers it. An agent loop would make several calls to decide what to look up first, costing more time and money for the same answer.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which task most needs an agent rather than a workflow?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="You cannot know in advance which files to read or how many fix attempts it takes. The model must choose each step.">Fixing a failing test in new code</button></li>
+        <li><button type="button" data-correct="false" data-why="The steps are known: read the form, return the fields. One call or a short workflow does it.">Extracting fields from a fixed form</button></li>
+        <li><button type="button" data-correct="false" data-why="Translate then summarize is a fixed two-step chain. You can write the steps down in advance.">Translating then summarizing a document</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">3 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A bakery wants a tool that answers customer emails: "Is my cake order ready?", "Do you do gluten-free?" and "I want a wedding cake quote." Decide what to build.</p>
+      <ol>
+        <li><strong>Try the simplest thing.</strong> One call with the shop's FAQ in the prompt answers the gluten-free question. It cannot look up an order or price a cake, so one call is not enough.</li>
+        <li><strong>Can you write the steps down?</strong> Yes. There are three categories, and each has a known handler: FAQ answer, order lookup, quote form.</li>
+        <li><strong>Pick the pattern.</strong> Classifying then handing off is routing, which is a workflow. The code decides the path, so every email is handled predictably.</li>
+        <li><strong>Do any emails need an agent?</strong> Not yet. If the quotes turn into open-ended negotiations with unknown steps, only that branch becomes an agent, and the rest stays a workflow.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A bank wants a tool that drafts a loan decision letter, then checks the draft against a compliance rulebook and rewrites it until it passes. Step one is given: the simplest thing, one call, cannot guarantee compliance. Finish steps two to four: can the steps be written down, which pattern fits, and does anything need an agent?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Step 2: yes, draft then check then revise is known in advance. Step 3: evaluator-optimizer, because one call generates, another evaluates against clear criteria (the rulebook), in a loop. Step 4: no agent is needed. The loop's shape is fixed by your code, with a retry cap, as in lesson 1.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Workflow: your code picks the next step. Agent: the model does.</li>
+        <li>Using an LLM and tools does not make something an agent; who decides the order does.</li>
+        <li>The article names five common workflow patterns: chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer.</li>
+        <li>Start with one call, then a workflow, and use an agent only when you cannot write the steps down.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> in two sentences, explain to a friend why a task with known steps should not be an agent.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/building-effective-agents">Building effective agents</a>, the source of this lesson's definitions and patterns, with code-level advice and two appendix case studies.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">How tool use works</a>: the loop from lesson 1, which is what an agent runs.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

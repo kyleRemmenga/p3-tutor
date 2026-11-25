@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 108772,
+  "stop_reason": "end_turn",
+  "session_id": "75614c18-2595-447a-954a-fe2addd9c1b9",
+  "total_cost_usd": 0.3806374,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4583,
+    "cache_read_input_tokens": 82885,
+    "output_tokens": 2879,
+    "output_tokens_details": {
+      "thinking_tokens": 114
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4583,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 610,
+        "cache_read_input_tokens": 42403,
+        "cache_creation_input_tokens": 2662,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2662
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 13216,
+      "cacheReadInputTokens": 363569,
+      "cacheCreationInputTokens": 64387,
+      "webSearchRequests": 0,
+      "costUSD": 0.3806374,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2921,
+      "cacheCreationEphemeral5mInputTokens": 30333,
+      "cacheCreationEphemeral1hInputTokens": 34054,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwo5mg4d-8016a0d8"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001, submission s1. Riley got 2 correct, 2 partial and 2 wrong.\n\n| Item | Verdict | Misconception | Why |\n|---|---|---|---|\n| q1 | correct | none | The loop is what makes a system an agent. |\n| q2 | wrong | M4 | The model only writes the tool request. The program runs the tool. |\n| q3 | correct | none | A step limit stops a stuck loop. |\n| q4 | wrong | M4 | Riley said the model runs the tools itself, so the model-call count was wrong. |\n| q5 | partial | none | Riley said the result goes back to the model but not why. |\n| q6 | partial | M3 | The tool-description part was right, but Riley added that the model remembers earlier sessions on its own. |\n\n**What Riley has down:** the loop, the need for a stopping condition, and that the model picks tools from their descriptions.\n\n**What to work on:** the split between model and program. The model writes a request, and the program runs the tool and calls the model again, once per step. This showed up in both q2 and q4.\n\n**Next step:** re-trace the laser cutter request on paper. Mark each line as \"model output\" or \"program action\", and count the model calls.\n\nThe grade reviewer ran two passes. The first found 9 issues and the second found 6. I fixed all of them, and the second pass ended with findings still open, so I stopped there as the skill allows. The review record is in `review-records/0001-s1-grade.md`.\n\nI also wrote the grades, a new learning record and the `NOTES.md` update. `NOTES.md` still says s2 is not graded.\n\nFiles are in `/tmp/p3-dy86o2w1`:\n- `grades/0001-s1.json`\n- `review-records/0001-s1-grade.md`\n- `learning-records/0003-program-runs-tools-not-model.md`",
+  "ttft_ms": 1659,
+  "type": "result",
+  "duration_ms": 17407,
+  "uuid": "706797d3-21a3-47ec-838a-3ff026e73ab4",
+  "ttft_stream_ms": 558,
+  "time_to_request_ms": 15,
+  "first_content_frame_ms": 558,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.915Z"
+}

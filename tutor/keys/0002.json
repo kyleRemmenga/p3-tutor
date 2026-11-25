@@ -1,0 +1,20 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c",
+     "rationale": "The code fixes the order of every step, so it is a workflow; using a model or a tool does not make an agent.",
+     "distractors": {"a": "M3", "b": "M3"}},
+    {"id": "q2", "answer": "In a workflow your code decides the next step; in an agent the model decides.",
+     "accepted": ["a workflow follows predefined code paths and an agent lets the model direct its own steps", "workflows have a fixed path, agents choose their own steps", "in a workflow the code controls the flow, in an agent the model controls it"],
+     "rationale": "The distinction is who controls the next step: predefined code paths versus the model dynamically directing its own process and tool use. An answer that says agents use tools, with no mention of who decides, shows M3."},
+    {"id": "q3", "answer": "b",
+     "rationale": "Independent checks that should finish quickly are the case for parallelization: run them at the same time and combine the results in code.",
+     "distractors": {"c": "M5"}},
+    {"id": "q4", "answer": "d",
+     "rationale": "The known, fixed steps call for the simplest solution: one call or a workflow. Agents add cost, latency and compounding errors that this task does not need.",
+     "distractors": {"a": "M4", "b": "M4", "c": "M4"}},
+    {"id": "q5", "answer": "Open-ended tasks where the steps cannot be predicted in advance, because the model must choose each next step.",
+     "accepted": ["when the number of steps is unpredictable", "when the steps depend on what turns up along the way", "fixing a bug in unfamiliar code, since the steps cannot be listed in advance", "when flexibility and model-driven decisions are needed"],
+     "rationale": "Agents fit problems where you cannot predict the steps. A pick that gives a known-step task shows M4, that agents are always better."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a structured request naming check_calendar and its arguments; the program runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The agent repeats the same edit and gets the same failing test, and all 40 steps are already in its context, so more steps will not change the outcome. Believing it will get there eventually is the belief that an agent needs no stopping condition. The fix is a step limit in the program that ends the loop and reports what happened, so a person can step in."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is the right count, but your reason is wrong: the model does not run any tool. Each call, it only outputs a request for one tool; the program runs it and sends the result back. The count works because the model is called once for the question and once for each of the three tool results: 1 + 3 = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Note why the result must be sent back: the model has no memory of the tool run except what the program puts in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not the whole. The model is given a description of each tool: its name, what it does and the parameters it takes, and it picks the one that fits the request. A name alone can mislead: check_calendar could mean a machine's bookings or a staff member's leave, and only the description tells them apart."
+    }
+  ],
+  "summary": "Four days on, from memory, you still have what makes an agent, what the model outputs when it calls a tool, and what happens to a result. Work on one thing: who does what. The model only requests a tool and picks it from its description (q4, q6); the program runs it. Next step: in the quiz 0001 lesson, revisit the section on tool calling, then redo your three-tool laser cutter trace labelling each step 'model' or 'program', and mark where a step limit would sit (q3)."
+}

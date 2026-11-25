@@ -53,3 +53,44 @@ An example of a finished entry:
 - With and without: reviews/c1-skills.md, Round 6 (without) and Round 7 (with)
 - Review: The grade skill changed slightly as the quiz skill changed. However once the quiz skill was set then the grade skill seemed to follow naturally. Before the feedback the skill was providing answers and feedback that were too far from my set preferences.
 - Kept in final: TODO
+
+### lesson-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: The purpose of the lesson reviewer subagent is to check the lessons from the first skill. It is intended to make sure that the skill is providing accurate data that meets my specifications and preferences while checking style as well. Additionally, its supposed to catch mistakes that the initial teach skill might have made in the process.
+- With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
+- Review: The lesson reviewer initially was only looking for content mistakes and meeting my preferences. However it began to influence style changes too. It introduced different graphics and blocks of code in the html to help my learning. That was not something that I asked for however I realized that I liked these so I encouraged it.
+- Kept in final: TODO
+
+### quiz-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: The purpose of the quiz reviewer was to check the output of the quiz skill to makes sure that the content was accurate and followed the content provided by the teach skill for that topic.
+- With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
+- Review: The quiz skill didn't change much throughout. The only major influence I had was attempting to encourage that the quiz questions were all around the same difficulty while encouraging a wide range of question types. The reviewer caught onto this quickly then reached a point where I had no good feedback to give.
+- Kept in final: TODO
+
+### grade-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: The purpose of the grade reviewer was to check the output of the grade skill to make sure that it was grading correctly and according to my preferences. 
+- With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
+- Review: I was happy with where the grader skill landed before this so this skill essentially just double checked that the grading was being done correctly. I didn't have feedback to give since I didn't have any more feedback for the grader skill and I could not notice a difference.
+- Kept in final: TODO
+
+### visual-designer
+
+- Kind: subagent
+- Step added: c3-split
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- Kept in final: TODO
+
+### summary-writer
+
+- Kind: subagent
+- Step added: c3-split
+- With and without: reviews/c3-split.md, Round 2 (without) and Round 3 (with)
+- Kept in final: TODO

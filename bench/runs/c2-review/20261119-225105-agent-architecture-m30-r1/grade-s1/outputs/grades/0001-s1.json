@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure that makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model cannot open the booking system; it can only write text. At this point that text is a request naming check_calendar, with the laser cutter and tomorrow's date as arguments, and your Python program is what actually runs the tool. Your loop trace was right; this program-versus-model split is the gap. The belief that the model does the lookup is tempting because the answer seems to come from the assistant as a whole."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit is the stopping condition, and it also caps cost."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong, and it is the same belief as q2: that the model runs the tools itself. Each model call ends in one tool request or the final answer, and the program runs the tool between calls. Count the calls that end in a request, then add the one that ends in the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the program does send the result back to the model. The 'why' is missing. The model only sees what is in its input, so the program puts the result into the next input and calls the model again; without it the model cannot choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The tool list with names and descriptions is right. The claim that it remembers earlier sessions on its own is wrong: each call sees only what the program puts in its input, so cross-session memory has to be built, by saving information and sending it back in. It is tempting because a chat feels continuous, but each call starts fresh. That is the next topic, and your students' training status depends on it."
+    }
+  ],
+  "summary": "You have the loop and its stopping condition (q1, q3), and you know the model chooses tools from the descriptions it is given. The one thing to fix is who does what: the model only writes a request, and your program runs the tool and calls the model again, once per step; this showed up in both q2 and q4. Next step: re-trace your laser cutter request on paper, marking each line as 'model output' or 'program action', and counting the model calls."
+}

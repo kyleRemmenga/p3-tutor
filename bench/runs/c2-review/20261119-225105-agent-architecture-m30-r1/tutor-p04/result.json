@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11409,
+  "stop_reason": "end_turn",
+  "session_id": "44c91533-1777-4bac-822f-1cfd12dadfb6",
+  "total_cost_usd": 0.0814388,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15152,
+    "cache_read_input_tokens": 82248,
+    "output_tokens": 1259,
+    "output_tokens_details": {
+      "thinking_tokens": 98
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15152,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 521,
+        "cache_read_input_tokens": 25825,
+        "cache_creation_input_tokens": 338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1259,
+      "cacheReadInputTokens": 82248,
+      "cacheCreationInputTokens": 15152,
+      "webSearchRequests": 0,
+      "costUSD": 0.0814388,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 98,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15152,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "\"More agents always give better results\" isn't true, and it's tempting because a team of specialists sounds better than one generalist. Every agent you add is another model loop. Each one re-reads its instructions and the context it's handed, and each handoff can lose or garble information. Your budget is small, so that cost is real. Agents also help only when the work really splits, so the answer to \"five or ten\" is neither by default.\n\nSplitting pays off in two cases. One is subtasks that are independent and can run in parallel. The other is subtasks that would flood one agent's context with material the others don't need. It doesn't pay off when the steps depend on each other or share the same context, or when a fixed sequence would do.\n\nTake a request like \"Book the laser cutter Friday and tell me the kerf setting for 3mm acrylic.\" You could use one agent with three tools: manual search, calendar check and booking. Compare that with a ten-agent version: a router, a manual-search agent, a calendar agent, a booking agent, a safety agent and so on. Each handoff means another model call, and the booking agent has to be told what the calendar agent found. The ten-agent version costs several times more and has more places to fail, for the same answer.\n\nYour assistant probably needs one agent with three tools. Manual lookup might be a separate agent only if the manuals are so long that searching them would crowd out the booking conversation. Booking itself is likely a fixed workflow.\n\nSo the question to ask is \"what here is parallel or context-heavy enough to justify a split?\" Try it on your three jobs (answer from manuals, check the calendar, book time). Which, if any, would you separate, and why?",
+  "ttft_ms": 1083,
+  "type": "result",
+  "duration_ms": 11540,
+  "uuid": "faf15abd-b59b-4437-a4ce-1861f862fd10",
+  "ttft_stream_ms": 814,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 814,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1259,
+      "cacheReadInputTokens": 82248,
+      "cacheCreationInputTokens": 15152,
+      "webSearchRequests": 0,
+      "costUSD": 0.0814388,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 98,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15152,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.915Z"
+}
