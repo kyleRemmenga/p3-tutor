@@ -59,42 +59,41 @@ The lesson now incluces an in-short section at the bottom of each section which 
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261130-001407-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+Everything here appears to be correct. It's difficult to judge correctness because I am not an expert in this area but from what I can see it looks factual.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+I like how in the pipeline we can see the suggestions for examples that were used in the lesson. I asked for examples in my preferences so its following these directions well. The examples appear to be on topic and heavily relevant to the subject material.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+I don't see any drifts from the learning goal. I have no notes on this section.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The lesson provided was very thorough and included good examples paired with good facts. I think we are getting close to something that is as good as we can make it.
 
 ### Compared with the previous step
 
-TODO
+It looks the same as the last step so I'll compare it to the step before. I like how it has added summaries and the ideas for the summaries can be found in the pipeline files. Additionally to keep it tight and succinct I can see that word counts for each section were proposed here. I think this probably helps the teach skill stay on track without drifting far form the learning goal. Also the figures look good and are relevant to the respective sections.
 
 ### What the next step should fix
 
-TODO
+I don't know what the next step should be. After many rounds of this, I believe that we are very close to something that I can no longer critique. Aside from very specific circumstances where I would suggest something for a specific topic I believe that this process has reached its climax. Moving forward maybe I would come up with some ideas for changes as I used this project for its intended purpose.
