@@ -1,0 +1,46 @@
+<!-- after section: The context window -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context is the set of tokens given to the model for one call, and the context window is its maximum size. It holds the system prompt, tool definitions, messages, tool requests and results, and the reply. During a call, the context is all the model has.</p>
+</div>
+
+<!-- after section: What is kept between steps -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A model call keeps nothing from the call before it, so the program re-sends the full history at every step. The history only grows. Total input is the sum of every call's whole context, not the size of the final history.</p>
+</div>
+
+<!-- after section: A finite budget -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Context is a finite resource: under context rot, recall gets worse as tokens grow, and every token is billed. Aim for the smallest possible set of high-signal tokens. Clearing old tool results and compaction shrink the context during a run.</p>
+</div>
+
+<!-- after section: Between sessions: notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>When a session ends, its context is gone, and the model keeps no memory across sessions. Memory is notes your program writes to storage and reads back at the start of the next session, like Sam's training note. Save what is small and stable.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval stores the manuals outside the context, searches them when a question arrives, and puts only the best chunks in. The search runs in your program, as a tool. Each chunk keeps its machine and section label so it still makes sense alone.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>From "The context window": the context is everything the model sees in one call, and nothing outside it exists for the model.</li>
+      <li>From "What is kept between steps": the program re-sends the whole history at every step, so history only grows and total cost grows faster than the history.</li>
+      <li>From "A finite budget": cost and recall both get worse as context grows, so keep the smallest useful set and clear or compact the rest.</li>
+      <li>From "Between sessions: notes as memory": the model keeps nothing between sessions, so your program saves small, stable notes and reads them back at the start.</li>
+      <li>From "Retrieval: finding the right page": a search tool in your program puts only the best labeled chunks of a manual into the context.</li>
+    </ul>
+    <p><strong>For your mission:</strong> these ideas are how you decide what the assistant keeps in context, what it saves between sessions, and how it finds the right manual page, within a small model budget.</p>
+    <p><strong>Say it in your own words:</strong> Before moving on, explain how step 3 of a run knows what step 2 found, and how the assistant knows next week that Sam is trained. Say what the model does and what your program does in each case.</p>
+    <p>Check yourself against <a href="../cheatsheets/context-and-memory.html">the one-page cheat sheet</a>, then ask me for quiz 0002.</p>
+  </div>
+</section>

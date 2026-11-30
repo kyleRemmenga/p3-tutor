@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop of choosing an action, running it and feeding the result back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model only writes text, here a request naming check_calendar with the laser cutter and tomorrow's date as arguments. It never opens the booking system. The belief is tempting because the calendar answer shows up in the final reply, so it looks as if the model fetched it. Think of the model as writing an order slip, while something outside the model fetches the item."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step means more steps add nothing, so a step limit that stops the loop is the right safeguard. A bigger context window would not help, since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the answer is 4, not 1. Your answer says the model runs the 3 tools itself inside one call, which is the same slip as q2. You traced this loop on paper before, and the step to correct is who runs each tool. Each model call ends with one tool request or the final answer, so 3 requests plus the final answer is 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the result does go back to the model. Your answer is missing the reason. Add what the model does with it, and why the result has to reach the model at all. A good test is to ask what the model would not know otherwise."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is right: the model is given each tool's name and description, and it picks the one that fits. The last sentence is wrong. The model does not remember earlier sessions on its own. As in your own note on how models work, it knows only its training plus the text it is given in the current call. A past tool choice is remembered only if the program stores it and puts it back into the input."
+    }
+  ],
+  "summary": "You have the agent loop and the stopping condition down (q1, q3), and you know the model picks tools from their descriptions. The thing to fix is who does what. The model only writes text, either a tool request or an answer, and the program around it runs the tools and supplies any memory. Next step: redo q4 on paper as a table with one row per model call, showing its input and its output, and mark which steps the program does."
+}

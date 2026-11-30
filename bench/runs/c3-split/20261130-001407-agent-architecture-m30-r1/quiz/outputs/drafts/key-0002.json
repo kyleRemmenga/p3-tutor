@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow. In X the programmer wrote the sequence, so it is a workflow; in Y the model chooses each next action and when to finish, so it is an agent. X also contains a model call, so (a) is wrong. Having tools or taking real actions does not make an agent (b, d); who decides the next step does.",
+      "distractors": {"a": "M8", "b": "M10", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The model makes one choice, but only among routes fixed in code; the code runs the route and decides when it ends. That is a workflow with a model step in it. A model producing a choice does not make a system an agent (b, M9); workflows may contain model calls (c, M8); and the number of branches does not change who owns the flow (d, M12).",
+      "distractors": {"b": "M9", "c": "M8", "d": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "The order is known in advance, so code can guarantee the training check always runs; an agent might skip or reorder it.",
+      "accepted": [
+        "The steps are always the same, so code can enforce the training check; an agent could skip the training check",
+        "A fixed workflow is predictable and cheaper; an agent could skip the training check or make extra model calls",
+        "The sequence is known ahead of time, so a workflow guarantees it; an agent might book without checking training",
+        "A workflow always checks training in order; an agent might call the tools in the wrong order and book a student who is untrained",
+        "A workflow uses fewer model calls and is more predictable; an agent might cost more and skip a step"
+      ],
+      "rationale": "Full credit needs a reason (the sequence is known in advance, so code can enforce it and it is predictable and cheaper) and a risk of an agent (it could skip or reorder the training check, loop, or spend more model calls). Giving only one of the two is partial. Saying that an agent cannot call tools is wrong: an agent could do this task, just less reliably and at higher cost."
+    },
+    {
+      "id": "q4",
+      "answer": 9,
+      "tolerance": 0.05,
+      "rationale": "The agent makes 4 tool-request calls plus 1 final-answer call = 5 calls, against 2 for the workflow: 3 extra calls per request. 3 x $0.003 = $0.009 per request, and x 1,000 = $9. An answer of 15 is the agent's total (5 x 0.003 x 1000), so the workflow's cost was not subtracted; an answer of 6 counts only the 4 tool-request calls and forgets the final-answer call."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "An agent pays off when the steps cannot be listed in advance because each depends on what earlier results showed, as in an open-ended troubleshooting question. A known sequence of tools (a, M10), a recurring job built the same way each time (c) and a fixed formatting step (d, M7) are better as fixed workflows, which are cheaper and more predictable.",
+      "distractors": {"a": "M10", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Control passes to the model when the model chooses the next action from a set of tools and the loop continues until it decides to stop. A retry (a) leaves the code in charge of the flow (M13, any loop makes an agent). A larger model (b) or worked examples (c) make the one call better, but the code still runs the fixed steps (M14, better model output changes who owns the flow).",
+      "distractors": {"a": "M13", "b": "M14", "c": "M14"}
+    }
+  ]
+}

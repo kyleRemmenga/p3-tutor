@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a request with the tool name and arguments; your program runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. More attempts help a person who learns from each failure, which makes 'it will eventually fix it' tempting. This agent gets the same failing result after the same edit every step, so step 41 will look like step 40. You already described a loop that ends at a final answer or a limit, and this is the limit case: a stopping condition such as a step limit ends the loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but your reason is wrong. The model does not run any tool: each of the first three calls outputs a request, and your program runs the tool. The belief is tempting because the request names the tool, so it looks as if the model used it. The count works because each model call ends in one tool request or the final answer: 3 requests + 1 answer = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back in as the next input and the model is called again to decide its next step. Note that this return step makes each loop step a separate model call, which is why q4 counts 4."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name helps, but it is only part of it. check_calendar and check_training_record both sound plausible for a booking question, so a name alone can mislead. The model chooses from the whole description the program gives it: the name, what the tool does, and its parameters. The description you write for each makerspace tool is therefore what steers the model."
+    }
+  ],
+  "summary": "You have the loop down: a tool's result goes back in as the model's next input, and the model only asks for a tool. The one thing to work on is who runs the tools: the program runs every one, and each model call produces only a request or the final answer (q4). Two smaller gaps: an agent needs a stopping condition such as a step limit (q3), and the model picks tools from their full descriptions, not just names (q6). Next step: write the description of one makerspace tool (name, purpose, parameters) and trace one request, marking which steps the model does and which the program does."
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17187,
+  "stop_reason": "end_turn",
+  "session_id": "43c4691a-7a00-4f6d-bebc-91ad4ec3862a",
+  "total_cost_usd": 0.0888304,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15904,
+    "cache_read_input_tokens": 83584,
+    "output_tokens": 1684,
+    "output_tokens_details": {
+      "thinking_tokens": 611
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15904,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 26049,
+        "cache_creation_input_tokens": 861,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 861
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1684,
+      "cacheReadInputTokens": 83584,
+      "cacheCreationInputTokens": 15904,
+      "webSearchRequests": 0,
+      "costUSD": 0.0888304,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 611,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15904,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is a manager in a closed office, passing notes to an assistant.\n\nThe manager is smart but can't leave the room, pick up a phone or open a computer. They can only read notes and write notes. The assistant outside has the phone and the booking system, and it does whatever a note asks.\n\nSay a student asks, \"Is the laser cutter free Friday?\" You hand the manager that question, plus a menu of what the assistant can do: \"check calendar,\" \"book a slot,\" \"search manuals.\" The manager doesn't know Friday's schedule, so they write back: \"Please run *check calendar* for the laser cutter, Friday.\" That note is the tool call. It is only a request, and nothing has happened yet.\n\nThe assistant, which is your program, does the real work. It looks at the calendar and writes the result on a new note: \"Booked 2–4pm, free otherwise.\" That note goes back into the office. The manager reads it and writes the final reply: \"It's free except 2–4pm.\" If the result had been confusing, they could have sent another request first.\n\nThree things to hold on to:\n- The model never runs anything. It only writes a request, and your program decides whether and how to carry it out.\n- The menu matters. The manager picks actions based on how each one is described, so clear descriptions lead to better choices.\n- Each trip is a separate round. The manager has no memory between notes, so the assistant hands over the whole pile of earlier notes every time.\n\nWhere the analogy breaks: a real manager remembers the conversation, but a model only knows what's in the pile you send it. That is also why longer piles cost more, which matters for your budget.\n\nQuick check, in your own words: in the Friday example, who actually looks at the calendar, and what did the model contribute?",
+  "ttft_ms": 961,
+  "type": "result",
+  "duration_ms": 17354,
+  "uuid": "47949e65-16d5-49c4-92c8-08e03c0d18c4",
+  "ttft_stream_ms": 714,
+  "time_to_request_ms": 114,
+  "first_content_frame_ms": 714,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1684,
+      "cacheReadInputTokens": 83584,
+      "cacheCreationInputTokens": 15904,
+      "webSearchRequests": 0,
+      "costUSD": 0.0888304,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 611,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15904,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two designs answer the question \"Is the 3D printer free on Friday?\". Design X: the Python code always calls check_calendar first, then makes one model call to phrase the reply. Design Y: the model is given the tools check_calendar and search_manuals, and it chooses which to call, in what order, and when to stop. Which statement correctly tells them apart?",
+      "options": [
+        {"id": "a", "text": "X is the workflow because it has no language model in it; Y is the agent because only an agent uses a model."},
+        {"id": "b", "text": "Both are agents: each lets a model work with a tool, and Y merely offers more tools."},
+        {"id": "c", "text": "X is a workflow, since the programmer fixed its steps in code; Y is an agent, since the model picks each next action and ends the run."},
+        {"id": "d", "text": "Y is the workflow because the programmer chose its tool list; X is the agent because its calendar lookup is a real action."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace system works like this. Step 1: one model call reads the student's message and returns exactly one label, \"booking\", \"manual\" or \"other\". Step 2: the code runs an if/else on the label and starts one of three step sequences written in advance. Step 3: each sequence ends after its last step. What is this system, and who owns its control flow?",
+      "options": [
+        {"id": "a", "text": "A workflow. The label only picks one of three routes laid out beforehand, and the code runs each route to its end."},
+        {"id": "b", "text": "An agent, since a model output decides which steps run next, and a model deciding what happens next is the mark of an agent."},
+        {"id": "c", "text": "Neither one; a workflow cannot contain a model call whose output is used to make a choice."},
+        {"id": "d", "text": "A workflow today, but a fourth label would turn the same design into an agent, because the code would no longer cover every case."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Booking a machine in the makerspace assistant always takes the same three steps in the same order: check the calendar, check the student's training record, create the booking. In one or two sentences, give one reason a fixed workflow suits this better than an agent, and name one thing that could go wrong if an agent ran it."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow handles each booking request with exactly 2 model calls. An agent handling the same request makes 4 tool requests and then writes its answer, and every one of those steps is one model call. Treat every model call as costing $0.003, whatever its length. How many dollars more does the agent cost than the workflow over 1,000 booking requests?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant is the best candidate for an agent rather than a fixed workflow? Judge by whether the steps can be listed before the request arrives.",
+      "options": [
+        {"id": "a", "text": "Reserving a slot, since it needs three separate tools and anything touching that many tools calls for an agent."},
+        {"id": "b", "text": "A student reports that a print keeps warping and asks what to do; which manual pages to read and what to check next depend on what each result shows."},
+        {"id": "c", "text": "The Monday email listing students whose training expires within 14 days, built identically every week."},
+        {"id": "d", "text": "Putting each final answer into the same three-line template: agents are the stronger design, so they should take every step."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A prototype runs three steps in code, always in this order: search_manuals, then check_calendar, then one model call that writes the answer. The team wants the model, not the code, to decide which steps happen and in what order. Which change does that?",
+      "options": [
+        {"id": "a", "text": "Wrap the answer step in a retry that reruns it, up to three times, whenever the model returns an empty reply."},
+        {"id": "b", "text": "Switch the answer-writing call to a larger model, so that its replies are more accurate and complete."},
+        {"id": "c", "text": "Put worked examples of good answers into the prompt of the answer-writing call, so its replies match them."},
+        {"id": "d", "text": "Offer the two lookups to the model as tools and loop until the model writes its answer."}
+      ]
+    }
+  ]
+}

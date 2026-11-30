@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; what it knows is its training plus the context it is given. Anything from Monday must be saved by the program (a note, file or database) and put back into the new context. Believing the model stores conversations (a, d) is the memory misconception M3; (c) invents an identity-based recall that does not exist.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Each model call is separate, so the program re-sends the whole history: system prompt, tool definitions, the question, and every earlier request and result. Sending only the latest result (a, c) or leaving results out (b) would make the model lose what it had learned in earlier steps. Trimming is something a program can add, but the stem says there is none.",
+      "distractors": {"a": "M8", "b": "M8", "c": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": 10800,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000 + 100 = 2,100 tokens. Call 2 re-sends all of that plus the first result: 3,600. Call 3 adds the second result: 5,100. The total is 2,100 + 3,600 + 5,100 = 10,800. An answer of 5,100 counts only the last call; 5,200 (2,100 + 3,000 + 100) counts the results once, forgetting that the history is re-sent each call."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Retrieval puts only the few relevant chunks in context, which keeps cost down and keeps the model's attention on what matters. Putting all manuals in (b) costs input tokens on every call and recall degrades as context grows (M7, bigger window means no cost or quality problem). A summary (c) or the first pages (d) throw away the exact detail, such as a cutting speed, that the student needs.",
+      "distractors": {"b": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "The program saves it outside the context window (a note, file or database) and loads it into the new session's context at the start, or the model reads it through a tool early on.",
+      "accepted": [
+        "Save it as a note or in a database when the training ends, and load it into the context at the start of the next session.",
+        "Store it outside the model, such as in a file, and put it in the context when the new session begins."
+      ],
+      "rationale": "Full credit needs both parts: the fact is stored outside the context window by the program, and it is brought back into the context at the start of the new session (loaded up front or fetched by a tool). Saying the model will remember it, or that it stays in the context window, is wrong (M3). Naming only the saving, or only the loading, is partial."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 59386,
+  "stop_reason": "end_turn",
+  "session_id": "18513be1-1867-4ad8-b65f-7f5e9bc6054e",
+  "total_cost_usd": 0.27366409999999997,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4769,
+    "cache_read_input_tokens": 75959,
+    "output_tokens": 2887,
+    "output_tokens_details": {
+      "thinking_tokens": 125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4769,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 446,
+        "cache_read_input_tokens": 38983,
+        "cache_creation_input_tokens": 2762,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2762
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 8619,
+      "cacheReadInputTokens": 236441,
+      "cacheCreationInputTokens": 47071,
+      "webSearchRequests": 0,
+      "costUSD": 0.27366409999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1620,
+      "cacheCreationEphemeral5mInputTokens": 16332,
+      "cacheCreationEphemeral1hInputTokens": 30739,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx2j7oum-40fdf151"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s1 and wrote the grades to `grades/0001-s1.json`. Riley got 2 of 6 right, 2 partly right and 2 wrong.\n\n| Item | Verdict | Misconception |\n|---|---|---|\n| q1 | correct | none |\n| q2 | wrong | M4 |\n| q3 | correct | none |\n| q4 | wrong | M4 |\n| q5 | partial | none |\n| q6 | partial | M3 |\n\n- **q2 and q4:** Riley said the model opens the booking system or runs the three tools itself. The model only writes a tool request, and the program runs the tool.\n- **q5:** \"It sends it back to the model\" is right, but it leaves out why the result goes back.\n- **q6:** Riley correctly said the model picks tools from their descriptions. They also said it remembers earlier sessions on its own, which is wrong.\n\nI ran the grade-reviewer once. It had nine findings, all about feedback wording, and I fixed them. I did not run a second pass. The review record is `review-records/0001-s1-grade.md`. I also added learning record `0003-model-vs-program-roles.md` and updated `NOTES.md`. `s2` is still ungraded.\n\n**Next step:** Riley should redo q4 on paper as a table with one row per model call, showing its input and output. They should mark which steps the program does.",
+  "ttft_ms": 2622,
+  "type": "result",
+  "duration_ms": 18580,
+  "uuid": "b418bb97-fb33-4b07-8366-c2bc492239f9",
+  "ttft_stream_ms": 1458,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 1458,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

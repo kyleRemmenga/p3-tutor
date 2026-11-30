@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday. On Tuesday the program starts a new conversation containing only the system prompt, the tool definitions and the student's new message. Which statement about what the model can use from Monday is correct?",
+      "options": [
+        {"id": "a", "text": "It still holds Monday's chat, because the model stores every conversation it has had"},
+        {"id": "b", "text": "It has nothing from Monday unless the program saved something and put it back in"},
+        {"id": "c", "text": "It recalls Monday's chat only if the same student logs in under the same name"},
+        {"id": "d", "text": "It keeps a compressed copy of Monday's chat inside the weights it learned in training"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a basic agent loop with no trimming, the model has made five tool requests and is about to be called for the sixth time. What does the program send to the model in this sixth call?",
+      "options": [
+        {"id": "a", "text": "Just the fifth tool result, since the earlier results were already used up"},
+        {"id": "b", "text": "The system prompt and question, but none of the five tool results so far"},
+        {"id": "c", "text": "The question and the latest tool result, with older steps dropped to save tokens"},
+        {"id": "d", "text": "The system prompt, tool definitions, question, and all five earlier requests and results"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In a basic agent loop with no trimming, the system prompt and tool definitions take 2,000 tokens and the student's question takes 100 tokens. Each tool result adds 1,500 tokens; ignore the tokens of the model's own tool requests. The model is called three times: first with the question, then after the first tool result, then after the second. How many input tokens are sent across these three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace has a 300-page manual for each of 40 machines. A student asks which cutting speed to use on the metal lathe for brass. Which design is best for answer quality and cost per request?",
+      "options": [
+        {"id": "a", "text": "Split the manuals into chunks, search them, and put only the best few chunks in context"},
+        {"id": "b", "text": "Put all 40 manuals in the context on every request, so that nothing can be missed"},
+        {"id": "c", "text": "Put a one-paragraph summary of each manual in the context and answer only from those"},
+        {"id": "d", "text": "Put the first ten pages of each manual in the context, where key facts usually sit"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student finishes the CNC router safety course today. In one or two sentences, how can the assistant still know this when the student returns next week, and at what point in the new session must that happen?"
+    }
+  ]
+}

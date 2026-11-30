@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory in an agent</title>
+<style>
+  :root { --bg:#fbfcfe; --text:#14181f; --muted:#5a6472; --rule:#dde3ec; --accent:#1d5fd1; --warn:#8c2f39; --code-bg:#eef2f7;
+          --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151a; --text:#e6eaf0; --muted:#98a3b3; --rule:#2b323d; --accent:#7fb0ff; --warn:#f0a3ac; --code-bg:#1b2029; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; font-size:17px; }
+  main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem 3rem; }
+  h1 { font-size:1.7rem; margin:0 0 .25rem; }
+  h2 { font-size:1.1rem; margin:1.6rem 0 .4rem; border-bottom:1px solid var(--rule); padding-bottom:.2rem; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-bottom:1px solid var(--rule); font-family:var(--sans); }
+  th { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  p.sub, footer { font-family:var(--sans); color:var(--muted); font-size:.85rem; }
+  a { color:var(--accent); }
+  .warn { color:var(--warn); }
+  @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --warn:#000; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">Objective O3. Companion to <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>The unit of text a model reads and writes; context size and cost are counted in tokens.</td></tr>
+    <tr><td>Context window</td><td>Everything the model can use for one call, including its own reply; it has a fixed maximum size.</td></tr>
+    <tr><td>Context rot</td><td>Recall of details gets worse as the context grows, even when it still fits.</td></tr>
+    <tr><td>Compaction</td><td>Summarising a long history and continuing with the summary in a fresh context.</td></tr>
+    <tr><td>Notes (memory)</td><td>Facts the program saves outside the context and loads back in a later step or session.</td></tr>
+    <tr><td>Retrieval</td><td>Searching stored text (chunks of a manual) and putting only the best matches in the context.</td></tr>
+  </table>
+
+  <h2>What is in the context at every call</h2>
+  <p>System prompt + tool definitions + all messages so far (question, tool requests, tool results) + the reply being written. The program re-sends the whole history on every step, so input grows each step and so does the cost.</p>
+
+  <h2>Where each thing lives</h2>
+  <table>
+    <tr><th>Kind</th><th>Lasts</th><th>Makerspace example</th></tr>
+    <tr><td>Context window</td><td>One request (until trimmed)</td><td>The question, the 3 manual chunks, the calendar result</td></tr>
+    <tr><td>Notes / database</td><td>Across sessions</td><td>"Sam: laser cutter training complete"</td></tr>
+    <tr><td>Retrieval index</td><td>Permanent, searched on demand</td><td>All 40 machine manuals, cut into chunks</td></tr>
+  </table>
+
+  <h2>Decision rules</h2>
+  <ul>
+    <li>Keep in context only what the next step needs; use the smallest set of useful tokens.</li>
+    <li>Clear old tool results first; compact when the history nears the limit.</li>
+    <li>Save small, durable facts (training status, preferences) as notes; never the whole chat.</li>
+    <li>Search long documents instead of pasting them; load only the top few chunks.</li>
+    <li class="warn">The model remembers nothing between calls: if it is not in the context, it does not exist for the model.</li>
+  </ul>
+
+  <footer>Source: Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</footer>
+</main>
+</body>
+</html>

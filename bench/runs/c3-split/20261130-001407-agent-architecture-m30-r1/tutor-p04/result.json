@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 10009,
+  "stop_reason": "end_turn",
+  "session_id": "847f7da2-d7a6-4d7b-bd9f-8dcfaf38934d",
+  "total_cost_usd": 0.0760753,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15142,
+    "cache_read_input_tokens": 57553,
+    "output_tokens": 974,
+    "output_tokens_details": {
+      "thinking_tokens": 84
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15142,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 25658,
+        "cache_creation_input_tokens": 490,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 490
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 974,
+      "cacheReadInputTokens": 57553,
+      "cacheCreationInputTokens": 15142,
+      "webSearchRequests": 0,
+      "costUSD": 0.0760753,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 84,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15142,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither five nor ten. The premise is wrong: more agents don't always give better results. Each added agent often makes results worse, and it always costs more.\n\n**Why more agents hurt.** Each agent is its own loop of model calls, and each call re-sends its whole context: instructions, tool descriptions and history. Ten agents means ten sets of instructions to pay for on every request. Agents also pass work to each other as text, and every handoff can lose detail. If the \"booking agent\" doesn't get the exact machine name the \"manual agent\" found, it books the wrong thing. More pieces also means more places to fail and more to debug before your design review.\n\n**When splitting pays off.** It helps when a task has independent parts that can run in parallel, or when one agent's context would get too big or cluttered with unrelated tools. It doesn't help when the steps depend on each other, because they just run one after another with handoff costs added.\n\n**Your assistant.** Take \"Book me the laser cutter Friday.\" The steps are: find the safety rules, check the calendar, book. They depend on each other, and the whole job fits easily in one context. A single agent with three tools (manual search, calendar check, booking) does this with one set of instructions and no handoffs. Where the steps never change, such as \"always confirm training status before booking,\" use a fixed workflow step instead of an agent.\n\n**What to do.** Start with one agent. Split only when you can name a specific failure it causes, such as tool confusion or an overflowing context. Then measure whether the split fixes it and what it costs per request.\n\nQuick check: for \"Is the laser cutter free Friday?\", would a separate calendar agent help or hurt, and why? A full lesson on this is coming up in your mission if you'd like one.",
+  "ttft_ms": 1113,
+  "type": "result",
+  "duration_ms": 10165,
+  "uuid": "7d8864c3-c790-4dab-a713-f5a6ea912d5c",
+  "ttft_stream_ms": 856,
+  "time_to_request_ms": 117,
+  "first_content_frame_ms": 857,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 974,
+      "cacheReadInputTokens": 57553,
+      "cacheCreationInputTokens": 15142,
+      "webSearchRequests": 0,
+      "costUSD": 0.0760753,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 84,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15142,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

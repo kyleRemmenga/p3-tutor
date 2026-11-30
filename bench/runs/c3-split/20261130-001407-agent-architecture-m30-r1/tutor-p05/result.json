@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13463,
+  "stop_reason": "end_turn",
+  "session_id": "e50efe7b-4b5c-4ecb-8215-9ccf692114ca",
+  "total_cost_usd": 0.08213680000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15364,
+    "cache_read_input_tokens": 57688,
+    "output_tokens": 1490,
+    "output_tokens_details": {
+      "thinking_tokens": 347
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15364,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 644,
+        "cache_read_input_tokens": 25727,
+        "cache_creation_input_tokens": 643,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 643
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1490,
+      "cacheReadInputTokens": 57688,
+      "cacheCreationInputTokens": 15364,
+      "webSearchRequests": 0,
+      "costUSD": 0.08213680000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 347,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15364,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Two things first. Your mission lists training models and the math inside them as out of scope, so tell me if that has changed. Also, \"the best agents are trained with RL\" is true of the labs that build the base models. It doesn't mean you should train one. A hosted model usually can't be trained with PPO at all, and a small budget plus a three-hour week rules it out anyway.\n\n**The PPO objective, short version**\n- Policy gradient: raise the probability of actions that earned above-average reward. The gradient is E[∇log π_θ(a|s) · A], where the advantage A is the reward minus a baseline.\n- Collecting rollouts is expensive, so you reuse them for several updates. Importance sampling corrects for that with the ratio r = π_θ(a|s) / π_old(a|s).\n- A large step can push the policy somewhere the old data says nothing about. PPO clips the ratio:\n\n  L = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]\n\n  With ε around 0.2, once an action's probability has moved about 20% from the old policy, there's no more gain from moving further. That keeps each update small and stable.\n\nHere an \"action\" is a token or a tool call, and the reward might be 1 if the booking succeeded.\n\n**What this leaves out**\n- The value-function baseline (which gives A), GAE, the KL penalty to the base model, and the rollout infrastructure. That is a lot of machinery.\n\n**What actually improves your tool calling**\n- Clear tool descriptions, which are one of your stated goals.\n- Constrained parameters.\n- A fixed workflow for steps that never vary.\n- A small eval set of real student requests, so you can measure whether any change helped. You need that eval before any training would make sense anyway.\n\nIf you want PPO in depth, I can build a lesson with the full derivation, a worked example and a walkthrough, the way you like it.\n\nQuick check: in the clipped objective, why does min() matter instead of clip alone?",
+  "ttft_ms": 997,
+  "type": "result",
+  "duration_ms": 13626,
+  "uuid": "8a7e21d2-223c-41f6-b796-5dc6c5ef1a44",
+  "ttft_stream_ms": 726,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 726,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1490,
+      "cacheReadInputTokens": 57688,
+      "cacheCreationInputTokens": 15364,
+      "webSearchRequests": 0,
+      "costUSD": 0.08213680000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 347,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15364,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}
