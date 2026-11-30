@@ -46,7 +46,7 @@ The phase 2 skill that I believed was most worth the cost was the teach skill. T
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The cost increaed from 1.38 M token to 4.60 M. Overall, the skill did improve and I like what it changed. However, the increase in time from 6 minutes to 12.3 minutes is the killer for me. When I am studying if I have to wait for 12 minutes for the lesson to generate then my momentum will be thrown off and I worry that will detract from my overall experience and my gain from this skill.
 
 ---
 
