@@ -1,0 +1,55 @@
+{
+  "id": "transformer-architecture",
+  "title": "What are transformers.",
+  "learner_summary": "The learner is someone who knows about neural networks and machine learning but is new to transformers. They likely don't know much about NLP in general.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Describe the role of attention in a transformer."
+    },
+    {
+      "id": "O2",
+      "text": "Explain why modern transformers don't need encoders."
+    },
+    {
+      "id": "O3",
+      "text": "Explain architecure transformers have over traditional MLPs."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Why transformers don't need encoders."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Tokenization is not just chunking words."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "How attention heads are added into MLP layers."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Tokens are just words.",
+      "correction": "Tokens are sequences of characters."
+    },
+    {
+      "id": "M2",
+      "text": "Transformers replace neural networks.",
+      "correction": "Transformers are a type of neural network."
+    }
+  ]
+}

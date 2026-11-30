@@ -1,0 +1,18 @@
+{
+  "quiz": "0001",
+  "learner": "Kyle Remmenga",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": 8
+    },
+    {
+      "id": "q3",
+      "response": "Because the order of the words matters for the meaning of a sentence, so the model needs to know which word comes first."
+    }
+  ]
+}

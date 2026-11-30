@@ -1,0 +1,30 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Attention lets each word look at the other words around it and weigh how much each one matters for its own meaning. That is how a transformer uses context.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 16,
+      "tolerance": 0.5,
+      "rationale": "Each of the 4 words looks at all 4 words, including itself, so the total is 4 × 4 = 16."
+    },
+    {
+      "id": "q3",
+      "answer": "Transformers look at all the words at once, so without extra information about position they can't tell word order, and sentences like \"dog bites man\" and \"man bites dog\" would look the same.",
+      "accepted": [
+        "Because they process words in parallel, they have no built-in sense of order, so position has to be added.",
+        "Word order changes meaning, and attention alone treats the words like an unordered set.",
+        "Positional encoding is needed so the model knows which word comes first, second, and so on."
+      ],
+      "rationale": "A right answer must say that the model sees all the words at once (or without built-in order) and that order changes meaning. Naming positional encoding is a bonus but isn't required."
+    }
+  ]
+}

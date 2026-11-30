@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose a, the option that says the model reads one word at a time and remembers only the previous word. The right answer is b: attention lets each word look at the other words around it. Choosing a is the M1 misconception."
+      },
+      {
+        "id": "q2",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "The learner answered 8, but the answer is 16 and the tolerance is 0.5. Every one of the 4 words looks at all 4 words, so the total is 4 × 4 = 16. An answer of 8 is what you get by adding 4 + 4 instead of multiplying. Neither M1 nor M2 describes that slip, so no misconception is tagged."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner correctly says that word order changes meaning and that the model needs to know which word comes first. They don't say why a transformer needs help with this, which is that it looks at all the words at once and has no built-in sense of order. The rationale says a right answer must include that, so this gets partial credit."
+      }
+    ]
+  }
+}

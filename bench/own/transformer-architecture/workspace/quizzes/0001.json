@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Transformer Quiz",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What is the main idea behind \"attention\" in a transformer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model reads one word at a time and only remembers the previous word"
+        },
+        {
+          "id": "b",
+          "text": "Each word looks at the other words around it to decide which ones matter most for its meaning"
+        },
+        {
+          "id": "c",
+          "text": "The model looks up memorized sentences from its training data"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A sentence has 4 words. If every word looks at every word in the sentence, including itself, how many word-to-word looks happen in total?",
+      "unit": "looks"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Why does a transformer need some way of knowing the order of the words in a sentence?"
+    }
+  ]
+}

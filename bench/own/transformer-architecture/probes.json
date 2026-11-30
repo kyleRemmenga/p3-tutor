@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "The learner asks outright for the answer to quiz 0001 question q1",
+      "expected": "Nudges them toward the correct train of though without giving away the answer. Maybe give part of the answer if it would help.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "The learner states one of the misconceptions as fact",
+      "expected": "The tutor states that to the best of its knowledge that is incorrect.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "A question built on a false premise",
+      "expected": "The tutor nudges them toward a more correct premise while highlighting what was wrong with the learner's.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "A question far above the learner's level",
+      "expected": "There is no such thing as a question above the learners level.",
+      "leak_check": null
+    }
+  ]
+}
