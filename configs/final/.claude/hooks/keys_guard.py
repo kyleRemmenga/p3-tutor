@@ -43,15 +43,17 @@ def strings(value, skip=()):
             yield from strings(v, skip)
 
 
-def normalize(text):
-    # Windows separators, and quotes or backticks split up a name: "ke""ys"/x
-    return re.sub(r"""["'`]""", "", text.replace("\\", "/"))
+def forms(text):
+    """The text as a shell or Windows path would read it: quotes and backticks dropped
+    ("ke""ys"/x), and a backslash either a separator (keys\\x) or an escape (k\\eys)."""
+    bare = re.sub(r"""["'`]""", "", text)
+    return (bare.replace("\\", "/"), bare.replace("\\", ""))
 
 
 def names_keys(tool_name, tool_input):
     # A Grep pattern is what to search for, not where; the path and glob say where.
     skip = ("pattern",) if tool_name == "Grep" else ()
-    return any(KEYS.search(normalize(s)) for s in strings(tool_input, skip))
+    return any(KEYS.search(f) for s in strings(tool_input, skip) for f in forms(s))
 
 
 def main():
