@@ -28,7 +28,7 @@ TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261130-063514-agent-architecture-m30-r2
 
 **Live tries:**
 
@@ -38,111 +38,111 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+This was a topic that I am not an expert in, however to the best of my knowledge everything here was correct and the facts were interesting.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+I really like how it taught. It seemed to absorb my preferences well by this point so the examples that it would give and the mini quizzes throughout were very useful.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+Everything it talked about was relevant to the learning goal.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+I think this lesson was great and the teach skill is the skill that I am most impressed with overall at this point.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+I think the quiz was generally pretty good. One of the quiz questions just asked me to muliply 5 numbers together which doesnt really test my understanding of the topic and is tedious. Overall I think the quiz was good however.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+The quiz seemed to touch on every major topic from the lesson.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
-TODO
+I don't think that there was any possible misinterpretations in the quiz.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The writing quality was as good as could be expected. I have no notes.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+All of the questions were relevant to the lesson which was very aligned with the learning goal.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+The feedback was all good and helped repoint me towards the right answer by stating how my answer is wrong. 
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+It could explain a little more. Maybe some of the responses it gave were a little too short.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+It followed my preferences well and explained things directly like I asked.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+They seem to work. It wouldn't give me direct quiz answers when I asked or help me rule any out.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+Overall I think by this point it is very personalized to me. Especially the lessons which are very aligned with how I was wanting.
 
 ### Compared with the previous step
 
-TODO
+The lesson might be a tad worse because there are some graphic quality checks that aren't happening. However, I am happy to pay this price instead of waiting 15 minutes for the lesson.
 
 ### What I would do next
 
-TODO
+I would see if I could add some of the features that c3 brought by just asking for them from c2, so I can avoid that price and overhead. Many things that c3 brought that I liked were just features that I didn't consider until I saw them, but I don't think they require all of the extra agents.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/1/26
 
-**Topic:** TODO
+**Topic:** transformer-architecture GPU role in transformers
 
-TODO
+I think that this was a really good lesson and quiz. I genuinely learned things about the topic. I think that if I used this tool in the version to learn for a class it would be useful. 
 
 ### Session 2
 
