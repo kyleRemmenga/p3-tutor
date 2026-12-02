@@ -57,7 +57,7 @@ One or two sentences: as the requested length grows from 10 to 60 minutes, which
 For example: "The single-agent `c1-skills` loses more than `final` as lessons get longer, because one context writing a 60-minute lesson drifts from the plan, so its `teach_facts_correct` falls further from 10 to 60 minutes, and `final` wins more of the blind pairs at 60 minutes than at 10."
 It should be something you could be wrong about.
 
-TODO: your hypothesis.
+The single agent skills from c1-skills will produce shorter lessons as the time increases. I expect that the final will scale far better with the time allotted whereas the c1 version will be generally consistent across this difference.
 
 ---
 
@@ -72,7 +72,7 @@ Across all three lengths there are nine pairs: 8 of 9 gives a p-value of about 0
 An objective measure, such as `teach_facts_correct` or the judge's level fit, gives three numbers per cell, and you can see a difference only when it is larger than the spread between the three runs.
 So choose a Δ that is large enough to matter and large enough for three runs to see.
 
-TODO: your primary measure and your Δ, with the reason.
+I will be measuring a delta that is the teach length ratio. I am expecting that the longer lessons should produce proportionally longer content.
 
 ---
 
@@ -88,7 +88,7 @@ At least these:
 - **Cost against length:** tokens per minute of lesson for each config, and whether `final`'s overhead grows in step with length or faster.
   Say whether you divide by the minutes requested or by the estimated minutes.
 
-TODO: your measures, and how you compute each one.
+I will be measuring my subjective measure of the blind comparison against one another. Deciding on a preferred version against another. I will also assessing the lenth ratio as my primary metric as per my hypothesis. I will tally and use a ratio for the amount of cells that do not meet their target. Lastly, I will be using this cost against length measure where I will divide by the estimated minutes.
 
 ---
 
@@ -108,7 +108,7 @@ This is the default rule, and you can tighten it, but do not loosen it after you
 Then name the threats to validity you will report (lecture 22): blinding failures (your could-tell share at each length), judge bias toward longer outputs (lecture 24), the rough length estimate, and three runs per cell.
 Say which one worries you most for your hypothesis.
 
-TODO: confirm or tighten this rule, and name your threats to validity.
+I will confirm this rule. The biggest worry considering my hypothesis is the rough length estimate. I worry that this might not be the best way to access how long a lesson would take, considering things like figures or varying topic difficulties.
 
 ---
 
