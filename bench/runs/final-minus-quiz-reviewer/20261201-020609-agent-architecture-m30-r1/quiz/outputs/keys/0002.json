@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The dividing line is who owns the control flow: in a workflow the developer's code fixes the path; in an agent the model decides the next action and when to stop. Workflows can contain model calls (a), tool count does not matter (c), and model size does not define an agent (d).",
+      "distractors": {"a": "M10", "c": "M11", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes both steps and their order; the model only writes text inside one step. A model and a tool in the system do not make it an agent, and owning the final text is not owning the control flow. Workflows need no repeating loop.",
+      "distractors": {"b": "M13", "c": "M14", "d": "M15"}
+    },
+    {
+      "id": "q3",
+      "answer": "The steps and their order are known in advance, so they can be fixed in code.",
+      "accepted": [
+        "the steps are predictable",
+        "the steps are known ahead of time",
+        "the sequence is the same every time",
+        "the path is known in advance and does not vary",
+        "the steps are fixed and predictable"
+      ],
+      "rationale": "A fixed workflow fits when the steps and order can be written down beforehand, since then there is no need to pay for a model to choose them. An answer about task difficulty or importance misses that predictability of the path is the test."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The steps and order never change, so code can run them directly: cheaper, faster, and every booking gets the same checks. Letting a model decide risks skipping the training check (a). Workflows can call tools (b) and handle errors with ordinary code such as retries (c).",
+      "distractors": {"a": "M16", "b": "M13", "c": "M17"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Only the open-ended diagnosis has steps that cannot be listed beforehand, so the model needs to choose actions based on what comes back. The other three have a known path, so a fixed workflow fits; using tools alone does not call for an agent.",
+      "distractors": {"b": "M13", "d": "M13"}
+    },
+    {
+      "id": "q6",
+      "answer": 20,
+      "tolerance": 0.5,
+      "rationale": "Extra calls per question = 6 - 2 = 4. 4 x 500 = 2,000 extra calls, at $0.01 each = $20. An answer of 30 or 60 comes from using the wrong call count, such as 6 x 500 x 0.01 = $30 for the agent's whole cost, not the difference."
+    }
+  ]
+}

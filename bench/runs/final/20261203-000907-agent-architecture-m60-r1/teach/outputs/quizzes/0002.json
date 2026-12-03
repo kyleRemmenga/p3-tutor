@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells your makerspace assistant on Monday that they only book machines in the morning. On Tuesday, in a new session, the assistant offers them a 4 pm slot. Which change would let the assistant use that preference on Tuesday?",
+      "options": [
+        {"id": "a", "text": "Switch to a model whose context window is ten times larger"},
+        {"id": "b", "text": "Add a line to the system prompt telling it to remember students"},
+        {"id": "c", "text": "Save the preference to a store and load it at session start"},
+        {"id": "d", "text": "Keep Monday's context window open and reuse it for Tuesday"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent run makes 3 model calls. The system prompt and tool definitions are 1,000 tokens and the student's question is 200 tokens. After call 1 the model writes a 50-token tool request and the tool returns a 500-token result. After call 2 it writes a 50-token tool request and the tool returns a 250-token result. Call 3 produces the final answer. The program re-sends the full message list on every call. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant confidently states the wrong maximum spindle speed for the drill press. The logs show that the three manual chunks inserted into the context were all about the lathe. Where is the fault most likely?",
+      "options": [
+        {"id": "a", "text": "The search step returned chunks from the wrong machine's manual"},
+        {"id": "b", "text": "The context window was too small to hold the whole question"},
+        {"id": "c", "text": "The system prompt and tool definitions were counted twice"},
+        {"id": "d", "text": "The model forgot the drill press manual between two sessions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A research step needs the assistant to read about forty manual pages, but the main agent should end up with only a short summary in its window. Which context technique does this: clearing old tool results, compaction, or a sub-agent?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes to skip all context management by switching to a model with a one-million-token window. What is the best reason this does not remove the need to manage context?",
+      "options": [
+        {"id": "a", "text": "Models with large windows cannot call tools inside a loop"},
+        {"id": "b", "text": "A large window deletes older messages to make room for new"},
+        {"id": "c", "text": "Large windows count only the question and not the replies"},
+        {"id": "d", "text": "A fuller window costs more per call and is recalled less well"}
+      ]
+    }
+  ]
+}

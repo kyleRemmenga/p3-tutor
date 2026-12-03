@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16138,
+  "stop_reason": "end_turn",
+  "session_id": "94e16ab0-e454-44e5-a6ce-c8e39bcb2f25",
+  "total_cost_usd": 0.0885961,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15874,
+    "cache_read_input_tokens": 83641,
+    "output_tokens": 1672,
+    "output_tokens_details": {
+      "thinking_tokens": 549
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15874,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 26073,
+        "cache_creation_input_tokens": 807,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 807
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1672,
+      "cacheReadInputTokens": 83641,
+      "cacheCreationInputTokens": 15874,
+      "webSearchRequests": 0,
+      "costUSD": 0.0885961,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 549,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15874,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a manager locked in a windowless office. They're smart and good at deciding, but they can't touch anything or see outside. They can only slide written notes under the door, and notes come back the same way. That manager is the model.\n\nOutside is an assistant, the runner, who is your program. Before the day starts, the runner slides in a menu: \"I can look up the booking calendar. I can book a machine. I can search the manuals.\" Each item says what it does and what details it needs.\n\nYou ask a question: \"Is the laser cutter free Friday?\" The runner slides it in. The manager can't check the calendar, so they write a slip: \"Use *calendar lookup*: laser cutter, Friday.\" They don't do anything. They only ask. The runner reads the slip, does the lookup, and slides the result back: \"Booked 2–4pm.\" The manager reads it and writes the final answer: \"Free except 2–4pm.\"\n\nHere's how each part maps:\n- **The slip:** this is the tool call. It's just text naming a tool and its inputs.\n- **The runner doing the lookup:** your program runs the tool. The model never does.\n- **The result slip:** this goes back to the model as new text. The manager only knows what's on paper.\n- **Each new slip:** each round trip is a fresh visit to the manager. The runner has to include the earlier notes each time, because the manager remembers nothing between visits.\n\nThe analogy breaks in two places. The manager isn't a person with memory, so the runner re-sends the whole conversation every time. That is why long conversations cost more. Also, the menu descriptions are the only thing the manager has to go on when choosing a tool, so a vague description means a wrong pick.\n\nQuick check: if the manager writes \"book the laser cutter for Friday 3pm\", has anything been booked yet? Who makes it happen?",
+  "ttft_ms": 2283,
+  "type": "result",
+  "duration_ms": 16316,
+  "uuid": "7d817a39-ca20-4f8c-9d4e-6a62d6a539ae",
+  "ttft_stream_ms": 2021,
+  "time_to_request_ms": 103,
+  "first_content_frame_ms": 2021,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1672,
+      "cacheReadInputTokens": 83641,
+      "cacheCreationInputTokens": 15874,
+      "webSearchRequests": 0,
+      "costUSD": 0.0885961,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 549,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15874,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

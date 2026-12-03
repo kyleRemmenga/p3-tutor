@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions, so a preference must be saved outside the window and loaded into the new one. A larger window, a prompt line or an old window cannot hold what the next session never receives; a prompt line telling the model to remember shows the belief that memory is automatic."
+    },
+    {
+      "id": "q2",
+      "answer": 5000,
+      "tolerance": 0.5,
+      "rationale": "Call 1 = 1,000 + 200 = 1,200. Call 2 = 1,200 + 50 + 500 = 1,750. Call 3 = 1,750 + 50 + 250 = 2,050. Total = 5,000. An answer of 2,050 counts only the last call and shows the belief that cost equals the final call's size."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The inserted chunks were about the wrong machine, so retrieval is where the fault lies; the model answered from what it was given. A model cannot know a chunk is wrong, so search quality must be tested separately from the model."
+    },
+    {
+      "id": "q4",
+      "answer": "a sub-agent",
+      "accepted": ["sub-agent", "subagent", "sub agent", "a subagent", "a sub agent", "a sub-agent with a clean window", "sub-agent with a clean window"],
+      "rationale": "A sub-agent does the work in its own clean window and returns a short summary. Clearing results only removes old tool output and compaction summarises the same conversation, so neither moves the reading into a separate window."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A fuller window is billed on every call and the model recalls less from it as it fills (context rot), so a larger window does not remove the need to curate. A large window does not delete messages, does not stop tool use and counts replies as well as questions."
+    }
+  ]
+}

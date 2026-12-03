@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what separates an agent from one model call: a longer prompt, memory or a bigger context window still gives you a single call. Each trip around the loop is a fresh model call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only writes text: here, a request naming check_calendar with the machine and date. The program around it runs the tool, which is why the model never needs the tool's code."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. Nothing in the loop changes between steps, so more time gives the same edit and the same failure. The model already sees all 40 steps and still repeats itself, so more context or a firmer prompt does not help either. A step limit written in the agent program stops the loop and reports what happened; the budget also matters here, since every step is a paid model call."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 4. Each of the three tool requests is one call, and the final answer is a fourth call that reads all three results. Your reason is right too: one tool request per call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The program appends the result to what the model sees and calls it again, because the model has no other way to learn what the tool returned. Your group-chat comparison fits."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The name is part of what the model sees, but it is not enough. The model gets a definition for each tool: its name, a plain-language description of what it does and when to use it, and its parameters. Names like check_calendar are easy, but for similar tools the description is what the model chooses from, so write it carefully. This is the tool description from your mission."
+    }
+  ],
+  "summary": "You have the agent loop down: what makes an agent, what the model outputs when it picks a tool, what happens to the result, and that every step is a separate model call. Work on next: how the model chooses a tool (from the description, not just the name) and why the loop needs a limit even when context is large. Next step: write a description for check_calendar that says what it does, when to use it and what each argument means, then compare it with a name-only version."
+}

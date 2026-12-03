@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps no state between calls; it uses only the context the program sends, which includes the resent history. Option b imagines hidden storage inside the model."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A context window only holds text within one session. Remembering across visits needs saved data that the program loads into the next context."
+    },
+    {
+      "id": "q3",
+      "answer": "Each call resends the whole history, which grows every step, so later calls carry more tokens and the total grows faster than linearly.",
+      "accepted": ["history is resent each call and grows", "every call includes all the earlier steps, so later calls are bigger", "the context grows each step and is resent each time"],
+      "rationale": "Call k contains the prompt plus k-1 earlier results, so the total across calls is far above ten times a single call. A wrong answer says each call is billed the same size."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Retrieval loads only the matching sections just in time, keeping the context small. Pasting everything is the largest and costliest; a summary may lose the setting."
+    },
+    {
+      "id": "q5",
+      "answer": "Save the student's training status in a stored record, and have the program load it into the context at the start of the next session.",
+      "accepted": ["training status saved in a file or database and loaded into the prompt next visit", "a booking or training record stored outside the model and read back in by the program or a memory tool"],
+      "rationale": "Any persistent fact (training status, bookings, preferences) saved outside the model and loaded back by the program or a memory tool is correct. The reload step must be present; saying the model simply remembers is wrong."
+    }
+  ]
+}

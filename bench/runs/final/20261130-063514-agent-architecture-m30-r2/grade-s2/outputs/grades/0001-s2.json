@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the defining feature; a longer prompt, memory or a bigger context window still leaves you with one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only writes text, a request for the tool. The program around it runs the tool, which is why the model never needs the tool's code."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. Waiting feels reasonable because each step looks like progress, but nothing changes between steps: the model sees all 40 attempts and still repeats the same edit, so more time gives the same failure. The safeguard has to live in the agent program, because the model cannot be relied on to stop itself: a step limit ends the loop and reports what happened. It also protects your budget, since every step is a paid model call."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 4. Each tool request is one call, and the final answer is a fourth call that reads all three results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The program adds the result to what the model sees and calls it again, because the model has no other way to learn what the tool returned."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name is part of what the model sees, but the name alone is not enough. The model is given a definition for each tool: its name, a description of what it does and when to use it, and its parameters. A name cannot say what the arguments mean or when to choose this tool over a similar one, so the description is what the model decides from."
+    }
+  ],
+  "summary": "You have the agent loop down: what makes an agent, what the model outputs when it picks a tool, what happens to the result, and that every step is a separate model call. The one thing to work on is the safeguard around the loop: the agent program, not the model, must enforce a limit, because a model that is stuck will not stop on its own. Next step: for the makerspace assistant, write down the step limit you would set and what the assistant reports when it hits it. Also write a description for check_calendar, since q6 showed the model picks tools from descriptions, not names."
+}

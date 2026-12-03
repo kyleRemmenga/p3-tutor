@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fbfcfe; --text:#14181f; --muted:#5a6472; --rule:#dde3ec; --accent:#1d5fd1; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12151a; --text:#e6eaf0; --muted:#98a3b3; --rule:#2b323d; --accent:#7fb0ff; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; font-size:17px; }
+    main { max-width:46rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:1.8rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+    th { font-family:system-ui,sans-serif; font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A chunk of text the model reads or writes.</td></tr>
+    <tr><td>Context</td><td>The tokens the model is given for one response.</td></tr>
+    <tr><td>Context window</td><td>The limit on those tokens, output included.</td></tr>
+    <tr><td>Context rot</td><td>Recall gets worse as the context grows.</td></tr>
+    <tr><td>Session</td><td>One conversation or task; its context is dropped at the end.</td></tr>
+    <tr><td>Memory (notes)</td><td>Text saved outside the window, loaded back by the program.</td></tr>
+    <tr><td>Retrieval</td><td>Search chunks of a long document; put only the top few in context.</td></tr>
+  </table>
+  <h2>What is in the context at each call</h2>
+  <p>System prompt + tool definitions + all messages so far (requests and tool results) + room for the answer. The program re-sends it all each call, and every call is billed for all of it.</p>
+  <h2>What to do with each kind of content</h2>
+  <table>
+    <tr><th>Content</th><th>Action</th></tr>
+    <tr><td>Old tool result, no longer needed</td><td>Clear it</td></tr>
+    <tr><td>Long history near the limit</td><td>Compact into a summary</td></tr>
+    <tr><td>Fact needed next session (training status)</td><td>Save as a note</td></tr>
+    <tr><td>Fast-changing data (calendar slots)</td><td>Do not save; look up again</td></tr>
+    <tr><td>Long manual</td><td>Retrieve top chunks on demand</td></tr>
+    <tr><td>Current task steps</td><td>Keep in context</td></tr>
+  </table>
+  <h2>Check before you design</h2>
+  <ul>
+    <li>Is the model told this fact in this call? If not, it cannot use it.</li>
+    <li>Will the next step need this text word for word?</li>
+    <li>Does this have to survive the end of the session?</li>
+    <li>Could retrieval miss it, and what does the assistant say then?</li>
+  </ul>
+</main>
+</body>
+</html>

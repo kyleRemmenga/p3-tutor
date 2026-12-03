@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; the program resends the history it chooses to include. Options a and d treat the model or provider as holding state.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Between sessions the context is gone, so durable facts must be written to a store outside it and loaded when the next session starts. A larger window does not survive a session ending; the prompt cannot make the model remember.",
+      "distractors": {"a": "M4", "c": "M3", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "Cost and quality: every token sent is paid for on each call, and accuracy tends to drop as the context grows (context rot).",
+      "accepted": ["cost", "it costs more tokens each call", "long contexts reduce accuracy", "context rot", "more tokens means higher cost and worse recall", "tokens are billed every call"],
+      "rationale": "Fitting is not the same as free or good: input tokens are billed on every call, and recall degrades as context grows. Either reason is correct. An answer that says it will not fit shows M4."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Clearing old tool results with a short summary keeps the findings and frees space. A restart loses the progress, and a larger window keeps the clutter and the cost.",
+      "distractors": {"a": "M5", "b": "M4", "d": "M5"}
+    },
+    {
+      "id": "q5",
+      "answer": "In a store outside the context (a file or database), read into the context at the start of a session, or when a tool looks the student up.",
+      "accepted": ["in a file or database and loaded at session start", "saved in a database, loaded when the student starts a session", "external notes, read in when needed"],
+      "rationale": "Durable facts live outside the window and enter it only when loaded. An answer that says to keep it in the context or the model's memory shows M3 or M4."
+    }
+  ]
+}

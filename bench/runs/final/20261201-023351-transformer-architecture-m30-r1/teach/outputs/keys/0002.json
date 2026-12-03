@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A causal mask lets each position see itself and every earlier token, so the fourth position sees Define, cat, SEP and itself, and not the later \"pet\". Option a shows the idea that output tokens only see output; option d drops the token itself; option c ignores the mask."
+    },
+    {
+      "id": "q2",
+      "answer": 15,
+      "tolerance": 0,
+      "rationale": "Row i allows i cells, so 1+2+3+4+5+6 = 21 are allowed and 36 - 21 = 15 are blocked (the strict upper triangle: 5+4+3+2+1). An answer of 21 counts the allowed cells instead."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Row 1 allows only column 1. The other two cells hold minus infinity and get weight exp(-inf) = 0, so the single allowed cell takes all the weight: [1, 0, 0]. Option a is row 2, and [1/3, 1/3, 1/3] style answers ignore the mask."
+    },
+    {
+      "id": "q4",
+      "answer": "The input tokens come earlier in the same sequence, so causal self-attention already lets every output token see them.",
+      "accepted": [
+        "the input is part of the same sequence before the output, so output tokens attend to it with ordinary self-attention",
+        "input and output are in one sequence and the output tokens can attend to the earlier prompt tokens",
+        "because the prompt comes first in the sequence and the causal mask lets later tokens see earlier ones",
+        "the input is in the prompt, which earlier-position tokens the output can attend to"
+      ],
+      "rationale": "Putting input, separator and output in one stream means the input is earlier than the output, and a causal mask lets every token see all earlier tokens. Self-attention therefore does what cross-attention did. A response that says the model keeps a hidden encoder, or that the separator carries the input, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Wang et al. found causal decoders strongest zero-shot after purely unsupervised pretraining, but models with non-causal input visibility trained with masked language modeling and then multitask fine-tuned performed best overall in their experiments. So 'obsolete' is overstated. Options a and b overclaim; option d is false because decoder-only models can do zero-shot tasks."
+    }
+  ]
+}

@@ -98,13 +98,13 @@ An example of a finished entry:
 ### code-example
 
 - Kind: skill
-- Step added: final
-- With and without: none, built outside a review round
-- Kept in final: TODO
+- Step added: extras
+- With and without: not added in a quick round
+- Kept in final: No, this was added to meet the size minimum.
 
 ### figure-size-checker
 
 - Kind: subagent
-- Step added: final
-- With and without: none, built outside a review round
-- Kept in final: TODO
+- Step added: extras
+- With and without: not added in a quick round
+- Kept in final: No, this was added to meet the size minimum.

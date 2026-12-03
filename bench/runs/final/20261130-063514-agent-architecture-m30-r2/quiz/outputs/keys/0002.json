@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who decides the next step. In A the developer fixed the order, so it is a workflow. In B the model chooses the next tool at run time, so it is an agent. Code runs the steps in both, but running a step is not choosing it. Option a shows the belief that any model call makes an agent; b reverses the roles; d confuses executing a step with deciding it.",
+      "distractors": {"a": "M10", "b": "M11", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The order of steps is fixed in code, so this is a workflow even though it contains model calls and a tool that changes the calendar. Model calls and tools are parts both designs can have; only the owner of the control flow separates them. Option b shows M10 (model judgment on input makes an agent), c shows M13 (state-changing tools make an agent), and d shows M14 (a workflow cannot contain model calls).",
+      "distractors": {"b": "M10", "c": "M13", "d": "M14"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Booking has a known path, so a fixed workflow is cheaper and more predictable. Open questions have a path that varies, which is what an agent is for. Option a treats an agent as free to use everywhere, c tries to turn a varying task into a fixed one by hard-coding every case, and d reverses which task fits which design.",
+      "distractors": {"a": "M15", "c": "M17", "d": "M18"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the steps are the same every time, a fixed workflow gives the same result with fewer model calls, lower cost and behavior that is easy to test. An agent adds cost and unpredictability that buy nothing here. Option a treats flexibility as free, b thinks a tool needs an agent to be used, and c thinks agents are cheaper, when each of their steps is an extra model call.",
+      "distractors": {"a": "M15", "b": "M19", "c": "M16"}
+    },
+    {
+      "id": "q5",
+      "answer": 4.8,
+      "tolerance": 0.01,
+      "rationale": "Design G makes 5 model calls and design W makes 1, so G makes 4 more per question: 4 x 0.003 = 0.012 dollars, and over 400 questions that is 4.80 dollars. An answer of 6.00 comes from 5 x 0.003 x 400 with the workflow's call forgotten; 0.012 is the cost for one question only."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps needed cannot be known in advance; they depend on what each check shows.",
+      "accepted": [
+        "the steps are not known in advance",
+        "the path depends on what earlier results show",
+        "the next step depends on what the previous step returned",
+        "the steps can't be predicted ahead of time",
+        "the model has to choose the next check based on what it finds",
+        "the needed steps vary and depend on intermediate results",
+        "there are many possible causes, so the model must choose which check to do next based on what it finds",
+        "the model has to pick which tool to use based on the problem as it unfolds"
+      ],
+      "rationale": "Warping can have several causes, and which check comes next depends on what the last one showed, so the path cannot be written down ahead of time. That is when an agent's flexibility is worth its cost. Answers such as 'it is a hard question' or 'it needs a tool' miss that the deciding factor is whether the steps can be predicted."
+    }
+  ]
+}

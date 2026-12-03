@@ -1,18 +1,35 @@
 {
   "id": "0001",
   "items": [
-    {"id": "q1", "answer": "c",
-     "rationale": "The model only emits a tool_use request; the application runs the tool and returns the result.",
-     "distractors": {"a": "M1", "b": "M1"}},
-    {"id": "q2", "answer": 4, "tolerance": 0,
-     "rationale": "Three requests end in tool_use replies, and a fourth, carrying the third result, gets the final answer: tool calls + 1."},
-    {"id": "q3", "answer": "b",
-     "rationale": "Each request is stateless, so the full history is resent, and the tool_result carries the id of the request it answers.",
-     "distractors": {"a": "M2", "d": "M2"}},
-    {"id": "q4", "answer": "To stop a loop that never reaches end_turn from running forever and burning cost and time",
-     "accepted": ["prevent infinite loops", "avoid an infinite loop", "limit cost", "stop runaway loops", "the model might keep calling tools forever", "to prevent runaway cost"],
-     "rationale": "The loop continues while stop_reason is tool_use; a model or malformed tool can keep it there, so a cap bounds cost and time."},
-    {"id": "q5", "answer": "a",
-     "rationale": "Any stop reason other than tool_use ends the loop; end_turn means the model finished and its text is the answer."}
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Intensity 8 is far below break-even 60, so the step is memory-bound. Doubling math capacity without more bandwidth leaves the time set by memory movement. Choosing a or d shows the belief that a faster GPU always means a faster model.",
+      "distractors": {"a": "M1", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 160,
+      "tolerance": 1,
+      "rationale": "2 x 40 x 8 x 128 x 2 bytes = 163,840 bytes, which is 160 KiB. An answer of about 164 used 1000 bytes per KB; an answer of 80 forgot the factor of 2 for keys and values."
+    },
+    {
+      "id": "q3",
+      "answer": "It reorders the computation into blocks that stay in on-chip SRAM, so less data moves to and from HBM; the math is unchanged.",
+      "accepted": ["tiling", "it uses tiling to avoid writing the N by N matrix to HBM", "it reduces memory traffic between HBM and SRAM", "it avoids writing the attention matrix to memory", "less memory movement, same math"],
+      "rationale": "FlashAttention is exact; it changes only memory access by tiling so the N by N score table stays on chip. An answer that says it approximates or skips comparisons shows M3."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Splitting each weight matrix across GPUs, with partial results exchanged every layer, is tensor parallelism. Pipeline splits by layers; data parallelism copies the whole model.",
+      "distractors": {"a": "M2", "b": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "arithmetic intensity",
+      "accepted": ["intensity", "operations per byte", "ops per byte", "ops:byte", "math per byte moved", "ops per byte moved"],
+      "rationale": "Each weight read from memory is reused across every request in the batch, so math per byte moved rises and the step moves toward compute-bound."
+    }
   ]
 }

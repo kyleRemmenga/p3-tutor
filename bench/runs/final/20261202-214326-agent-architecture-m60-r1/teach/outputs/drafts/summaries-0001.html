@@ -1,0 +1,58 @@
+<!-- after section: The context window: everything the model sees -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context is the text the model sees on one call, and the context window is the limit on it. That text includes the system prompt, tool definitions, messages and tool results. The model keeps nothing between calls: your program resends the whole history each time.</p>
+</div>
+
+<!-- after section: Context across the steps of one run -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>One question can take several model calls, and each call resends the fixed part plus all history so far. In the laser cutter example, a final window of 3,800 tokens cost 11,230 input tokens across four calls. Cost is roughly the sum of all the windows sent.</p>
+</div>
+
+<!-- after section: When the window fills, and before -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A window that fits is not free or safe to fill. Cost grows from the first token, and recall drops as the window grows, which Anthropic calls context rot. The aim is the smallest set of high-signal tokens.</p>
+</div>
+
+<!-- after section: Managing context inside a run -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Your program can edit the history before each call. Clearing old tool results swaps raw text for a stub; compaction starts a new window from a summary. For short runs like the makerspace chat, do the simplest thing that works.</p>
+</div>
+
+<!-- after section: Between sessions: notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The window is gone when a run ends, so remembering a student is your system's job: the program saves notes and loads them next visit. Save small, durable facts, such as a student's completed trainings, not transcripts or manual text.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right manual page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval looks up the few passages that matter and puts only those in the window. Up-front retrieval searches before the first call; just-in-time retrieval has the model call a search tool mid-run. The model only asks; your program runs the search.</p>
+</div>
+
+<!-- after section: Worked example and practice -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Ana's two sessions used all three memories: retrieval brought in manual passages, clearing dropped them, and a short note was saved. Two weeks later the note was only a hint, so the assistant checked the training database for anything that mattered.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">3 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>The model sees only the context window, and your program rebuilds it on every call (The context window).</li>
+      <li>Inside one run the window grows each step, so cost follows the sum of all windows sent, not the last one (Context across the steps of one run).</li>
+      <li>A bigger window is not a reason to fill it: every token costs on every call, and recall drops as context grows (When the window fills, and before).</li>
+      <li>Between sessions the model remembers nothing, so your program saves small, durable notes and loads them next visit (Between sessions: notes as memory).</li>
+      <li>Retrieval puts a few relevant manual passages in the window through a search tool your program runs (Retrieval: finding the right manual page).</li>
+    </ul>
+    <p><strong>Mission link:</strong> these are the choices behind "what does the model see on each call, and what does that cost?", the question your design review will ask.</p>
+    <p><strong>Say it in your own words:</strong> a student returns two weeks later and the assistant must recognise them. Explain why a 1-million-token window alone would not do this, and what has to happen instead.</p>
+    <p>Quiz 0002 covers this lesson: ask for it when you want to check what stuck.</p>
+  </div>
+</section>

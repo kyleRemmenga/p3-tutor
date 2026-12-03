@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a language model, while an agent is the kind of system that does."},
+        {"id": "b", "text": "In a workflow, the developer's code fixes the sequence of steps in advance; in an agent, the model chooses the next step and when to stop."},
+        {"id": "c", "text": "A workflow can use only one tool, while an agent can use several; the number of tools is the dividing line."},
+        {"id": "d", "text": "An agent is a workflow run with a bigger model, since a larger model is what lets a system plan its own steps."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant is built like this. For every question, the code (1) calls search_manuals with the student's question, (2) sends the returned passages and the question to the language model in one call to write an answer, (3) shows that answer. The model never chooses a tool or a step. How should this system be described?",
+      "options": [
+        {"id": "a", "text": "A workflow. The model writes text, but the code fixed the steps and their order, so the model owns none of the control flow."},
+        {"id": "b", "text": "An agent, because a language model and a tool are both involved in producing the answer."},
+        {"id": "c", "text": "An agent, because the model's text is the last thing the student sees, so the model controls the outcome."},
+        {"id": "d", "text": "Neither. Anything without a loop that repeats until the model is done is not a workflow or an agent."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence: what must be true about a task's steps for a fixed workflow to be a better choice than an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "After a student confirms a booking, your assistant must always do the same four things in the same order: re-check that the time slot is still free, check the student's training record, create the booking, send a confirmation email. A teammate proposes building this part as an agent. What is the best design for this part?",
+      "options": [
+        {"id": "a", "text": "An agent, so it can skip the training check when a student seems experienced and save a call."},
+        {"id": "b", "text": "An agent, because the steps call tools, and only agents are able to call tools."},
+        {"id": "c", "text": "An agent, because only an agent can recover when a step fails; a workflow has no way to handle errors."},
+        {"id": "d", "text": "A fixed workflow. The order never varies, so code can run it, and every booking gets the same checks."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace request is the best candidate to hand to an agent, rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "\"What are the shop's opening hours?\" The answer sits on one page and is the same every time."},
+        {"id": "b", "text": "\"Book the laser cutter for Friday at 2 pm.\" It always means: check the slot, check training, then book."},
+        {"id": "c", "text": "\"My 3D print keeps failing at layer 20. What is wrong?\" It might need manual lookups, the maintenance log and follow-up searches, and no one can say beforehand which or how many."},
+        {"id": "d", "text": "\"Email me the free machine slots every Monday.\" It is one calendar query run on a schedule."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow answers each manual question with exactly 2 model calls. An agent answering the same kind of question averages 6 model calls, since each step is a separate call. Assume every call costs $0.01. For 500 questions, how much more does the agent cost than the workflow, in dollars?",
+      "unit": "dollars"
+    }
+  ]
+}

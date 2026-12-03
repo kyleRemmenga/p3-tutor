@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant for twelve steps in one request. At step 12, how does the model have access to what happened in steps 1 to 11?",
+      "options": [
+        {"id": "a", "text": "It stored those steps itself, so the program sends only step 12"},
+        {"id": "b", "text": "It fetches those steps from the booking system when it needs them"},
+        {"id": "c", "text": "The program includes those steps in the input it sends for step 12"},
+        {"id": "d", "text": "Those steps were added to its training before it answered step 12"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request starts with 2,000 tokens of context (system prompt, tool descriptions and the question). The model is called three times: the first two calls each end with a tool request, and each tool request plus its result adds 500 tokens to the history. The third call writes the final answer. Counting only input tokens, how many tokens are sent across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team must choose what the assistant saves in a notes file between sessions. Which item is the best fit for that file?",
+      "options": [
+        {"id": "a", "text": "Each student's training status and current bookings"},
+        {"id": "b", "text": "The full word-for-word transcript of every chat held"},
+        {"id": "c", "text": "Every manual page the assistant has ever searched"},
+        {"id": "d", "text": "The system prompt that the program sends every call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, explain why searching the manuals for the best passages costs less per request than putting the whole manual in the system prompt."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, what is compaction, and when is it used?"
+    }
+  ]
+}

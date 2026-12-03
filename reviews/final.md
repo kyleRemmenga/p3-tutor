@@ -162,9 +162,9 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### transformer-architecture
 
-TODO
+I believe that the final is far better than the baseline. Especially when it come to the lesson. The lesson is so much better in the final than the baseline it is a world of difference. The quiz is really difficult to determine a meaningful difference. The grading is also a lot better in the final than the baseline which is really important for the learning process in the tutor.
 
 ### TODO: your second test topic's id
 

@@ -1,0 +1,39 @@
+<!-- after section: The context window -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context window is all the text the model can reference on one call, measured in tokens. Everything in the request counts, and you pay for it on every call. More tokens can cause context rot, so aim for the smallest set of high-signal tokens.</p>
+</div>
+
+<!-- after section: What is kept between steps -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The model keeps nothing between calls. Your program resends the history each time, so the window and the cost grow with every step. To trim it, use tool-result clearing (drop old raw results) or compaction (summarize, then start a fresh window).</p>
+</div>
+
+<!-- after section: What is kept between sessions: notes -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>When a session ends, the window is gone, so anything lasting must be saved outside it. This is structured note-taking: a tool writes a short note, and the program loads it into the system prompt next session. Keep notes short, since they cost tokens on every call.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right manual page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval fetches only the relevant piece of a large store into context, so a 200-page manual does not ride along on every call. A <code>search_manuals(query)</code> tool returns a few passages. Retrieval can run up front or just-in-time.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="box summary">
+    <ul>
+      <li>The context window (The context window) is everything the model sees on one call, you pay for it on every call, and more tokens can mean worse recall.</li>
+      <li>The model keeps nothing between calls (What is kept between steps); your program resends the history and can trim it by clearing old results or compaction.</li>
+      <li>Only what you save outside the window survives a session ending (What is kept between sessions: notes), so durable facts like training status go in short notes.</li>
+      <li>Large stores like manuals are searched, and only a few passages enter the context (Retrieval: finding the right manual page).</li>
+    </ul>
+    <p><strong>Your mission:</strong> these four ideas are how you decide what the makerspace assistant keeps in context, what it saves between sessions, and how it finds the right manual page, while keeping cost per request low.</p>
+    <p><strong>Say it in your own words:</strong> a teammate says "the model remembers the calendar result from step 1, so we do not need to do anything." Explain what is wrong with that, and what actually decides whether the result is still in view at step 6.</p>
+    <p>Quiz 0002 covers this lesson: ask for it when you want to check what stuck.</p>
+  </div>
+</section>

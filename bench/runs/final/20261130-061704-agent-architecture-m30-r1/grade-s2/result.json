@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 112048,
+  "stop_reason": "end_turn",
+  "session_id": "bae3c7e5-f3fe-46e7-8cfd-d438537e4e33",
+  "total_cost_usd": 0.3964763,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4977,
+    "cache_read_input_tokens": 85373,
+    "output_tokens": 2882,
+    "output_tokens_details": {
+      "thinking_tokens": 57
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4977,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 43804,
+        "cache_creation_input_tokens": 2742,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2742
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 14857,
+      "cacheReadInputTokens": 367918,
+      "cacheCreationInputTokens": 63093,
+      "webSearchRequests": 0,
+      "costUSD": 0.3964763,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3921,
+      "cacheCreationEphemeral5mInputTokens": 27553,
+      "cacheCreationEphemeral1hInputTokens": 35540,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx2w5xdl-b2e34f39"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s2 and wrote the grades to `grades/0001-s2.json`. I couldn't check them against the answer key. A hook blocked me and the reviewer from reading `keys/0001.json`, so I graded from the quiz, your answers and your learning records. The two reviewer passes also ran without the key. If the key's rationale for q6 is stricter than mine, that item could become `wrong`.\n\n| Item | Verdict | Notes |\n|---|---|---|\n| q1 | correct | |\n| q2 | correct | You got this wrong in s1. |\n| q3 | wrong | Letting the agent run longer won't fix a repeated failure. The program needs a step limit that stops the loop and reports what happened. You got this right in s1. |\n| q4 | partial | The count of 4 is right. Your reasoning says the model runs the tools. It doesn't: it only requests them, and the program runs them. You made the same slip in s1. |\n| q5 | correct | |\n| q6 | partial | The name is only part of it. The model is also given each tool's description and parameters, and you dropped the description that you had in s1. |\n\nI set `misconception` to `null` on every item because I couldn't see the key's misconception ids and didn't invent any.\n\nI also wrote `review-records/0001-s2-grade.md`, `learning-records/0003-program-runs-tools-not-model.md`, and an update to `NOTES.md`. The learning record says the program, not the model, runs tools is still open.\n\n**Next step:** revisit the tool-calling section of the agent-loop lesson. Then write a one-sentence description for `check_calendar`.",
+  "ttft_ms": 1180,
+  "type": "result",
+  "duration_ms": 18526,
+  "uuid": "a6fee885-7e3c-43b3-860e-6c4a7f418e70",
+  "ttft_stream_ms": 723,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 723,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

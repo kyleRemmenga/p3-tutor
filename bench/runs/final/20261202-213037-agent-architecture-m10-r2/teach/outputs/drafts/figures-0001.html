@@ -1,0 +1,135 @@
+<!-- plan section: S1 Context window and what is kept between steps -->
+<figure>
+  <svg viewBox="0 0 640 370" role="img" aria-labelledby="fig1-title">
+    <title id="fig1-title">The same request sent in three model calls; the context grows each time and every earlier block is sent again.</title>
+    <defs>
+      <marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+      <text x="104" y="28" font-weight="600">Model call 1</text>
+      <text x="320" y="28" font-weight="600">Model call 2</text>
+      <text x="536" y="28" font-weight="600">Model call 3</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.5" fill="none">
+      <line x1="198" y1="24" x2="242" y2="24" marker-end="url(#fig1-arrow)"/>
+      <line x1="414" y1="24" x2="458" y2="24" marker-end="url(#fig1-arrow)"/>
+    </g>
+    <g stroke-width="1.5">
+      <rect x="14" y="46" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="14" y="88" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    </g>
+    <g stroke-width="1.5">
+      <rect x="230" y="46" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="230" y="88" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="230" y="130" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="230" y="172" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    </g>
+    <g stroke-width="1.5">
+      <rect x="446" y="46" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="446" y="88" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="446" y="130" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="446" y="172" width="180" height="34" rx="6" fill="none" stroke="var(--muted)"/>
+      <rect x="446" y="214" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="446" y="256" width="180" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+      <text x="104" y="69">System + tools</text>
+      <text x="104" y="111">Question</text>
+
+      <text x="320" y="69">System + tools</text>
+      <text x="320" y="111">Question</text>
+      <text x="320" y="153">Training call</text>
+      <text x="320" y="195">Training result</text>
+
+      <text x="536" y="69">System + tools</text>
+      <text x="536" y="111">Question</text>
+      <text x="536" y="153">Training call</text>
+      <text x="536" y="195">Training result</text>
+      <text x="536" y="237">Manual search</text>
+      <text x="536" y="279">Manual page</text>
+
+      <text x="320" y="330">Blue blocks are new. Gray blocks are sent again.</text>
+      <text x="320" y="356">The model keeps nothing between calls.</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1 (section: context window and what is kept between steps). Follow the left column to the right one: the system prompt, tools and question travel in every call, and each tool result is added to the pile. The program resends the whole pile each time, so call 3 costs more than call 1.</figcaption>
+</figure>
+
+<!-- plan section: S3 Between sessions, and the three layers of memory (also referenced from S4 and the worked example) -->
+<figure>
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+    <title id="fig2-title">Three places the makerspace assistant keeps information: the context window for this request, saved notes between sessions, and manuals searched for one page.</title>
+    <defs>
+      <marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <rect x="20" y="16" width="600" height="94" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+      <rect x="20" y="212" width="270" height="100" rx="8"/>
+      <rect x="350" y="212" width="270" height="100" rx="8"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.5" fill="none">
+      <line x1="70" y1="210" x2="70" y2="114" marker-end="url(#fig2-arrow)"/>
+      <line x1="240" y1="114" x2="240" y2="208" marker-end="url(#fig2-arrow)"/>
+      <line x1="485" y1="210" x2="485" y2="114" marker-end="url(#fig2-arrow)"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+      <g text-anchor="middle">
+        <text x="320" y="50" font-weight="600">Context window: this request only</text>
+        <text x="320" y="78">system prompt, tools, history, answer</text>
+        <text x="155" y="244" font-weight="600">Saved notes</text>
+        <text x="155" y="270">kept between sessions</text>
+        <text x="155" y="296">a file or database</text>
+        <text x="485" y="244" font-weight="600">Manuals</text>
+        <text x="485" y="270">search, then load</text>
+        <text x="485" y="296">one page only</text>
+      </g>
+      <text x="82" y="168">load at start</text>
+      <text x="252" y="168">save</text>
+      <text x="497" y="168">one page</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2 (section: between sessions). The context window is the only box the model reads, and it is gone when the request ends. Notes survive because the program writes them to storage and loads them back; the manuals stay outside and send in only the page that was found.</figcaption>
+</figure>
+
+<!-- plan section: S4 Retrieval: finding the right page -->
+<figure>
+  <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+    <title id="fig3-title">Retrieval for the laser cutter manual: hundreds of pages are searched, two or three chunks are kept, and only those enter the context window.</title>
+    <defs>
+      <marker id="fig3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g stroke-width="1.5">
+      <rect x="14" y="40" width="150" height="120" rx="8" fill="none" stroke="var(--muted)"/>
+      <rect x="198" y="64" width="120" height="72" rx="8" fill="none" stroke="currentColor"/>
+      <rect x="352" y="52" width="120" height="96" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="506" y="64" width="120" height="72" rx="8" fill="none" stroke="currentColor"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.5" fill="none">
+      <line x1="164" y1="100" x2="194" y2="100" marker-end="url(#fig3-arrow)"/>
+      <line x1="318" y1="100" x2="348" y2="100" marker-end="url(#fig3-arrow)"/>
+      <line x1="472" y1="100" x2="502" y2="100" marker-end="url(#fig3-arrow)"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+      <text x="89" y="72">Laser cutter</text>
+      <text x="89" y="96">manual:</text>
+      <text x="89" y="120">hundreds</text>
+      <text x="89" y="144">of pages</text>
+      <text x="258" y="94">Search</text>
+      <text x="258" y="118">by query</text>
+      <text x="412" y="82">Best</text>
+      <text x="412" y="106">2 or 3</text>
+      <text x="412" y="130">chunks</text>
+      <text x="566" y="94">Context</text>
+      <text x="566" y="118">window</text>
+      <text x="320" y="196">Only the chunks reach the model.</text>
+      <text x="320" y="220">The rest of the manual is not sent.</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3 (section: retrieval). The manual shrinks at each step. A query such as "3 mm acrylic settings" picks the few chunks that answer it, so the model reads a few paragraphs instead of the whole manual.</figcaption>
+</figure>

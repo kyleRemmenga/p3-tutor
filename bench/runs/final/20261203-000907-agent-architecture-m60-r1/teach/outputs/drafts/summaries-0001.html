@@ -1,0 +1,46 @@
+<!-- after section: The context window and tokens -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context window is all the text the model can see in one call, reply included, and it is measured in tokens. The model keeps nothing between calls. Anything that looks like memory is the program putting text back into the next request.</p>
+</div>
+
+<!-- after section: Between steps: the context grows -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Between steps, your program keeps the message list. It appends each tool request and result and re-sends the whole list on every call. The context only grows, so a run costs the sum of all calls: 12,500 input tokens in Figure 1, not the last bar's 4,550.</p>
+</div>
+
+<!-- after section: When the context gets full or noisy -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Context rot means the model recalls less as the window fills, so a big window does not remove the need to curate it. That curation is context engineering. Its three tools, lightest first, are clearing old tool results, compaction and a sub-agent with a clean window.</p>
+</div>
+
+<!-- after section: Between sessions: notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Memory is information the program saves outside the context window and loads into a later one, because a session's window is gone when it ends. The program can load it by lookup, or the model can read and write it through a memory tool.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right manual page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval keeps the manuals outside the window and puts in only the few chunks that match each question by meaning. It can run up front, before the first call, or as a <code>search_manuals</code> tool the model calls when it decides to.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>From "The context window and tokens": the model keeps nothing between calls, and your program decides which text goes into each request.</li>
+      <li>From "Between steps": the program re-sends the whole message list on every call, so a run costs the sum of all calls.</li>
+      <li>From "When the context gets full or noisy": a large window does not remove the need to manage context, because cost rises and recall falls (context rot) as it fills.</li>
+      <li>From "Between sessions": memory is data the program saves outside the window and loads back in, by lookup or through a memory tool.</li>
+      <li>From "Retrieval": long reference text like manuals stays outside the window, and only the best-matching chunks are fetched per request.</li>
+    </ul>
+    <p><strong>For your mission:</strong> these are the choices you must defend at the design review: what the assistant keeps in context, what it saves between sessions, how it finds the manual page, and what each request costs.</p>
+    <p><strong>Say it in your own words:</strong> a student mentions in message one that they are left-handed, and the assistant uses it ten messages later. A month later the same student returns and the assistant knows their laser cutter training. Explain, for each case, what the program did to make that possible and why the model could not do it alone.</p>
+    <p>When you are ready to check what stuck, ask me for quiz 0002.</p>
+  </div>
+</section>

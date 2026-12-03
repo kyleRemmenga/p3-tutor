@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team wants the assistant to remember each student's preferred machines from one semester to the next. Which design makes that work?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger context window, so older chats still fit"},
+        {"id": "b", "text": "Have the program save a short note and load it at each session start"},
+        {"id": "c", "text": "Tell the model in its system prompt to remember every student it meets"},
+        {"id": "d", "text": "Ask the model to repeat the preference back at the end of each chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A 3D printer question takes three model calls. The system prompt and tool definitions take 800 tokens and the question takes 40. After call 1 the model writes a 50-token tool request and the tool result adds 2,000 tokens. After call 2 the model writes another 50-token request and its result adds 500 tokens. Nothing is ever removed from the context. How many input tokens are sent to the model across all three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The model has used a 2,000-token manual passage and written the facts it needs into its own reply. Which item can your program most safely clear from the next call to save tokens?",
+      "options": [
+        {"id": "a", "text": "The student's original question, since the model has already read it"},
+        {"id": "b", "text": "The tool definitions, since the model has already seen all of them"},
+        {"id": "c", "text": "The system prompt, since the model has already followed its rules"},
+        {"id": "d", "text": "The raw passage text, since the model's own note keeps its facts"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A saved note from eight months ago says a student passed laser cutter training. Today the student asks the assistant to book the laser cutter. What should the assistant do first?",
+      "options": [
+        {"id": "a", "text": "Book it, because the note is a saved record and is therefore reliable"},
+        {"id": "b", "text": "Ask the student to confirm that they passed the training back then"},
+        {"id": "c", "text": "Look up the training record with a tool before it books the machine"},
+        {"id": "d", "text": "Delete the note, because notes older than a month cannot be trusted"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What is the name for the effect where a model recalls details less accurately as its context grows longer?"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!-- after section: What the model sees, and what is kept between steps -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context is the tokens given to the model on one call. The model keeps nothing between calls, so the program resends the whole history at every step. That pile of resent text is all the "memory" a request has, and each call pays for it.</p>
+</div>
+
+<!-- after section: Context is a limited resource -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A bigger window does not mean you should fill it. Context rot is the drop in recall as the token count grows, so context is a finite resource. Aim for the smallest set of useful tokens, and use compaction when a request nears the limit.</p>
+</div>
+
+<!-- after section: Between sessions: notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>When a request ends, its context is gone. Memory between sessions is notes the program writes to storage outside the window and loads back later. Save facts that outlive a request, such as training status, and skip chatter.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval fetches only the needed text from a larger store and puts it in context. Just-in-time retrieval keeps lightweight identifiers and loads the data with tools at runtime. For the manuals, a <code>search_manuals</code> tool returns the two or three best passages.</p>
+</div>
+
+<!-- after section: Worked example and practice -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Each part of a request maps to one layer. The growing pile across the model calls is context, the notes loaded at the start and saved after are memory between sessions, and the returned passage is retrieval.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">1 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>Context is what the model sees on one call, and the program rebuilds and resends it every step (from "What the model sees, and what is kept between steps").</li>
+      <li>Context is a finite resource, so keep it small: cost rises and recall falls as it grows (from "Context is a limited resource").</li>
+      <li>Memory between sessions is notes the program saves outside the window and loads back (from "Between sessions: notes as memory").</li>
+      <li>Retrieval puts only the needed manual passage in context, when it is needed (from "Retrieval: finding the right page").</li>
+    </ul>
+    <p><strong>For your mission:</strong> these four ideas are the choices you will defend at your design review: what the assistant keeps in context, what it saves, and how it finds the right manual page, within a small budget.</p>
+    <p><strong>Say it in your own words:</strong> the model keeps nothing between calls, so where does the assistant's "memory" actually live, within one request and between sessions? Write it before you move on.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask for it when you want to check what stuck.</p>
+  </div>
+</section>

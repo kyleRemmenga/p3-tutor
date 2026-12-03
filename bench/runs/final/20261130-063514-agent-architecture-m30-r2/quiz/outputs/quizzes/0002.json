@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In makerspace assistant A, Python code always runs search_manuals and then asks the model to write the answer. In assistant B, Python code loops: it runs whichever tool the model requests and repeats until the model writes an answer. Which statement correctly says who decides which step comes next?",
+      "options": [
+        {"id": "a", "text": "Both are agents and the model decides in both, because each one calls a language model and uses a tool."},
+        {"id": "b", "text": "The model decides in A, since only it can read the manual; the code decides in B, since the code is what runs the loop."},
+        {"id": "c", "text": "The developer decided in A; the model decides in B. That is the line between a workflow and an agent."},
+        {"id": "d", "text": "Python code decides in both, since it executes every step, so the two are the same kind of system."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking feature of your assistant is code that always runs these steps in this order: (1) a model call pulls the machine, date and time out of the student's message; (2) code calls check_calendar; (3) if the slot is free, code calls book_slot; (4) a model call writes the confirmation message. Is this an agent or a workflow?",
+      "options": [
+        {"id": "a", "text": "A workflow: code, not the model, decides what runs next, and the model only does the language parts."},
+        {"id": "b", "text": "Two model calls that interpret what a student wrote are judgment calls, so the system is an agent."},
+        {"id": "c", "text": "Since book_slot changes something in the real world, a system that uses it has to be an agent."},
+        {"id": "d", "text": "Neither: any system that contains a model call is an agent, and this one is too rigid to be one."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team must choose the overall design for an assistant that handles two kinds of request. Booking always follows the same path: check the calendar, book, confirm. Open questions, such as \"My print keeps warping; can I fix it before my Friday slot?\", may involve the manuals, the calendar and the training record in a different mix each time. Cost per request matters. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "One agent for everything: a loop that can handle the hard questions can handle bookings too, and building two things is wasted effort."},
+        {"id": "b", "text": "A fixed workflow for booking and an agent for open questions."},
+        {"id": "c", "text": "A fixed workflow for everything, with a hard-coded branch for each kind of question students could ask, so no step is ever left to the model's choice."},
+        {"id": "d", "text": "An agent for booking, since it changes the calendar and so needs the model's judgment, and a fixed workflow for open questions, since the manuals do not change."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students often ask, \"What are the safety rules for the 3D printer?\" Every such question is answered with the same two steps: search the manuals for the printer's safety section, then write an answer from what was found. Each model call costs money, and the team wants low cost per question and behavior that is easy to test. Which design is better?",
+      "options": [
+        {"id": "a", "text": "An agent, since the model might find a better route and the freedom to do so costs nothing."},
+        {"id": "b", "text": "A search tool can only be used well when the model itself chooses when to call it, so an agent."},
+        {"id": "c", "text": "Agents skip steps they do not need, so an agent comes out cheaper than a fixed two-step script."},
+        {"id": "d", "text": "A fixed workflow, because with known steps it gives the same answer for fewer model calls."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For the 3D printer safety question, design W is a fixed workflow: code runs search_manuals once, then makes one model call that writes the answer. Design G is an agent that makes 5 model calls per question on average (each tool request and the final answer are each one model call). Assume every model call costs 0.003 US dollars and tool runs are free. How many more US dollars does design G cost than design W over 400 questions?",
+      "unit": "USD"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks, \"My print keeps warping; what should I check?\" In one sentence, say why this request suits an agent better than a fixed workflow."
+    }
+  ]
+}

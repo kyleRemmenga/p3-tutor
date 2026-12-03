@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is on step 5 of answering one student's question. What does the model see when step 5 is called?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, since earlier steps are already finished"},
+        {"id": "b", "text": "Whatever the program sends: prompt, tools, and all messages so far"},
+        {"id": "c", "text": "Its own internal memory of steps 1 to 4, kept inside the model"},
+        {"id": "d", "text": "Every conversation the assistant has ever had with any student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats for an hour, closes the browser, and returns tomorrow. With no extra design work, what does the assistant know about the earlier chat?",
+      "options": [
+        {"id": "a", "text": "Everything, because the context window keeps the full chat history"},
+        {"id": "b", "text": "A summary the model wrote itself and kept inside its own weights"},
+        {"id": "c", "text": "Nothing, because the old window is gone and nothing was saved"},
+        {"id": "d", "text": "Only the last few messages, because older ones are dropped first"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor's budget is tight. Which design keeps the cost per request lowest while still answering manual questions correctly?",
+      "options": [
+        {"id": "a", "text": "Put all manuals in the prompt so the model never needs a search"},
+        {"id": "b", "text": "Search the manuals and add only the few best-matching chunks"},
+        {"id": "c", "text": "Use a huge window and resend the whole chat on every step"},
+        {"id": "d", "text": "Ask the student to paste in the manual page they need"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one kind of information in the makerspace assistant that should be saved as a note between sessions, and say in one sentence why it is not a good fit for retrieval over the manuals."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, explain why a longer conversation makes each further step of the agent more expensive."
+    }
+  ]
+}

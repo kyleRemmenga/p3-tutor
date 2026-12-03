@@ -1,0 +1,162 @@
+<!-- plan section: S2 The two limits: compute-bound vs memory-bound (Figure 1) -->
+<figure>
+  <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig1-title">
+    <title id="fig1-title">Data flows from big memory through a narrow pipe to the compute cores; either the pipe or the cores can be the limit.</title>
+    <defs>
+      <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="40" width="150" height="130" rx="8"/>
+      <rect x="358" y="40" width="262" height="130" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <line x1="174" y1="105" x2="354" y2="105" stroke-width="4" style="stroke: var(--accent)" marker-end="url(#arrow1)"/>
+      <rect x="20" y="200" width="290" height="64" rx="8" style="stroke: var(--warn)"/>
+      <rect x="334" y="200" width="286" height="64" rx="8"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="95" y="98" font-weight="700">HBM</text>
+      <text x="95" y="122">big memory</text>
+      <text x="264" y="84">narrow pipe</text>
+      <text x="264" y="140">bytes moved</text>
+      <text x="489" y="98" font-weight="700">Compute cores</text>
+      <text x="489" y="122">(tensor cores)</text>
+      <text x="165" y="226" font-weight="700">Memory-bound</text>
+      <text x="165" y="250">pipe full, cores idle</text>
+      <text x="477" y="226" font-weight="700">Compute-bound</text>
+      <text x="477" y="250">cores busy, pipe idle</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1 (section S2). Every number the cores use must first cross the pipe. When an operation does little math per byte moved, the pipe is the limit and the cores wait; when it does a lot, the cores are the limit.</figcaption>
+</figure>
+
+<!-- plan section: S4 FlashAttention: attention is memory-bound (Figure 2) -->
+<figure>
+  <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig2-title">
+    <title id="fig2-title">Standard attention writes the N by N score matrix to HBM and reads it back; FlashAttention keeps each block in on-chip SRAM and writes only the output.</title>
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="50" width="170" height="60" rx="8"/>
+      <rect x="225" y="50" width="190" height="60" rx="8" style="stroke: var(--warn)"/>
+      <rect x="450" y="50" width="170" height="60" rx="8"/>
+      <line x1="190" y1="80" x2="221" y2="80" marker-end="url(#arrow2)"/>
+      <line x1="415" y1="80" x2="446" y2="80" marker-end="url(#arrow2)"/>
+      <rect x="20" y="170" width="170" height="60" rx="8"/>
+      <rect x="225" y="170" width="190" height="60" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <rect x="450" y="170" width="170" height="60" rx="8"/>
+      <line x1="190" y1="200" x2="221" y2="200" marker-end="url(#arrow2)"/>
+      <line x1="415" y1="200" x2="446" y2="200" marker-end="url(#arrow2)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="20" y="32" text-anchor="start" font-weight="700">Standard: scores go through HBM</text>
+      <text x="105" y="86">Read Q, K</text>
+      <text x="320" y="74">Write N x N</text>
+      <text x="320" y="98">scores to HBM</text>
+      <text x="535" y="74">Read back,</text>
+      <text x="535" y="98">softmax, x V</text>
+      <text x="20" y="152" text-anchor="start" font-weight="700">FlashAttention: blocks stay in SRAM</text>
+      <text x="105" y="194">Load a block</text>
+      <text x="105" y="218">of Q, K, V</text>
+      <text x="320" y="194">On-chip SRAM:</text>
+      <text x="320" y="218">scores, softmax</text>
+      <text x="535" y="194">Write only</text>
+      <text x="535" y="218">the output</text>
+      <text x="320" y="268">repeat for each block</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2 (section S4). The outlined N x N matrix is the expensive part: it is written out and read back in the top row and never leaves the chip in the bottom row. The output is the same; only the memory traffic changes.</figcaption>
+</figure>
+
+<!-- plan section: S5 KV cache in generation (Figure 3) -->
+<figure>
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig3-title">
+    <title id="fig3-title">Generating "The cat sat": at each step only the new token's key and value are computed; earlier ones are reused from the cache, which grows by one row per step.</title>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="150" y="44" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="150" y="124" width="96" height="56" rx="8"/>
+      <rect x="270" y="124" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="150" y="204" width="96" height="56" rx="8"/>
+      <rect x="270" y="204" width="96" height="56" rx="8"/>
+      <rect x="390" y="204" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="20" y="290" width="20" height="20" rx="4"/>
+      <rect x="260" y="290" width="20" height="20" rx="4" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="520" y="26" text-anchor="start" font-weight="700">Cache size</text>
+
+      <text x="20" y="78" text-anchor="start">Step 1</text>
+      <text x="198" y="68">K, V</text>
+      <text x="198" y="92">The</text>
+      <text x="520" y="78" text-anchor="start">1 row</text>
+
+      <text x="20" y="158" text-anchor="start">Step 2</text>
+      <text x="198" y="148">K, V</text>
+      <text x="198" y="172">The</text>
+      <text x="318" y="148">K, V</text>
+      <text x="318" y="172">cat</text>
+      <text x="520" y="158" text-anchor="start">2 rows</text>
+
+      <text x="20" y="238" text-anchor="start">Step 3</text>
+      <text x="198" y="228">K, V</text>
+      <text x="198" y="252">The</text>
+      <text x="318" y="228">K, V</text>
+      <text x="318" y="252">cat</text>
+      <text x="438" y="228">K, V</text>
+      <text x="438" y="252">sat</text>
+      <text x="520" y="238" text-anchor="start">3 rows</text>
+
+      <text x="50" y="306" text-anchor="start">reused from cache</text>
+      <text x="290" y="306" text-anchor="start">computed this step</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3 (section S5). Each step computes keys and values for one new token only, then attends over every cached row. Compute per step stays small, but the cache gains a row each step, so memory use grows.</figcaption>
+</figure>
+
+<!-- plan section: S6 Many GPUs: data, tensor, pipeline parallelism (Figure 4) -->
+<figure>
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig4-title">
+    <title id="fig4-title">Three ways to split work across two GPUs: data parallel copies the model, tensor parallel splits each matrix, pipeline parallel splits the layers.</title>
+    <defs>
+      <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="44" width="270" height="56" rx="8"/>
+      <rect x="350" y="44" width="270" height="56" rx="8"/>
+
+      <rect x="20" y="150" width="270" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <rect x="350" y="150" width="270" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <line x1="294" y1="178" x2="346" y2="178" marker-start="url(#arrow4)" marker-end="url(#arrow4)"/>
+
+      <rect x="20" y="256" width="270" height="56" rx="8"/>
+      <rect x="350" y="256" width="270" height="56" rx="8"/>
+      <line x1="294" y1="284" x2="346" y2="284" marker-end="url(#arrow4)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="20" y="30" text-anchor="start" font-weight="700">Data: full copy each, different batches</text>
+      <text x="155" y="68">GPU 1: full model</text>
+      <text x="155" y="92">batch A</text>
+      <text x="485" y="68">GPU 2: full model</text>
+      <text x="485" y="92">batch B</text>
+
+      <text x="20" y="136" text-anchor="start" font-weight="700">Tensor: one matrix split across GPUs</text>
+      <text x="155" y="174">GPU 1: left half of</text>
+      <text x="155" y="198">each matrix</text>
+      <text x="485" y="174">GPU 2: right half of</text>
+      <text x="485" y="198">each matrix</text>
+
+      <text x="20" y="242" text-anchor="start" font-weight="700">Pipeline: layers split across GPUs</text>
+      <text x="155" y="290">GPU 1: layers 1 to 16</text>
+      <text x="485" y="290">GPU 2: layers 17 to 32</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4 (section S6). Data parallel splits the inputs, tensor parallel splits each weight matrix (the two-way arrow marks a combine step every layer), pipeline parallel splits the model by layers and passes activations forward.</figcaption>
+</figure>

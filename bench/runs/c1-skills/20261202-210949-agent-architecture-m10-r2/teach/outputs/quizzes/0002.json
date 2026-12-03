@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is on its third model call in one request. Which statement about what the model can use on that call is correct?",
+      "options": [
+        {"id": "a", "text": "Only the text the program included in that call's context"},
+        {"id": "b", "text": "Everything it saw on calls one and two, stored inside the model"},
+        {"id": "c", "text": "Every conversation the assistant has had with any student before"},
+        {"id": "d", "text": "The full manuals, which the model has read once and kept"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team member proposes switching to a model with a much larger context window so the assistant will remember each student's training between visits. What is wrong with this plan?",
+      "options": [
+        {"id": "a", "text": "Larger windows can only hold shorter manuals than smaller windows"},
+        {"id": "b", "text": "Models with larger windows cannot call tools such as the calendar"},
+        {"id": "c", "text": "The window empties when a session ends, so nothing is carried over"},
+        {"id": "d", "text": "A larger window makes every request cheaper, so the plan is unneeded"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, why does a request that takes ten tool calls cost more than ten times the tokens of a single call with the same question, when the program resends the history each time?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Each laser cutter manual runs to 200 pages, and a student asks about one setting. Which design keeps each request's context smallest while still answering from the manual?",
+      "options": [
+        {"id": "a", "text": "Paste all manuals into the system prompt on every call"},
+        {"id": "b", "text": "Let the model search the manuals and load the matching sections"},
+        {"id": "c", "text": "Summarize every manual into one paragraph and never read pages"},
+        {"id": "d", "text": "Ask the student to paste the page they think is relevant"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one thing the makerspace assistant should save as a note between sessions, and say how it gets back into the model's context at the next visit."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Why decoder-only transformers work",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A decoder-only model must answer a question about a paragraph you give it. How does it get access to the paragraph?",
+      "options": [
+        {"id": "a", "text": "The paragraph is placed before the answer in the input text"},
+        {"id": "b", "text": "A hidden encoder inside the model reads the paragraph first"},
+        {"id": "c", "text": "The model must have memorized the paragraph during training"},
+        {"id": "d", "text": "The paragraph is converted into the model's attention mask"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A decoder uses causal masking on a text of 6 tokens. Counting each token as able to attend to itself and all earlier tokens, how many token-to-token attention cells are open in total?",
+      "unit": "cells"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Why is causal masking needed when a model is trained to predict the next token?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which statement about encoders is accurate?",
+      "options": [
+        {"id": "a", "text": "No task benefits from an encoder anymore"},
+        {"id": "b", "text": "Decoder-only models cannot read their input at all"},
+        {"id": "c", "text": "Encoder-only models suit understanding tasks like classification"},
+        {"id": "d", "text": "Encoders are required for any text a model generates"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!-- plan section: S2 Between steps: the context grows (Figure 1) -->
+<figure>
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig1-title">
+    <title id="fig1-title">Four bars, one per model call in one makerspace request. Each bar is the input re-sent on that call and grows as tool calls and results are appended: 1,600, 1,950, 4,400 and 4,550 tokens, 12,500 in total.</title>
+    <g stroke="currentColor" stroke-width="1">
+      <rect x="72" y="16" width="18" height="18" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="262" y="16" width="18" height="18" fill="var(--accent)" stroke="var(--accent)"/>
+      <rect x="392" y="16" width="18" height="18" fill="var(--accent)" fill-opacity="0.4" stroke="var(--accent)"/>
+
+      <rect x="90" y="56" width="135" height="40" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="225" y="56" width="9" height="40" fill="var(--accent)" stroke="var(--accent)"/>
+
+      <rect x="90" y="116" width="135" height="40" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="225" y="116" width="9" height="40" fill="var(--accent)" stroke="var(--accent)"/>
+      <rect x="234" y="116" width="31.5" height="40" fill="var(--accent)" fill-opacity="0.4" stroke="var(--accent)"/>
+
+      <rect x="90" y="176" width="135" height="40" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="225" y="176" width="9" height="40" fill="var(--accent)" stroke="var(--accent)"/>
+      <rect x="234" y="176" width="252" height="40" fill="var(--accent)" fill-opacity="0.4" stroke="var(--accent)"/>
+
+      <rect x="90" y="236" width="135" height="40" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="225" y="236" width="9" height="40" fill="var(--accent)" stroke="var(--accent)"/>
+      <rect x="234" y="236" width="265.5" height="40" fill="var(--accent)" fill-opacity="0.4" stroke="var(--accent)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+      <text x="98" y="31">System + tools</text>
+      <text x="288" y="31">Question</text>
+      <text x="418" y="31">Calls + results</text>
+
+      <text x="20" y="82">Call 1</text>
+      <text x="20" y="142">Call 2</text>
+      <text x="20" y="202">Call 3</text>
+      <text x="20" y="262">Call 4</text>
+
+      <text x="244" y="82">1,600</text>
+      <text x="275.5" y="142">1,950</text>
+      <text x="496" y="202">4,400</text>
+      <text x="509.5" y="262">4,550</text>
+
+      <text x="320" y="316" text-anchor="middle">Total input: 1,600 + 1,950 + 4,400 + 4,550 = 12,500</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Each bar is everything the program re-sends on that call, in input tokens. The grey block (system prompt and tool definitions) is paid again every call; the blue block grows as each tool call and result is appended. The jump at call 3 is the three manual chunks. The cost of the run is the sum of the bars, not the length of the last one.</figcaption>
+</figure>
+
+<!-- plan section: S4 Between sessions: notes as memory (Figure 2) -->
+<figure>
+  <svg viewBox="0 0 640 390" role="img" aria-labelledby="fig2-title">
+    <title id="fig2-title">Two sessions side by side with a boundary between them. The context window of session 1 is wiped when the session ends, and session 2 starts empty. A notes store below persists across the boundary: session 1 saves a note to it, and session 2 loads the note from it.</title>
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <line x1="320" y1="36" x2="320" y2="276" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="50" width="240" height="180" rx="8"/>
+      <rect x="380" y="50" width="240" height="180" rx="8"/>
+      <rect x="40" y="96" width="200" height="70" rx="6" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+      <rect x="400" y="96" width="200" height="70" rx="6" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+      <rect x="120" y="300" width="400" height="70" rx="8" style="fill: var(--code-bg)" stroke-width="2.5"/>
+      <line x1="170" y1="232" x2="170" y2="296" marker-end="url(#arrow2)"/>
+      <line x1="470" y1="298" x2="470" y2="234" marker-end="url(#arrow2)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="320" y="24">session ends</text>
+      <text x="140" y="78" font-weight="600">Session 1</text>
+      <text x="500" y="78" font-weight="600">Session 2</text>
+      <text x="140" y="126">Context window</text>
+      <text x="140" y="150">(fills up)</text>
+      <text x="500" y="126">Context window</text>
+      <text x="500" y="150">(starts empty)</text>
+      <text x="140" y="200">wiped at the end</text>
+      <text x="500" y="200">reads the note first</text>
+      <text x="320" y="330" font-weight="600">Notes store</text>
+      <text x="320" y="354">(files or database)</text>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+      <text x="182" y="270">save note</text>
+      <text x="482" y="270">load note</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2. Everything inside the blue boxes disappears at the dashed line. Only what the program wrote to the notes store survives, and session 2 sees it only because the program loads it into the new, empty context window.</figcaption>
+</figure>
+
+<!-- plan section: S5 Retrieval: finding the right manual page (Figure 3) -->
+<figure>
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig3-title">
+    <title id="fig3-title">Retrieval pipeline. Once, before any question: manual pages are split into chunks and stored in an index. For each request: the question searches the index, the top 3 chunks come back, and only those chunks enter the context window.</title>
+    <defs>
+      <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="25" y="40" width="170" height="70" rx="8"/>
+      <rect x="235" y="40" width="170" height="70" rx="8"/>
+      <rect x="445" y="40" width="170" height="70" rx="8"/>
+      <line x1="195" y1="75" x2="231" y2="75" marker-end="url(#arrow3)"/>
+      <line x1="405" y1="75" x2="441" y2="75" marker-end="url(#arrow3)"/>
+
+      <rect x="15" y="230" width="130" height="70" rx="8" style="stroke: var(--accent)"/>
+      <rect x="175" y="230" width="130" height="70" rx="8" style="stroke: var(--accent)"/>
+      <rect x="335" y="230" width="130" height="70" rx="8" style="stroke: var(--accent)"/>
+      <rect x="495" y="230" width="130" height="70" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)" stroke-width="2.5"/>
+      <line x1="145" y1="265" x2="171" y2="265" marker-end="url(#arrow3)"/>
+      <line x1="305" y1="265" x2="331" y2="265" marker-end="url(#arrow3)"/>
+      <line x1="465" y1="265" x2="491" y2="265" marker-end="url(#arrow3)"/>
+
+      <path d="M530,110 V170 H240 V226" stroke-dasharray="6 5" marker-end="url(#arrow3)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+      <text x="25" y="26" font-weight="600">Once, before any question</text>
+      <text x="15" y="212" font-weight="600" style="fill: var(--accent)">Each request</text>
+      <text x="385" y="158" text-anchor="middle">looks up</text>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="110" y="70">Manual</text>
+      <text x="110" y="94">pages</text>
+      <text x="320" y="70">Chunks</text>
+      <text x="320" y="94">(~800 tokens)</text>
+      <text x="530" y="70">Index</text>
+      <text x="530" y="94">(embeddings)</text>
+
+      <text x="80" y="271">Question</text>
+      <text x="240" y="259">Search</text>
+      <text x="240" y="283">index</text>
+      <text x="400" y="259">Top 3</text>
+      <text x="400" y="283">chunks</text>
+      <text x="560" y="259">Context</text>
+      <text x="560" y="283">window</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3. The top row happens once, before any student asks anything. The bottom row happens on every request, and only the three best-matching chunks, not the whole manual, reach the context window.</figcaption>
+</figure>

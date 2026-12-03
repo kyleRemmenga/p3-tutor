@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant's code answers every manual question the same way, in this order: (1) a model call rewrites the student's question as a search query, (2) the code runs the manual search, (3) a second model call writes the answer from the pages found. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "Agent: a model writes the final answer, and any system built on a model call counts as one."},
+        {"id": "b", "text": "Since the manual search is a tool, and calling tools is what defines an agent, it is an agent."},
+        {"id": "c", "text": "The sequence is fixed ahead of time by the code and the model works only inside each step, which makes it a workflow."},
+        {"id": "d", "text": "Not a workflow, because workflows contain no model calls; and with one straight pass it is not an agent either."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request needs the same three steps in the same order: check the calendar for the slot, book it only if it is free, then send a confirmation. To keep model cost low and bookings reliable, which design is best for this booking step?",
+      "options": [
+        {"id": "a", "text": "Give an agent the calendar, booking and email tools and let it plan the order itself, since models plan well."},
+        {"id": "b", "text": "Write the three steps as fixed code and use the model only to read the request; no planning is needed when the path is known."},
+        {"id": "c", "text": "Run an agent with a high step limit, so that failed bookings are retried."},
+        {"id": "d", "text": "Use an agent, because only an agent can call tools."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow always runs \"check the calendar\" before \"book the slot\". In an agent version of the assistant, the order of those two steps could differ from one request to the next. What would decide the order in the agent version: the code or the model? Answer in one or two words."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Assume every model call costs the same. Your budget pays for exactly 900 model calls in total. A fixed workflow always makes 3 model calls per request. An agent version makes anywhere from 2 to 9 model calls per request, depending on what it decides to do. How many requests can the agent version be guaranteed to serve within the budget, even if every request takes its maximum number of calls?",
+      "unit": "requests"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these student requests needs the model to choose its own steps, so that an agent fits better than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "\"What are the laser cutter's safety rules?\" Search the manual, quote the page; the path never changes."},
+        {"id": "b", "text": "\"Is the 3D printer free Friday at 3 pm?\" One calendar check, and nothing is left for a model to decide."},
+        {"id": "c", "text": "\"Summarize the lathe's startup checklist.\" One manual lookup, then one model call to format it."},
+        {"id": "d", "text": "\"I want to build a 20 cm enclosure by next week. Which machines and training do I need, and where can I fit it in?\" Each lookup depends on the last result, so the steps cannot be listed in advance."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At a design review, a teammate proposes making the whole makerspace assistant one agent, because \"agents are the more advanced design, so they are always the better choice.\" Which reply is the most accurate?",
+      "options": [
+        {"id": "a", "text": "Agree, but cap the agent's steps. A step limit makes an agent as predictable as a fixed workflow, so nothing is lost."},
+        {"id": "b", "text": "Disagree: a workflow is always better, since it never calls a model and so has no cost and no errors."},
+        {"id": "c", "text": "Agents cost more and are harder to predict, so use one only where the steps cannot be fixed in advance. Booking can be fixed code; open-ended planning questions can go to an agent."},
+        {"id": "d", "text": "Agree for now. Workflows are only a prototype stage, and once the team has real usage data every fixed workflow should be replaced by an agent."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Attention weights are computed from the tokens in the current input, so the same trained layer links \"it\" to different nouns in different sentences. An MLP layer applies the same fixed weights to every input. Picking a shows attention mistaken for memorization; b treats attention as a bigger MLP; d credits nonlinearity, which MLPs also have.",
+      "distractors": {"a": "M2", "b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "The MLP's weight matrix fixes its input size at 20 numbers, while a transformer applies the same per-token weights to each token, so any number of tokens fits.",
+      "accepted": [
+        "The MLP has a fixed input size, but a transformer reuses the same weights for every token",
+        "MLP input size is fixed by its weight matrix; transformer weights are shared across tokens so length can vary",
+        "A 7-token input does not fit the MLP's fixed-size input layer, while a transformer applies shared weights per token and handles any length",
+        "The MLP's weights are tied to exactly 5 positions; a transformer uses the same weights on each token, so length can change"
+      ],
+      "rationale": "The flattened MLP's first weight matrix has one column per input number, so only 20 numbers (5 tokens) fit. A transformer's projections are applied to each token with shared weights, and attention compares however many tokens arrive. Judge by meaning: fixed input size versus shared per-token weights. An answer that blames memory or forgetting misses the shape constraint."
+    },
+    {
+      "id": "q3",
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "Every token scores every token, so n tokens give n x n scores: 1,000 x 1,000 = 1,000,000 and 2,000 x 2,000 = 4,000,000, which is 4 times as many. An answer of 2 treats the cost as growing in step with length."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Attention compares tokens by content and has no built-in sense of order, so with no position information it gives the same set of token outputs for both orders; transformers add positional encodings. A flattened MLP gets order for free because each position has its own input slot. Picking b shows attention taken to be inherently ordered and concatenation taken to erase order; c ignores order as information; d treats order as only learnable from data.",
+      "distractors": {"b": "M5", "c": "M6", "d": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A transformer block pairs attention, which mixes information across tokens, with a position-wise MLP applied to each token separately. Attention is the addition, not a replacement. Picking a or c shows the belief that transformers dropped MLPs from the blocks; b swaps the two roles.",
+      "distractors": {"a": "M8", "b": "M9", "c": "M8"}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "In full self-attention each token scores every other token in the same layer, so any two positions connect in one step. Picking a describes a recurrent network passing information step by step; c describes a local window as in a convolution; d describes a flattened MLP, where each position pair needs its own learned weight.",
+      "distractors": {"a": "M10", "c": "M11", "d": "M12"}
+    }
+  ]
+}

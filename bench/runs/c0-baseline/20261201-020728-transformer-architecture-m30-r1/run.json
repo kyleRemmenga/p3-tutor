@@ -1,0 +1,300 @@
+{
+  "run_id": "20261201-020728-transformer-architecture-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "transformer-architecture",
+  "topic_hash": "sha256:c90b84ace8c1ff26c7cae2f7e304fd24663ab09f4a5280600b2a8e5f53784453",
+  "topic_commit": "8c0a0bf4ddd16992debf7c6215db094fb51f452a",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-01T02:07:28Z",
+  "finished_at": "2026-12-01T02:11:06Z",
+  "claude_version": "2.1.333 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 127017,
+      "num_turns": 25,
+      "tokens": {
+        "input": 69641,
+        "output": 22542,
+        "cache_read": 399341,
+        "cache_write": 58807
+      },
+      "cost_usd_list": 0.515803,
+      "web_searches": 5,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "keys/0002.json",
+        "lessons/0001-why-modern-transformers-dont-need-encoders.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "decoder-only transformer vs encoder-decoder why GPT does not need encoder",
+        "Attention Is All You Need Vaswani 2017 arxiv; Generating Wikipedia by Summarizing Long Sequences decoder-only; Hugging Face LLM course decoder models",
+        "Generating Wikipedia by Summarizing Long Sequences arxiv 1801.10198",
+        "Hugging Face LLM course how do transformers work decoder models encoder-decoder",
+        "Language Models are Few-Shot Learners GPT-3 arxiv 2005.14165"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 35109,
+      "num_turns": 13,
+      "tokens": {
+        "input": 10,
+        "output": 4739,
+        "cache_read": 141107,
+        "cache_write": 27983
+      },
+      "cost_usd_list": 0.173453,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 20316,
+      "num_turns": 15,
+      "tokens": {
+        "input": 8,
+        "output": 2788,
+        "cache_read": 102583,
+        "cache_write": 27403
+      },
+      "cost_usd_list": 0.147766,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-quiz-0001-attention-misconception.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 8022,
+      "num_turns": 7,
+      "tokens": {
+        "input": 4,
+        "output": 875,
+        "cache_read": 33469,
+        "cache_write": 17356
+      },
+      "cost_usd_list": 0.081529,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 9696,
+      "num_turns": 9,
+      "tokens": {
+        "input": 6,
+        "output": 1163,
+        "cache_read": 67078,
+        "cache_write": 22996
+      },
+      "cost_usd_list": 0.110334,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 9159,
+      "num_turns": 7,
+      "tokens": {
+        "input": 4,
+        "output": 994,
+        "cache_read": 33436,
+        "cache_write": 22608
+      },
+      "cost_usd_list": 0.103724,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 9016,
+      "num_turns": 4,
+      "tokens": {
+        "input": 6,
+        "output": 887,
+        "cache_read": 60422,
+        "cache_write": 16736
+      },
+      "cost_usd_list": 0.081868,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.333"
+    }
+  ],
+  "claude_versions": [
+    "2.1.333"
+  ]
+}

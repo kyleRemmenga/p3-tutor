@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "What transformers add over MLPs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A trained transformer reads \"The dog chased the ball because it was fast\" and links \"it\" to \"dog\". Given \"The dog chased the ball because it was round\", it links \"it\" to \"ball\". The same trained weights handle both sentences. What lets attention do this where an ordinary MLP layer cannot?",
+      "options": [
+        {"id": "a", "text": "Attention memorizes many training sentences and looks up the closest match, which already has \"it\" tied to the right noun."},
+        {"id": "b", "text": "An attention layer holds far more weights than an MLP layer, enough to store a separate fixed rule for each pair of words it might meet."},
+        {"id": "c", "text": "Its mixing weights are computed from the sentence itself, while an MLP layer applies the same fixed weights to every input."},
+        {"id": "d", "text": "Attention has a nonlinear step that an MLP layer lacks, and that nonlinearity is what resolves pronouns."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A plain MLP is trained on sentences of exactly 5 tokens, each token a vector of 4 numbers, joined into one 20-number input. A 7-token sentence arrives. Why can this MLP not accept it, while the layers of a transformer can process a 7-token sentence?"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one attention head, every token computes one score against every token in the prompt, itself included. How many times more scores does a 2,000-token prompt need than a 1,000-token prompt?",
+      "unit": "times"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Model X is a transformer with unmasked attention and no position information added. Model Y is a plain MLP given the 3 word vectors joined in sentence order. Both receive \"dog bites man\", then \"man bites dog\". Which model can tell the two orders apart from its output, and why?",
+      "options": [
+        {"id": "a", "text": "Only Y can. Its input layout gives each word its own place, while attention alone has no sense of order."},
+        {"id": "b", "text": "X is the one that can, because attention follows the sentence from first word to last. Joining vectors into one long input leaves Y a bag of numbers."},
+        {"id": "c", "text": "Both give identical results, since the same three words appear in each sentence and a model sees only the words."},
+        {"id": "d", "text": "Both fail at first, because order is a pattern that only training data can teach, and an untrained model has none."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "For the token \"bank\" in one transformer block, which part lets it take in the word \"river\" from elsewhere in the sentence, and which part then rewrites \"bank\" on its own?",
+      "options": [
+        {"id": "a", "text": "Attention does both. The block has no MLP, because attention replaced it."},
+        {"id": "b", "text": "The MLP pulls in \"river\" from the other tokens. Attention then rescales the \"bank\" vector by itself."},
+        {"id": "c", "text": "Blocks are attention only. An MLP shows up once, at the very end, to turn the final vector into word probabilities."},
+        {"id": "d", "text": "Attention pulls in \"river\". An MLP using the same weights for every token then rewrites \"bank\" separately."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a 40-word paragraph, the meaning of word 40 depends on word 1. How many steps does it take one standard full self-attention layer to connect them?",
+      "options": [
+        {"id": "a", "text": "39 steps, because word 1's information is handed along through words 2 to 39."},
+        {"id": "b", "text": "One step. Word 40 scores word 1 directly in the same layer, as it does every other word."},
+        {"id": "c", "text": "Many layers' worth, because attention links only words inside a small nearby window."},
+        {"id": "d", "text": "Zero, unless training gave that exact pair of positions its own fixed weight."}
+      ]
+    }
+  ]
+}

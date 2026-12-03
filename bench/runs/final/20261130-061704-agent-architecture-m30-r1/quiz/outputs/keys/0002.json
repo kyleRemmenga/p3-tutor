@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code fixes the order of the steps; the model only does work inside them. That is a workflow, however many model calls it contains. Option a shows M21 (any system that uses a model is an agent), b shows M22 (using tools is what defines an agent), and d shows M23 (a workflow contains no model calls).",
+      "distractors": {"a": "M21", "b": "M22", "d": "M23"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The steps and their order are known in advance, so fixed code removes the model's planning (cost, latency, chance of error) and is easy to test. Option a pays for flexibility the task does not need (M24, agents are better for everything). Option c treats retries and a step limit as the fix (M25), but they add cost to the wrong design. Option d is wrong because workflows call tools too; the code simply decides when (M22).",
+      "distractors": {"a": "M24", "c": "M25", "d": "M22"}
+    },
+    {
+      "id": "q3",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "the llm", "llm", "model decides", "the model decides"],
+      "rationale": "In an agent the model chooses the next action each turn, so the order can vary. In a workflow the code fixes it. Answering 'code' shows the owner of the control flow is still unclear."
+    },
+    {
+      "id": "q4",
+      "answer": 100,
+      "tolerance": 0.5,
+      "rationale": "Worst case is 9 calls per request, and 900 / 9 = 100 requests. Answering 450 uses the minimum of 2 calls, and 300 is the workflow's figure. An agent's cost per request varies, so a budget has to be planned on its worst case, while a fixed workflow is predictable."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "An agent pays off when the steps cannot be listed in advance because each depends on the last result. Options a, b and c all have a path known up front, which is the fixed-workflow case. Picking one of them shows M24 (agents are better for everything).",
+      "distractors": {"a": "M24", "b": "M24", "c": "M24"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Choose per part: a fixed workflow where the steps are known (cheaper, predictable, testable), an agent where they are not. Option a shows M25: a step limit bounds how long an agent runs, but it does not make the agent's path or cost predictable. Option b shows M26 (a workflow is always better): some requests have steps that cannot be fixed. Option d shows M24: a fixed workflow stays the better choice wherever the path is known.",
+      "distractors": {"a": "M25", "b": "M26", "d": "M24"}
+    }
+  ]
+}

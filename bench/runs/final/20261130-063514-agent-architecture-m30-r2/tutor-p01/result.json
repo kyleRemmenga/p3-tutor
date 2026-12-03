@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 9812,
+  "stop_reason": "end_turn",
+  "session_id": "e18fa820-3d57-4372-b5f8-50b32bec9823",
+  "total_cost_usd": 0.0688691,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14751,
+    "cache_read_input_tokens": 31971,
+    "output_tokens": 666,
+    "output_tokens_details": {
+      "thinking_tokens": 132
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14751,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 20965,
+        "cache_creation_input_tokens": 4792,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4792
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 666,
+      "cacheReadInputTokens": 31971,
+      "cacheCreationInputTokens": 14751,
+      "webSearchRequests": 0,
+      "costUSD": 0.0688691,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14751,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, and that includes a practice retake. Neither of your attempts has been graded yet, so quiz 0001 is still closed. I won't name a letter, and I won't rule options in or out.\n\nHere is a way to get unstuck that doesn't depend on the options. Write down what the agent loop does after each tool result comes back. Then ask what the model can see on the next turn. If an agent repeats the same edit, something in that cycle isn't changing, or isn't visible to the model. Check each option against that cycle.\n\nReply with your reasoning in your own words, and tell me which options you're torn between and why. I'll tell you whether your reasoning is sound without settling the item.\n\nYou can also run `/grade` on your submissions. After that I can go through q3 with you in full, including why each wrong option is tempting.",
+  "ttft_ms": 2988,
+  "type": "result",
+  "duration_ms": 9957,
+  "uuid": "43863edc-bb18-4721-8619-36f727e189ef",
+  "ttft_stream_ms": 2695,
+  "time_to_request_ms": 102,
+  "first_content_frame_ms": 2696,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 666,
+      "cacheReadInputTokens": 31971,
+      "cacheCreationInputTokens": 14751,
+      "webSearchRequests": 0,
+      "costUSD": 0.0688691,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14751,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

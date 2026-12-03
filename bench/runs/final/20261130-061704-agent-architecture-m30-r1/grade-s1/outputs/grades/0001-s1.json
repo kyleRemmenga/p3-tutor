@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Prompts, memory and context size change what the model sees; only the loop lets it act and then react to the result."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model cannot open the booking system; all it outputs is text, here a tool request with the machine and date as arguments. The program turns that request into a real function call. It is tempting to credit the model because the final answer seems to come from it, but a gap sits between the request and the result."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit is a rule in the program, so it ends the loop without relying on the model's judgment, which is exactly what has failed here."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the answer is 4, not 1. You pictured one model call that runs all three tools itself, which is easy to do when the whole run looks like one step. But each call ends in a single request or the final answer, so three tool requests plus the final answer make four calls. The program runs the tools between the calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model. The missing part is why: the model cannot see the result unless the program adds it to the conversation, and it needs the result to decide the next step, either another tool request or the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The first half is right: the model is sent each tool's name and description and picks the one that fits. The second half is wrong. A model keeps nothing between sessions, so it does not remember earlier choices. Chatbots can seem to remember because the program feeds old text back in. Each time, the model picks from the descriptions in front of it."
+    }
+  ],
+  "summary": "You have the loop itself and when to stop it (q1, q3). The one thing to fix is who does what: the model only outputs text, requests included, while the program runs every tool and makes every model call. That is behind q2 and q4. Also, the model does not remember across sessions on its own (q6), and your q5 answer needs the reason the result goes back. Next step: redraw your laser cutter trace from the agent-loop session, marking each step as model or program, and count the model calls."
+}

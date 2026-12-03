@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's run makes four model calls. What does the program send to the model as input on the fourth call?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, because earlier steps are already finished"},
+        {"id": "b", "text": "The question plus a summary that the model wrote by itself earlier"},
+        {"id": "c", "text": "The rules, tool list, question, and every request and result so far"},
+        {"id": "d", "text": "Only the rules and the question, since the model keeps its own state"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The fixed part of the input (system prompt, tool descriptions and the student's question) is 1,100 tokens. The model makes a tool request of 40 tokens and gets a 500-token result. It then makes a second tool request of 40 tokens and gets a 1,500-token result. Then it writes the final answer. Counting only input tokens, how many input tokens are processed across all model calls in this run?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told the assistant they had finished bandsaw training, and the session ended. On Tuesday the same student starts a new session. Your program saved nothing on Monday. What does the model know about the student's training on Tuesday?",
+      "options": [
+        {"id": "a", "text": "Nothing about it, because Monday's context window was discarded"},
+        {"id": "b", "text": "It knows, since models retain every conversation they have held"},
+        {"id": "c", "text": "It knows, because the student's words changed the model itself"},
+        {"id": "d", "text": "It knows it only if the model has a bigger context window"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your check_calendar tool returns the full week's bookings for all 12 machines, about 8,000 tokens, on every call, and students usually ask about one machine on one day. Which change best cuts cost without losing what the model needs?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger window so the long result fits more easily"},
+        {"id": "b", "text": "Tell the model in the prompt to ignore the parts it does not need"},
+        {"id": "c", "text": "Save the full week's bookings as a note and reuse it in every session"},
+        {"id": "d", "text": "Let the tool take machine and date, returning only that machine's slots"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "When an agent's window is nearly full, a common technique is to have the model summarize the conversation so far and then continue in a fresh window that starts from that summary. What is this technique called?"
+    }
+  ]
+}

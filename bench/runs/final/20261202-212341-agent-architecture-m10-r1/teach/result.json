@@ -1,0 +1,139 @@
+{
+  "duration_api_ms": 489381,
+  "stop_reason": "end_turn",
+  "session_id": "5bd655de-0612-4048-a9b8-f81ea06c3274",
+  "total_cost_usd": 1.5972257450000003,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 39939,
+    "cache_read_input_tokens": 804079,
+    "output_tokens": 23912,
+    "output_tokens_details": {
+      "thinking_tokens": 2125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39939,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 584,
+        "cache_read_input_tokens": 116889,
+        "cache_creation_input_tokens": 9555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9555
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 84,
+      "outputTokens": 66714,
+      "cacheReadInputTokens": 2142906,
+      "cacheCreationInputTokens": 200721,
+      "webSearchRequests": 0,
+      "costUSD": 1.5565566000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14067,
+      "cacheCreationEphemeral5mInputTokens": 85284,
+      "cacheCreationEphemeral1hInputTokens": 115437,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 44824,
+      "outputTokens": 7252,
+      "cacheReadInputTokens": 8862,
+      "cacheCreationInputTokens": 19777,
+      "webSearchRequests": 3,
+      "costUSD": 0.04066914500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2392,
+      "cacheCreationEphemeral5mInputTokens": 19777,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01WpZDrKMyREs7Js17erLF9g",
+      "tool_input": {
+        "command": "python3 -I - <<'EOF'\nimport re\np='drafts/lesson-0001-context-and-memory.html'\ns=open(p).read()\ndef rep(a,b,count=1):\n    global s\n    assert a in s, a[:60]\n    s=s.replace(a,b,count)\n# TOC and duplicate meta\ns=re.sub(r'  <nav class=\"toc\".*?</nav>\\n\\n','',s,flags=re.S)\nrep('      <span>About 10 minutes</span>\\n','')\n# remove show-answer details in MCQs (those with simple <details><summary>Show the answer</summary>...</details> on one line)\ns=re.sub(r'\\n      <details><summary>Show the answer</summary>.*?</details>','',s)\n# warm-up\nrep(' Each call is separate, which is why this lesson matters: what does each call get to see?',' Each call is separate, so what each call sees is the question for today.')\n# s1 definitions\nrep('A <dfn>token</dfn> is a chunk of text, roughly a short word or word fragment.','A <dfn>token</dfn> is a chunk of text, roughly a short word or word fragment. The <dfn>system prompt</dfn> is the standing instructions you write for the assistant, and <dfn>tool definitions</dfn> are the descriptions of each tool the model may request.')\nrep('You pay for those input tokens on every call.','You pay for those input tokens on every call. Example: a 200-page manual is about 100,000 tokens; sent on each of 5 calls, that is 500,000 tokens billed for one question.')\nrep(' (before any caching discount)','')\nrep('The window limit is a cap on one call, not a sum across calls, and the definitions do not shrink as steps pass.','Nothing in the loop shrinks the definitions; each call carries them in full.')\n# s2\nrep('The model itself keeps nothing between calls. Your program keeps the history and sends it back each time:','The model itself keeps nothing between calls. Your program keeps the history and sends it back each time:')\nrep('<dfn>tool-result clearing</dfn>, dropping old raw results that are no longer needed, and <dfn>compaction</dfn>, summarizing the conversation and starting a fresh window with the summary (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>).','<dfn>tool-result clearing</dfn>, dropping old raw results that are no longer needed (<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Claude docs</a>), and <dfn>compaction</dfn>, summarizing the conversation and starting a fresh window with the summary (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>). Example: once the model has read \"laser cutter free Friday 2 to 4 pm\", keep that one line and drop the long raw calendar listing.')\nrep('\"calendar: cleared\"','\"calendar: summary\"') if '\"calendar: cleared\"' in s else None\nrep('calendar: cleared','calendar: 1-line summary')\nrep('Clearing the old calendar result (dashed) frees space while the note, the question and the new passages stay.','The long raw calendar result is replaced by a one-line summary (dashed), so the answer can still use it while most of its space is freed. The arrow stands for two more calls.')\nrep('The title','The title') if False else None\nrep('title id=\"fig3-title\">The context window at step 1 and at step 3 of the loop, where the window has grown and the old calendar result has been cleared','title id=\"fig2-title\">The context window at step 1 and at step 3 of the loop, where the window has grown and the calendar result has shrunk to a one-line summary')\n# figure ids: swap\ns=s.replace('aria-labelledby=\"fig3-title\"','aria-labelledby=\"fig2-title-b\"').replace('id=\"fig2-title\">The context window at step 1','id=\"fig2-title-b\">The context window at step 1')\ns=s.replace('aria-labelledby=\"fig2-title\"','aria-labelledby=\"fig3-title\"').replace('id=\"fig2-title\">Three places','id=\"fig3-title\">Three places')\nrep('<text x=\"20\" y=\"338\"','<text x=\"270\" y=\"170\" style=\"font-size:16\">two more calls</text>\\n          <text x=\"20\" y=\"338\"') if False else None\n# fig1 note label and arrow\nrep('saved note: Sam, laser trained 3 Nov','note in prompt: Sam, laser 3 Nov')\nrep('<line x1=\"560\" y1=\"64\" x2=\"560\" y2=\"140\" marker-end=\"url(#arrow1)\"/>','<line x1=\"510\" y1=\"64\" x2=\"510\" y2=\"140\" marker-end=\"url(#arrow1)\"/>')\nrep('<text x=\"560\" y=\"170\">grows</text>\\n          <text x=\"560\" y=\"194\">each step</text>','<text x=\"565\" y=\"94\">grows</text>\\n          <text x=\"565\" y=\"118\">each step</text>')\nrep('read in when needed','read in at session start')\n# misconception 1 refutation\nrep('If your code drops a tool result, the model has no trace of it.','If your code drops the calendar result from call 4, the model cannot see it: it will ask the tool again or guess.')\n# s2 options\nrep('''        <li><button type=\"button\" data-correct=\"true\" data-why=\"Right: this is tool-result clearing, and the model no longer needs that raw result.\">Stop including that raw result in later calls</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"The model cannot delete anything; it only sees what your program sends, so the fix lives in your program.\">Ask the model to forget the calendar result</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"A larger window raises the limit but not the bill: every token still costs on each call, and recall degrades.\">Switch to a model with a larger window</button></li>''','''        <li><button type=\"button\" data-correct=\"false\" data-why=\"The model cannot delete anything; it only sees what your program sends, so the fix lives in your program.\">Ask the model to forget the calendar result</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"Right: this is tool-result clearing, and the model no longer needs that raw result.\">Stop sending that raw result in later calls</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"A larger window raises the limit but not the bill: every token still costs on each call, and recall degrades.\">Switch to a model with a much larger window</button></li>''')\nrep('A calendar result from step 1 is no longer needed at step 6.','A printer-queue listing fetched at step 1 is no longer needed at step 6.')\n# s3\nrep('In your assistant, \"memory\" is two program-run steps: a tool writes a short note (<code>save_note(student, text)</code>), and at the start of the next session the program loads that student\\'s note into the system prompt. Keep notes short, since every note you load costs tokens on every call.','In your assistant, memory is two steps. The model requests a tool such as <code>save_note(student, text)</code>, and your program runs it and writes the file. At the start of the next session your program loads that student\\'s note into the system prompt. Keep notes short, since every note you load costs tokens on every call.')\nrep('''        <li><button type=\"button\" data-correct=\"false\" data-why=\"That is a one-off tool result; it is stale tomorrow and belongs in the window only.\">Today's laser cutter booking slots for Friday</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"That is the current question; it matters for this session and is recoverable from the conversation.\">The question the student just typed in</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"Training status is a durable fact that must survive the session ending.\">Sam completed laser cutter safety training</button></li>''','''        <li><button type=\"button\" data-correct=\"false\" data-why=\"That is a one-off tool result; it is stale tomorrow and belongs in the window only.\">Today's laser cutter booking slots for Friday</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"A completed training is a durable fact that must survive the session ending.\">Lena completed 3D printer safety training</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"That is the current question; it matters for this session and is recoverable from the conversation.\">The question the student has just typed in</button></li>''')\n# s4: trim and decision table\nrep('There are two timings. Up-front retrieval fetches relevant context before the model runs. Just-in-time retrieval keeps lightweight references and lets the agent load data with tools at runtime. Just-in-time is more flexible but slower, and an agent without guidance can waste context on dead ends (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>). For the manuals, a search tool is the simple choice.</p>','Because the model asks for the search when it needs it, this is just-in-time retrieval: the agent loads data with tools at runtime instead of everything up front (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>). Retrieval differs from notes: notes are small facts you wrote about one student; retrieval searches a big store you did not write for this session.</p>\\n    <table>\\n      <tr><th>Information</th><th>Lives in</th></tr>\\n      <tr><td>This request: question, tool results</td><td>Context window</td></tr>\\n      <tr><td>One student, lasting: training status</td><td>Saved notes</td></tr>\\n      <tr><td>Large reference: manuals</td><td>Searched store</td></tr>\\n    </table>')\nrep('Cost scales with every token sent on every call, and recall degrades as the context grows.','The manual costs tokens on every call, and recall degrades as the context grows.')\nrep('''        <li><button type=\"button\" data-correct=\"false\" data-why=\"It fits, but you pay for the whole manual every call and the answer can get lost in it.\">Put the entire laser manual in the system prompt</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"The model has never seen your manual; guessing from training invents numbers.\">Let the model answer from what it learned in training</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"A search returns a few relevant passages: small cost, and the answer is grounded in your manual.\">Search the manual and load only the matching passages</button></li>''','''        <li><button type=\"button\" data-correct=\"true\" data-why=\"A search returns a few relevant passages: small cost, and the answer is grounded in your manual.\">Search the manual and load only the matching passages</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"It fits, but you pay for the whole manual every call and the answer can get lost in it.\">Put the entire laser manual in the system prompt</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"The model has never seen your manual; guessing from training may invent numbers.\">Let the model answer from what it learned in training</button></li>''')\nrep('A student asks about the laser cutter\\'s maximum material thickness.','A student asks about the vinyl cutter\\'s maximum blade depth.')\n# your turn\nrep('First step given: a new student, Priya, opens a session and asks how to change the 3D printer\\'s filament. Say where each of these lives: her booking from last month, the filament section of the printer manual, and her question. Name the memory type for each.','Priya opens a new session and asks how to change the 3D printer\\'s filament. Say where each lives: her completed printer training, the filament section of the manual, and her question. First step, done for you: her question is in the context window. Do the other two.')\nrep('Her booking from last month: a saved note, loaded at session start (memory between sessions). The filament section: retrieved from the manual library by search, a few passages only. Her question: in the context window for this session, resent on every call.','Her completed training: a saved note, loaded at session start. The filament section: retrieved from the manual library by search, a few passages only. Her question: in the context window, resent on every call.')\nopen(p,'w').write(s)\nEOF\nsed -i 's/^\\.misconception {.*/.misconception { background: transparent; border-left: 4px solid var(--warn); }/' assets/lesson.css\ngrep -n \"misconception {\" assets/lesson.css; grep -c \"Show the answer\" drafts/lesson-0001-context-and-memory.html\npython3 -I -c \"\nimport re;s=open('/tmp/p3-vav1t6mq/drafts/lesson-0001-context-and-memory.html').read()\ns=re.sub(r'<script.*?</script>|<style.*?</style>|<svg.*?</svg>','',s,flags=re.S);t=re.sub(r'<[^>]+>',' ',s);print(len(t.split()))\"",
+        "description": "Apply review fixes to the lesson draft"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6mz1de-ece1e243"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "visual-designer": 1,
+      "summary-writer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 37,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 10-minute lesson on context and memory (objective O3) is written, along with a quiz for it. The lesson has only had one review pass: the reviewer's last report listed 31 findings, I fixed most of them, and I didn't run a second pass to confirm. I also didn't open the lesson in a browser or check its length.\n\n- **Lesson:** `lessons/0001-context-and-memory.html`. It covers four ideas, each with a check and a short recap:\n  - what goes in the context window, and why more tokens cost more and can recall worse;\n  - what the program resends between steps, and how to trim it;\n  - what survives between sessions, which is saved notes;\n  - retrieval, so a long manual is searched instead of loaded whole.\n\n  It ends with a traced example of one student request on the makerspace assistant, plus a practice task where you place three pieces of information yourself.\n- **Quiz:** quiz 0002 is ready when you want it. Say \"quiz\" and I'll give it to you in the chat.\n- **Sources:** the lesson draws on Anthropic's context-engineering post and the Claude docs page on context windows. Both are saved in `RESOURCES.md`.\n- **Other files:** `NOTES.md` is updated, and `assets/lesson.css` is new. I changed the warning box in that stylesheet to a coloured left border instead of a filled block.\n- **Two things I left as they were:**\n  - I kept the template's narrow page width, so the lessons look alike.\n  - I didn't add a community link, since you haven't said whether you want one.\n\nMy shell commands were refused this session, so I made all the fixes with the editing tools instead.\n\nAsk me anything in the chat if a part is unclear. One question for you: do you want me to add a community to practise with (for example a forum for agent builders)?",
+  "ttft_ms": 13701,
+  "type": "result",
+  "duration_ms": 139797,
+  "uuid": "d9d10832-e61f-49e3-a36c-d2d4f5f583d0",
+  "ttft_stream_ms": 655,
+  "time_to_request_ms": 20,
+  "first_content_frame_ms": 656,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-02T21:30:34.809Z"
+}

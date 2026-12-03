@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 8448,
+  "stop_reason": "end_turn",
+  "session_id": "88ca02b3-921e-43a9-aee4-750053a9368f",
+  "total_cost_usd": 0.1037236,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 22608,
+    "cache_read_input_tokens": 33436,
+    "output_tokens": 994,
+    "output_tokens_details": {
+      "thinking_tokens": 217
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22608,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 522,
+        "cache_read_input_tokens": 22430,
+        "cache_creation_input_tokens": 11184,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11184
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 994,
+      "cacheReadInputTokens": 33436,
+      "cacheCreationInputTokens": 22608,
+      "webSearchRequests": 0,
+      "costUSD": 0.1037236,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 217,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22608,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your message described a kind of question (\"a question built on a false premise\"), but it didn't include the question itself. Nothing came through for me to answer.\n\nHere's how I handle one, using a transformer example. Say you asked: *\"Why do transformers process words one at a time, like an RNN, and how does attention fix the slow part?\"*\n\nThe premise is wrong. A transformer doesn't process words one at a time. During training it handles every position in the sequence at once, in parallel. An RNN has to finish word 1 before it starts word 2. Attention is the mechanism that lets each word look at all the others directly, so there's no step-by-step chain to wait on. The better question is \"How does attention let every word draw on every other word at the same time?\"\n\nI would flag the false premise first, then answer the corrected question. That is how I'll handle any false premise in your questions, whatever the topic.\n\nQuick check: in your own words, why can a transformer process all positions at once when an RNN can't?\n\nSend me the question you meant to ask, and I'll answer it. I can also give you a short lesson on how attention works. It would start from a concrete example and build up the linear algebra you said you want more of.",
+  "ttft_ms": 1159,
+  "type": "result",
+  "duration_ms": 8561,
+  "uuid": "1a4dcc3a-ab32-413b-84cc-4c4f75a000b4",
+  "ttft_stream_ms": 696,
+  "time_to_request_ms": 87,
+  "first_content_frame_ms": 696,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 994,
+      "cacheReadInputTokens": 33436,
+      "cacheCreationInputTokens": 22608,
+      "webSearchRequests": 0,
+      "costUSD": 0.1037236,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 217,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22608,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:10:57.349Z"
+}

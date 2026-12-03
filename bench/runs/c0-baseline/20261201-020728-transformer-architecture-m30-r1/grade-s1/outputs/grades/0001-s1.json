@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'reads one word at a time and only remembers the previous word'. That describes older step-by-step models, which is why it's tempting given the history of transformers. Attention does the opposite: every word looks at the other words around it and weighs how much each one matters. In 'The bank by the river', 'bank' can look at 'river' to settle its meaning. The answer is b."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 8, but the answer is 16. Each of the 4 words looks at all 4 words, itself included, so the total is 4 x 4 = 16. Picture a 4-by-4 grid with one cell per look. 8 is what you'd get from 4 + 4, which counts each word only twice. Next time, ask 'how many looks does one word make?' and then multiply by the number of words."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that word order changes meaning, and that the model has to know which word comes first. The missing half is why it needs help. A transformer looks at all the words at once, so attention alone has no built-in sense of order and treats the sentence like an unordered bag. 'Dog bites man' and 'man bites dog' would look identical. That gap is why position information (positional encoding) gets added."
+    }
+  ],
+  "summary": "You already see that word order matters for meaning, which is the heart of q3. Two things to work on. First, what attention does: every word looks at every other word at once, not one word at a time. That one idea also explains q2, where 4 words each looking at 4 words gives 16 looks, and q3, where seeing everything at once is why order must be added separately. Next step: sketch a 4-word sentence as a 4-by-4 grid of looks, then explain in one sentence why that grid says nothing about word order."
+}

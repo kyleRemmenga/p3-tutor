@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #14181f; background: #fbfcfe; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #dde3ec; }
+    @media (prefers-color-scheme: dark) { body { background: #12151a; color: #e6eaf0; } th, td { border-color: #2b323d; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+<h2>Where information lives</h2>
+<table>
+  <tr><th>Place</th><th>Lifetime</th><th>Cost</th><th>Use for</th></tr>
+  <tr><td>System prompt, tool descriptions</td><td>Every call</td><td>Billed every call</td><td>Role, rules, tools</td></tr>
+  <tr><td>Message history</td><td>One session</td><td>Grows each step; re-billed</td><td>This conversation's results</td></tr>
+  <tr><td>Notes</td><td>Across sessions</td><td>Only when read</td><td>Small learned facts</td></tr>
+  <tr><td>Retrieval index</td><td>Until changed</td><td>Only chunks fetched</td><td>Large documents</td></tr>
+</table>
+<h2>Rules</h2>
+<ul>
+  <li>The model is stateless: it sees only what the program sends on each call.</li>
+  <li>Input tokens are billed on every call: call n pays for all history so far.</li>
+  <li>A fuller window can mean worse recall. Aim for the smallest set of high-signal tokens.</li>
+  <li>Keep context small: filter at the tool, trim spent results, summarize old turns, fetch just in time.</li>
+  <li>Nothing survives a session unless your system stores it and reads it back.</li>
+  <li>Facts owned elsewhere (training records, calendar): look them up, do not copy them into notes.</li>
+</ul>
+<h2>Retrieval</h2>
+<ol>
+  <li>Chunk the documents, then index (embeddings for meaning, keywords/BM25 for exact terms).</li>
+  <li>On each question: search, take the top few chunks, put them in context.</li>
+  <li>Wrong answer? Inspect the returned chunks first.</li>
+  <li>Chunks that lack context ("replace every 200 hours") can be prefixed with a short explanation before indexing.</li>
+</ol>
+</body>
+</html>

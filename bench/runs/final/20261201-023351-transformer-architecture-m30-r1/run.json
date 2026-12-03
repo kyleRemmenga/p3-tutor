@@ -1,0 +1,344 @@
+{
+  "run_id": "20261201-023351-transformer-architecture-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:ab89ce009b0d9af836e48afa63c733d949068152b8abfab0bb5fed1acaa3d232",
+  "topic": "transformer-architecture",
+  "topic_hash": "sha256:c90b84ace8c1ff26c7cae2f7e304fd24663ab09f4a5280600b2a8e5f53784453",
+  "topic_commit": "8c0a0bf4ddd16992debf7c6215db094fb51f452a",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-01T02:33:51Z",
+  "finished_at": "2026-12-01T02:51:08Z",
+  "claude_version": "2.1.333 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 770224,
+      "num_turns": 80,
+      "tokens": {
+        "input": 489094,
+        "output": 133689,
+        "cache_read": 2409049,
+        "cache_write": 351174
+      },
+      "cost_usd_list": 2.473031,
+      "web_searches": 6,
+      "web_fetches": 19,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1,
+          "visual-designer": 1,
+          "summary-writer": 1,
+          "lesson-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Read",
+        "Grep"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "drafts/figures-0001.html",
+        "drafts/lesson-0001-why-decoder-only-transformers.html",
+        "drafts/plan-0001.md",
+        "drafts/summaries-0001.html",
+        "keys/0002.json",
+        "lessons/0001-why-decoder-only-transformers.html",
+        "quizzes/0002.json",
+        "review-records/0001-lesson.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "decoder-only transformer vs encoder-decoder why GPT does not need encoder causal attention",
+        "Generating Wikipedia by Summarizing Long Sequences decoder-only transformer arxiv",
+        "What Language Model Architecture and Pretraining Objective Work Best for Zero-Shot Generalization arxiv",
+        "Attention Is All You Need arxiv 1706.03762 encoder decoder cross-attention",
+        "d2l.ai transformer decoder masked self-attention autoregressive",
+        "Liu 2018 \"Generating Wikipedia by Summarizing Long Sequences\" decoder-only \"drops the encoder\" separator performs better longer inputs"
+      ],
+      "fetch_urls": [
+        "https://arxiv.org/abs/1801.10198v1",
+        "https://arxiv.org/abs/2204.05832v1",
+        "https://ar5iv.labs.arxiv.org/html/2204.05832",
+        "https://arxiv.org/html/1801.10198v1",
+        "https://arxiv.org/abs/1801.10198v1",
+        "https://arxiv.org/abs/2204.05832v1",
+        "https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html",
+        "https://arxiv.org/abs/1706.03762",
+        "https://arxiv.org/pdf/1801.10198v1",
+        "https://arxiv.org/pdf/2204.05832v1",
+        "https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html",
+        "https://ar5iv.labs.arxiv.org/html/1801.10198",
+        "https://ar5iv.labs.arxiv.org/html/2204.05832",
+        "https://d2l.ai/chapter_attention-mechanisms-and-transformers/encoder-decoder.html",
+        "https://arxiv.org/abs/2204.05832v1",
+        "https://arxiv.org/abs/1801.10198v1",
+        "https://arxiv.org/pdf/1801.10198v1",
+        "https://arxiv.org/abs/1706.03762",
+        "https://object.cloud.sdsc.edu/v1/AUTH_da4962d3368042ac8337e2dfdd3e7bf3/ml-papers-txt/ICLR/2018/generating_wikipedia_by_summarizing_long_sequences__cb099f0d.txt"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 188562,
+      "num_turns": 20,
+      "tokens": {
+        "input": 34,
+        "output": 26002,
+        "cache_read": 338387,
+        "cache_write": 75505
+      },
+      "cost_usd_list": 0.550144,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Glob"
+      ],
+      "outputs": [
+        "drafts/key-0002.json",
+        "drafts/quiz-0002.json",
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-records/0002-quiz.md"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 50261,
+      "num_turns": 5,
+      "tokens": {
+        "input": 22,
+        "output": 6726,
+        "cache_read": 219886,
+        "cache_write": 39803
+      },
+      "cost_usd_list": 0.229485,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "grade-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "drafts/grade-0001-s1.json",
+        "grades/0001-s1.json",
+        "learning-records/0002-quiz-0001-attention-gaps.md",
+        "review-records/0001-s1-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 7480,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 817,
+        "cache_read": 57040,
+        "cache_write": 14268
+      },
+      "cost_usd_list": 0.070958,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 6230,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 576,
+        "cache_read": 56830,
+        "cache_write": 14047
+      },
+      "cost_usd_list": 0.067643,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 6547,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 550,
+        "cache_read": 56813,
+        "cache_write": 14008
+      },
+      "cost_usd_list": 0.067225,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.333"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 6950,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 688,
+        "cache_read": 56817,
+        "cache_write": 14003
+      },
+      "cost_usd_list": 0.068586,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.333"
+    }
+  ],
+  "claude_versions": [
+    "2.1.333"
+  ]
+}

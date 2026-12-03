@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the difference: the model can act, see the result and act again."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and this fixes your first attempt. The model only writes text: a request naming the tool and its arguments. The program reads that request and runs check_calendar, which is why you control what the assistant is allowed to do."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong, and you answered this correctly in your first attempt. Believing that more time will eventually fix it is tempting because persistence pays off when each attempt teaches something new. Here all 40 steps are in context and the agent repeats the same edit and the same failure, so more steps only spend budget. A step limit in the program stops the loop and reports what happened."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The count of 4 is right: three tool requests plus the call that writes the answer. The reason is wrong, and your first attempt had the same slip: the model does not run any tool. It only requests one; the program runs it and sends the result back, which starts the next model call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The result goes back in as input and the model is called again with it in view, because that is the only way the model can see what the tool returned."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not enough, and your first attempt also had the description, which you dropped here. The model is given each tool's name, a written description and its parameters in its input. The name hints at the purpose, while the description says when to use the tool and what the arguments mean. That is why the descriptions you write for the makerspace tools matter."
+    }
+  ],
+  "summary": "q1, q2 and q5 are correct. Across the two attempts, q3 and q6 got worse, and q4's reasoning had the same error both times: the model requests actions, the program runs them. Work on that division of labour, including the program's stopping rule. Next step: revisit the tool-calling section of the agent-loop lesson, then write a one-sentence description for check_calendar."
+}

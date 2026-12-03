@@ -1,0 +1,29 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "In a decoder-only model the input is part of the prompt, ahead of the output, so every generated token can attend to it. Option b shows the belief that an encoder is hidden inside the model (M3).",
+      "distractors": {"b": "M3", "c": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 21,
+      "tolerance": 0,
+      "rationale": "Token k attends to k tokens, so 1+2+3+4+5+6 = 21. An answer of 36 is the encoder count (6x6) and ignores masking."
+    },
+    {
+      "id": "q3",
+      "answer": "So the model cannot see the future tokens it is trying to predict (otherwise it would just copy them).",
+      "accepted": ["to stop it seeing future tokens", "so it cannot peek at the next token", "so it can't cheat by looking at the answer", "to prevent looking ahead at the future tokens"],
+      "rationale": "Without the mask, the target token is visible during training, so the model could copy it instead of learning to predict. It also would not match generation, when the future does not exist yet."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Encoder-only models are a natural fit for understanding tasks such as classification. Option a is the 'encoders are obsolete' mix-up (M5); option b is the 'decoder-only models cannot understand input' mix-up (M3).",
+      "distractors": {"a": "M5", "b": "M3", "d": "M3"}
+    }
+  ]
+}

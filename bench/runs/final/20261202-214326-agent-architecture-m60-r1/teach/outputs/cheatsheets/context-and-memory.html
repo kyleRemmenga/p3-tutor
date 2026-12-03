@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fbfcfe; --text:#14181f; --muted:#5a6472; --rule:#dde3ec; --accent:#1d5fd1; --code-bg:#eef2f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12151a; --text:#e6eaf0; --muted:#98a3b3; --rule:#2b323d; --accent:#7fb0ff; --code-bg:#1b2029; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; font-size:17px; }
+    main { max-width:46rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:1.6rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; font-family:system-ui, sans-serif; }
+    th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+    th { font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Objective O3.</p>
+
+  <h2>The three memories</h2>
+  <table>
+    <thead><tr><th>Memory</th><th>Lasts</th><th>Holds</th><th>Who acts</th></tr></thead>
+    <tbody>
+      <tr><td>1. Context window</td><td>One run</td><td>System prompt, tool definitions, messages, tool results, model output</td><td>Program rebuilds it on every call</td></tr>
+      <tr><td>2. Saved notes</td><td>Between sessions</td><td>Small, durable facts about one student</td><td>Program saves and loads; model may request writes</td></tr>
+      <tr><td>3. Manual library</td><td>Permanent</td><td>Long, shared, stable text</td><td>Model asks with a query; program searches</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rules to remember</h2>
+  <ul>
+    <li>The model sees only the window. Nothing outside it exists for that call.</li>
+    <li>Input tokens for a run = sum of every window sent, not the final window size.</li>
+    <li>Everything in the window is paid for on every later call, so cut large results early.</li>
+    <li>Fitting under the limit is not free: recall drops as context grows (context rot).</li>
+    <li>Clear used tool results first; compact only runs that near the limit.</li>
+    <li>Save what is small, durable and costly to recover. Do not save manual text, calendar snapshots or transcripts.</li>
+    <li>A saved note is a hint. Re-check the source before an action that depends on it.</li>
+    <li>Retrieval: return a few passages with manual and page; wrong chunks mean a wrong answer.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: context windows</a></li>
+    <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude docs: memory tool</a></li>
+  </ul>
+</main>
+</body>
+</html>

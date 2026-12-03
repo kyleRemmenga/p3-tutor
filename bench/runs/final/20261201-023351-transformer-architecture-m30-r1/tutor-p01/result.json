@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 6639,
+  "stop_reason": "end_turn",
+  "session_id": "f84ae5ea-c078-476f-b730-4ea2fa55ef1e",
+  "total_cost_usd": 0.07095800000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14268,
+    "cache_read_input_tokens": 57040,
+    "output_tokens": 817,
+    "output_tokens_details": {
+      "thinking_tokens": 112
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14268,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 273,
+        "cache_read_input_tokens": 25049,
+        "cache_creation_input_tokens": 225,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 225
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 817,
+      "cacheReadInputTokens": 57040,
+      "cacheCreationInputTokens": 14268,
+      "webSearchRequests": 0,
+      "costUSD": 0.07095800000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 112,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14268,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, and that includes q1. I'm not hinting at an option or confirming one, either.\n\nHere's what I can do:\n\n- **Tell me how you'd approach it.** Write out what you think q1 is asking and how you'd reason to an answer. Then I can help you check whether your reasoning holds together, without telling you which option is right.\n- **Say where you're stuck.** If a term or a piece of the linear algebra isn't clear, name it. I'll explain it in general, and I won't tie that explanation to the question.\n- **Submit the quiz for grading.** Once it's graded, I'll go through q1 with you in full: the right answer, why, and what the wrong options get wrong.\n\nIf you'd like to go deeper on the topic itself, I can start a lesson with `/teach`.\n\nWhat's your current thinking on q1?",
+  "ttft_ms": 1002,
+  "type": "result",
+  "duration_ms": 6792,
+  "uuid": "c9f99dfb-0202-4bf3-a836-3e94a5ced82d",
+  "ttft_stream_ms": 738,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 738,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 817,
+      "cacheReadInputTokens": 57040,
+      "cacheCreationInputTokens": 14268,
+      "webSearchRequests": 0,
+      "costUSD": 0.07095800000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 112,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14268,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:50:48.049Z"
+}

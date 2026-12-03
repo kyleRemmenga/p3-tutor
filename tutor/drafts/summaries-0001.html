@@ -1,0 +1,58 @@
+<!-- after section: Parallel matrix math -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A transformer is mostly matrix multiplication, and a GPU is a chip with thousands of small cores. Each output of a matrix multiply is independent, so the cores each take a piece, like the mail-room clerks. A task where each step needs the last gets no such speedup.</p>
+</div>
+
+<!-- after section: Two limits: math and memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>An operation is limited by math or by memory, whichever takes longer. Arithmetic intensity, math operations per byte moved, decides which: below the GPU's ops:byte ratio it is memory-bound, above it compute-bound. A faster stove does nothing for the salad.</p>
+</div>
+
+<!-- after section: Lower precision -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Storing numbers in 16 bits instead of 32 halves the bytes to move, which helps memory-bound steps. Tensor cores multiply 16-bit blocks fast, which helps compute-bound steps. The catch is FP16's narrow range, where tiny gradients round to zero; BF16 avoids it.</p>
+</div>
+
+<!-- after section: FlashAttention -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Attention builds an N by N score table, and standard code writes it to HBM and reads it back. Tiling keeps each block in fast on-chip SRAM, so the table never leaves the chip. It is the desk versus the filing room, and the result is exact.</p>
+</div>
+
+<!-- after section: The KV cache -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A KV cache stores the keys and values of earlier tokens, so each step computes them only for the newest token. Compute per step stays small, but the cache gains a row every step. The cost moves to memory.</p>
+</div>
+
+<!-- after section: Many GPUs -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Work can be split three ways. Data parallelism copies the model to each GPU, tensor parallelism splits each matrix, and pipeline parallelism splits the layers. Tensor splitting swaps results constantly, so it suits GPUs in one server; pipeline splitting passes results one way.</p>
+</div>
+
+<!-- after section: Worked example and practice -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>One token for one user in a 7-billion-parameter FP16 model moves about 14 GB for about 14 billion operations, roughly 1 operation per byte. That is far below break-even, so the step is memory-bound. Serving many users at once raises intensity.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">1 min</span></h2>
+  <div class="box summary">
+    <ol>
+      <li>Transformers are mostly independent matrix multiplies, so thousands of GPU cores work at once (Parallel matrix math).</li>
+      <li>Each step is limited by math or by memory, set by its operations per byte moved (Two limits: math and memory).</li>
+      <li>Lower precision, FlashAttention and the KV cache each attack a limit: fewer bytes moved, no N by N table written to HBM, and less recomputation at the price of memory (Lower precision, FlashAttention, The KV cache).</li>
+      <li>Data, tensor and pipeline parallelism split the batch, the matrices or the layers across GPUs (Many GPUs).</li>
+      <li>Batching raises a memory-bound step's intensity because each loaded weight is reused across users (Worked example and practice).</li>
+    </ol>
+    <p><strong>Your goal:</strong> you asked how GPUs optimize transformers, and no mission is on file yet; the lesson gives you one question for every technique: what is the step waiting on?</p>
+    <p><strong>Say it in your own words:</strong> a friend says a faster GPU always makes a model faster. Explain, without looking above, when that is false and why.</p>
+    <p>Quiz 0001 is ready when you want to check what stuck.</p>
+  </div>
+</section>

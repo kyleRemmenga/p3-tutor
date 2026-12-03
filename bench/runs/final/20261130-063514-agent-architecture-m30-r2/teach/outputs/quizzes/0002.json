@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student chats with your makerspace assistant about the 3D printer. On Tuesday the same student opens a new session. The assistant has no notes file and no memory tool. What does the model see in its first call on Tuesday?",
+      "options": [
+        {"id": "a", "text": "Monday's conversation, because the model keeps what it has learned from each user"},
+        {"id": "b", "text": "A short summary of Monday, which the model writes for itself when the session ends"},
+        {"id": "c", "text": "The system prompt, the tool definitions and Tuesday's new message, and nothing else"},
+        {"id": "d", "text": "Monday's tool results only, because the program stores those results automatically"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In your assistant, the system prompt and tool definitions take 2,000 tokens, the student's question takes 100 tokens, a model reply that requests a tool takes 100 tokens and a tool result takes 500 tokens. The model is called once, requests one tool, and is then called a second time to write its final answer. Counting only input tokens, how many input tokens were sent across the two calls in total?",
+      "unit": "input tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A 400-page laser cutter manual would cost too much to include in every request. Which design lets the assistant answer a question about one material setting from that manual?",
+      "options": [
+        {"id": "a", "text": "Paste the whole manual into the system prompt and rely on the model to find the page"},
+        {"id": "b", "text": "Split the manual into chunks, search them, and put only the best few chunks in context"},
+        {"id": "c", "text": "Ask the model to recall the manual from training, since popular machines are well known"},
+        {"id": "d", "text": "Summarize the manual into one paragraph and use that paragraph for every question"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: why should the assistant save a student's training status in a notes file instead of relying on the conversation staying in context?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant can write to a per-student notes file that is loaded at the start of every session. Which of these is the best thing to save in it?",
+      "options": [
+        {"id": "a", "text": "The full text of every manual page the student asked about this week"},
+        {"id": "b", "text": "Last week's calendar results, so that the assistant need not check again"},
+        {"id": "c", "text": "The complete transcript of every tool result from the student's last session"},
+        {"id": "d", "text": "The machines the student has completed training on, and the date of each"}
+      ]
+    }
+  ]
+}

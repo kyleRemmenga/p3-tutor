@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "What transformers add over plain MLPs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a plain MLP layer, the weights that connect inputs to outputs are fixed after training. In a transformer's attention layer, how are the weights that mix information between words set?",
+      "options": [
+        {"id": "a", "text": "They are fixed after training, the same as in an MLP"},
+        {"id": "b", "text": "They are picked at random each time a sentence is read"},
+        {"id": "c", "text": "They are computed from the words in the current input"},
+        {"id": "d", "text": "They are copied from sentences seen during training"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement about a standard transformer block is correct?",
+      "options": [
+        {"id": "a", "text": "It has an attention step and also a small MLP applied to each word"},
+        {"id": "b", "text": "It has attention only, because attention replaces MLPs completely"},
+        {"id": "c", "text": "It has an MLP only, because attention is just a training trick"},
+        {"id": "d", "text": "It has attention and an MLP that reads the whole sentence at once"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A plain MLP reads a sentence of exactly 10 words, where each word is a vector of 8 numbers, all joined into one input vector. Its first layer has 20 hidden units and is fully connected. How many weights does that first layer have, ignoring biases?",
+      "unit": "weights"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The MLP in the previous item was built for 10-word sentences. Why can it not directly read a 12-word sentence, while a transformer can?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The word \"bank\" appears in \"river bank\" and in \"bank loan\". An MLP is applied to each word's vector on its own. Why does a transformer's attention step give \"bank\" a different output in each phrase?",
+      "options": [
+        {"id": "a", "text": "Attention stores a separate fixed vector for each phrase"},
+        {"id": "b", "text": "Attention reads the words one at a time, in order"},
+        {"id": "c", "text": "Attention changes the weights of the MLP after each phrase"},
+        {"id": "d", "text": "Attention blends in the neighboring words, so the output depends on them"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A transformer applies the same weights at every word position. Give one benefit of this compared with an MLP that has separate weights for each position."
+    }
+  ]
+}

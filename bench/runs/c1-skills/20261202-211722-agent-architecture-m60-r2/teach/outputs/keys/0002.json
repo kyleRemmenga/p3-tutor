@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each model call is separate and the model keeps nothing between calls, so the program rebuilds the whole input each time: fixed part plus every earlier request and result. Options a, b and d each assume the model carries state or that earlier steps are dropped."
+    },
+    {
+      "id": "q2",
+      "answer": 5920,
+      "tolerance": 0,
+      "rationale": "Three calls. Call 1 input is 1,100. Call 2 is 1,100 + 40 + 500 = 1,640. Call 3 is 1,640 + 40 + 1,500 = 3,180. Total 1,100 + 1,640 + 3,180 = 5,920. An answer of 3,180 gives only the final window and forgets that every call re-reads the earlier history."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A session's window is discarded when it ends and the model is not changed by conversations, so with nothing saved the model knows nothing about Monday. Window size does not create memory (option d)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Tool results are re-read and paid for at every later call, so returning only the machine and day asked about shrinks the largest repeated block. A larger window raises the limit, not the bill; telling the model to ignore text still bills for it; saving the week as a note stores stale data and does not reduce what is loaded."
+    },
+    {
+      "id": "q5",
+      "answer": "compaction",
+      "accepted": ["context compaction", "compacting", "compact", "conversation compaction", "summarization", "summarisation", "context summarization", "summarizing"],
+      "rationale": "Compaction is the name used in Anthropic's context-engineering guidance for summarizing a conversation near the window limit and restarting with the summary. Note-taking (saving notes outside the window) and sub-agents are different techniques."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls. A new session starts with only what the program sends: system prompt, tool definitions and the new message. Choosing a or d shows the belief that the model or the program remembers automatically."
+    },
+    {
+      "id": "q2",
+      "answer": 4800,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 2,000 + 100 = 2,100. Call 2 resends all of it plus the tool request (100) and result (500): 2,700. Total 4,800. An answer of 2,700 or 2,600 forgets that call 1's input is sent again."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval: split into chunks, search, and give the model only the best few. Pasting the whole manual is the cost problem the stem names; recall from training is unreliable for a specific manual; one summary paragraph drops the details needed."
+    },
+    {
+      "id": "q4",
+      "answer": "The conversation is discarded when the session ends, but a notes file persists and can be loaded next time.",
+      "accepted": ["context disappears when the session ends but the file persists", "the context is lost between sessions and notes are kept", "notes persist between sessions and context does not"],
+      "rationale": "Context lasts only as long as the program keeps resending it, so it is gone at session end; a file survives and can be loaded into the next session's context."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Small, durable facts that the assistant cannot get elsewhere belong in notes. Manual text should be retrieved on demand, calendar results go stale, and raw tool output bloats every future context."
+    }
+  ]
+}

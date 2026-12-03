@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between sessions, so memory is something the program saves and loads. A larger window (a) is rebuilt per run and starts empty; a system-prompt instruction (c) and a repeat-back (d) leave nothing stored anywhere."
+    },
+    {
+      "id": "q2",
+      "answer": 7170,
+      "tolerance": 5,
+      "rationale": "Call 1 sends 800 + 40 = 840. Call 2 sends 840 + 50 + 2,000 = 2,890. Call 3 sends 2,890 + 50 + 500 = 3,440. The total is 840 + 2,890 + 3,440 = 7,170, because the whole context is resent on every call. An answer of 3,440 counts only the last window."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Clearing a used tool result is the lightest way to shrink the context, and the model's own note keeps the facts. The question, tool definitions and system prompt must stay: the model keeps nothing between calls, so it needs them on every call. Options a to c assume the model remembers what it has seen."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "A note is a hint that can go stale; before an action that depends on it, check the source of truth with a tool. Trusting it (a) risks a wrong booking, asking the student (b) relies on self-report, and deleting it (d) throws away useful information on an arbitrary rule."
+    },
+    {
+      "id": "q5",
+      "answer": "context rot",
+      "accepted": ["rot", "context decay", "context degradation", "the context rot effect"],
+      "rationale": "Anthropic calls the decline in recall as the number of tokens in the window grows context rot."
+    }
+  ]
+}

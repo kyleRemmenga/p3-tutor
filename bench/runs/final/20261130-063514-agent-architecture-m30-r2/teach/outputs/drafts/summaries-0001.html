@@ -1,0 +1,46 @@
+<!-- after section: What the model sees: the context window -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context is the set of tokens sent to the model in one call: system prompt, tool definitions, messages and tool results. The model keeps nothing between calls, so the program resends the whole conversation each time. Input tokens are charged on every call.</p>
+</div>
+
+<!-- after section: Between steps and between sessions -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Between steps, your program keeps the list of messages and resends it; the model holds nothing. Between sessions, nothing is kept by default. Memory is what your program saves somewhere that outlasts the session and loads into the next context.</p>
+</div>
+
+<!-- after section: When the window fills up -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The window has a hard limit, and a fuller window recalls worse, which Anthropic calls context rot. To keep context small, return less from tools, clear old tool results, or compact the conversation. Compaction is lossy, so anything essential belongs in notes.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval splits manuals into chunks, searches them, and puts only the top few into the context. Keyword search and embedding search are the two common methods, and many systems use both. A <code>search_manuals(query)</code> tool lets the model decide when to search.</p>
+</div>
+
+<!-- after section: Notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Notes are a file the assistant reads and writes, which gives it memory between sessions. Save small, durable, student-specific facts, such as the machines a student has trained on. Fetch changing facts with tools and manual text with retrieval.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>The context is all the tokens sent in one call, and the model keeps nothing between calls, so the program resends everything and cost grows (section 1, "What the model sees: the context window").</li>
+      <li>Your program's message list carries steps forward within a session, and nothing survives a session unless you save it and load it back (section 2, "Between steps and between sessions").</li>
+      <li>Large contexts cost more and recall worse, so return less from tools, clear old results and compact when needed (section 3, "When the window fills up").</li>
+      <li>Retrieval puts only the best few manual chunks into the context, found by keyword search, embedding search or both (section 4, "Retrieval: finding the right page").</li>
+      <li>Notes carry small, durable facts about a student between sessions, while changing facts come from tools (section 5, "Notes as memory").</li>
+    </ul>
+    <p><strong>Your mission:</strong> these are the choices that decide what your assistant keeps in context, saves between sessions and retrieves from the manuals, within your sponsor's budget.</p>
+    <p><strong>Say it in your own words:</strong> A teammate says, "The model remembers each student from their last visit." Without looking back, explain why that is wrong, and name what you would build so the assistant appears to remember.</p>
+    <p>Check what stuck with quiz 2: ask me for it when you are ready.</p>
+  </div>
+</section>

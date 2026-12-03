@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. Option a describes an older sequential model (like an RNN), and it is tempting because we read one word at a time ourselves. Attention does the opposite: each word looks at the other words in the sentence and weighs which ones matter for its meaning. In 'The dog chased the cat because it was hungry', 'it' can look directly at 'dog' and 'cat'. The answer is b."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. Each of the 4 words looks at all 4 words, itself included, so the total is 4 x 4 = 16 looks. 8 looks like 4 x 2, which counts only a pair of looks per word, but every word makes 4 looks. Think of a nested loop: for each of n words, loop over n words, giving n x n steps. That is why attention cost grows with the square of the sentence length."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that word order changes meaning ('dog bites man' vs 'man bites dog'). What is missing is why a transformer specifically needs help: attention compares all words at once and has no built-in sense of position, so without extra position information it would treat the sentence as an unordered bag of words. Positional encodings add that order information to each word's representation."
+    }
+  ],
+  "summary": "You know why word order matters for meaning. The idea to work on is how attention works: every word looks at every word at the same time. Next step: redo q2 by drawing the 4x4 grid of looks, then ask me for a lesson on attention so we can cover why order has to be added separately."
+}

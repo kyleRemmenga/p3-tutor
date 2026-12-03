@@ -1,0 +1,39 @@
+<!-- after section: What the encoder was for -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The original transformer split the work. The encoder reads the whole input with every word seeing both directions; the decoder writes output one word at a time with causal attention, and cross-attention lets it look back at the encoder's output.</p>
+</div>
+
+<!-- after section: The attention mask: a grid of who sees whom -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A mask is a grid added to the attention scores before softmax: 0 where looking is allowed, &minus;&infin; where it is blocked. Softmax turns &minus;&infin; into weight 0, so each token splits its attention among allowed tokens only. The encoder and decoder differ, at bottom, in the shape of their mask.</p>
+</div>
+
+<!-- after section: The trick: put the input in the prompt -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A decoder-only model lays input, separator and output end to end as one sequence under a causal mask. Input tokens come earlier, so output tokens see them through ordinary self-attention and no cross-attention is needed. The cost: prompt tokens cannot see later prompt tokens.</p>
+</div>
+
+<!-- after section: Why decoder-only won, and what it did not kill -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Decoder-only won on three grounds: every position is a training example, long inputs worked well in 2018, and causal decoders led zero-shot (an untrained task, given only an instruction) after unsupervised pretraining. Encoders are not required, but two-way reading can still help.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">1 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>The original transformer paired an encoder (two-way attention over the input) with a causal decoder, joined by cross-attention (from "What the encoder was for").</li>
+      <li>The two halves differ mainly in their mask, <code>weights = softmax(scores + mask)</code>, with &minus;&infin; wherever looking is blocked (from "The attention mask").</li>
+      <li>A decoder-only model puts input, separator and output in one stream, so output tokens reach the input by ordinary causal attention, at the cost that prompt tokens cannot see later prompt tokens (from "The trick: put the input in the prompt").</li>
+      <li>Decoder-only models train on every position and led zero-shot after unsupervised pretraining, yet encoders are not obsolete, because two-way reading of the input can still help (from "Why decoder-only won, and what it did not kill").</li>
+    </ul>
+    <p><strong>Why it matters for your goal:</strong> you can now answer "why is GPT decoder-only?" conversationally, with the mask as the reason.</p>
+    <p><strong>Say it in your own words:</strong> before moving on, explain how a decoder-only model can understand its prompt without an encoder, and what the causal mask does and does not limit. Use the words "mask" and "prompt".</p>
+    <p>A short quiz on this lesson (quiz 0002) is ready: ask for it when you want to check what stuck.</p>
+  </div>
+</section>

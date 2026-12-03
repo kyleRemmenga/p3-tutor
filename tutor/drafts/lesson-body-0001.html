@@ -1,0 +1,236 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 15 minutes</div>
+    <h1>How GPUs make transformers fast</h1>
+    <p class="lead">By the end of this lesson you can look at a step in a transformer, say whether it is limited by math or by memory, and name the GPU technique that helps.</p>
+    <div class="meta">
+      <span>Objective O1: how GPUs speed up transformers</span>
+      <span>About 15 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You asked how GPUs optimize transformers. Every technique below answers one question: what is the step waiting on? Once you can ask that, the techniques stop being a list and become one idea. I have no mission on file for you yet, so a question about that is at the end.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Parallel matrix math</a></li>
+      <li><a href="#s2">Two limits: math and memory</a></li>
+      <li><a href="#s3">Lower precision</a></li>
+      <li><a href="#s4">FlashAttention</a></li>
+      <li><a href="#s5">The KV cache</a></li>
+      <li><a href="#s6">Many GPUs</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In the chat I asked: when a GPU generates one new token using a KV cache, is the bottleneck compute or memory movement? Commit to a guess before you open the answer.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Memory movement. Each new token does a small amount of math but must read the whole cache and all the weights. This lesson shows why.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Parallel matrix math <span class="section-time">2 min</span></h2>
+    <p>A transformer is mostly matrix multiplication: the attention projections and the feed-forward layers are each a big matrix times a batch of vectors. A <dfn>GPU</dfn> is a chip with thousands of small cores that run the same operation on different numbers at the same time. The two fit together. Every output number of a matrix multiply can be computed independently, so thousands of cores can each take a piece.</p>
+    <p>Transformers also process every token in a sequence at once during training, unlike recurrent networks, which had to go one token at a time. That is a large part of why transformers took over: they give a GPU enough independent work to keep busy.</p>
+    <p><strong>Example.</strong> A mail room sorts 10,000 letters. One clerk handles them one by one. A thousand clerks each take ten letters and finish together, because no letter depends on another. Multiplying a weight matrix by 10,000 token vectors is the same job: each output is independent.</p>
+    <p><strong>Walkthrough.</strong> The letters are the token vectors. The sorting rule is the weight matrix. The clerks are GPU cores. The speedup exists only because no letter waits on another; a task where each step needs the last step's answer gets no benefit.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why does a GPU speed up the feed-forward layer so much?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A GPU core is not faster than a CPU core. It wins by running many at once.">Each GPU core runs far faster than a CPU core</button></li>
+        <li><button type="button" data-correct="false" data-why="The result is the same math. The GPU changes how fast it is done, not what is computed.">The GPU changes the math so fewer steps are needed</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: outputs of a matrix multiply are independent, so thousands of cores work at once.">Its outputs are independent, so cores work at once</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Matrix-multiply outputs do not depend on each other, so thousands of cores can compute them together.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Two limits: math and memory <span class="section-time">3 min</span></h2>
+    <p>A GPU can run out of one of two things. It can run out of math capacity, or it can run out of memory bandwidth: the rate at which numbers move from memory to the cores. NVIDIA's guide says an operation's time is set by whichever is longer, the math time or the memory time (<a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/">NVIDIA GPU Performance Background</a>).</p>
+    <p>Which one limits an operation depends on its <dfn>arithmetic intensity</dfn>: the number of math operations it does per byte it moves. Every GPU has a break-even point, its ops:byte ratio. For the older V100 the guide puts it between 40 and 139. Below that ratio, the operation is <dfn>memory-bound</dfn>: the cores wait for data. Above it, the operation is <dfn>compute-bound</dfn>: the memory waits for the cores.</p>
+<!--FIG1-->
+    <p><strong>Example.</strong> A cook has a fast stove (the cores) and a pantry down the hall (the memory). Boiling pasta needs one trip for ingredients and a long cook: stove-limited. Making a salad needs one trip per ingredient and almost no cooking: walking-limited. A faster stove does nothing for the salad.</p>
+    <p><strong>Walkthrough.</strong> The stove is the cores and the hallway is the memory pipe. Pasta has high intensity: lots of cooking per trip. Salad has low intensity: little cooking per trip. NVIDIA's matmul guide gives the transformer version: multiplying a matrix by a single vector is always memory-limited, while multiplying two big square matrices can be compute-limited (<a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/">NVIDIA matmul guide</a>).</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think a faster GPU always means a faster model. But if the step is memory-bound, more math capacity changes nothing; the cores were already idle. Most of what follows exists because many transformer steps are memory-bound.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An operation does 2 math operations for every 1 byte moved, and the GPU's break-even is 100 ops per byte. What limits it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: 2 is far below 100, so the cores wait on memory.">Memory movement, because intensity is below break-even</button></li>
+        <li><button type="button" data-correct="false" data-why="That would need intensity above 100. This operation does 2.">Math capacity, because intensity is below break-even</button></li>
+        <li><button type="button" data-correct="false" data-why="Both limits exist, but the lower one wins; they do not split evenly.">Neither, because the two limits cancel each other out</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. Intensity 2 is below 100, so the operation is memory-bound.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Lower precision <span class="section-time">2 min</span></h2>
+    <p>Numbers can be stored in fewer bits. FP32 uses 32 bits per number; FP16 and BF16 use 16. Half the bits means half the bytes to move, which helps memory-bound steps, and GPU <dfn>tensor cores</dfn> are units built to multiply small blocks of 16-bit numbers very fast, which helps compute-bound steps. NVIDIA reports up to a 3x overall training speedup from mixed precision on the most math-heavy models (<a href="https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html">NVIDIA mixed precision guide</a>).</p>
+    <p>There is a catch: FP16 has a narrow range, so tiny gradients can round to zero. The fix is loss scaling, which multiplies the loss up before the backward pass. BF16 keeps FP32's exponent range, so it avoids the problem (<a href="https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/_sources/features/low_precision_training/introduction/introduction.rst.txt">NVIDIA Transformer Engine guide</a>).</p>
+    <p><strong>Example.</strong> You move a library by carrying books. If you shave each book's size in half, every trip carries twice as many.</p>
+    <p><strong>Walkthrough.</strong> The books are numbers and the trips are memory transfers. Smaller books mean fewer bytes per number, so the pipe from Figure 1 carries twice as many numbers. The risk is that a very thin book can be lost, like a tiny gradient rounded to zero.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Switching a memory-bound step from FP32 to BF16 helps mainly because it:</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Precision does not change the amount of math in the algorithm; it changes the size of each number.">Cuts the number of math operations the step needs</button></li>
+        <li><button type="button" data-correct="false" data-why="Lower precision loses a little accuracy per number, not gains it.">Makes every stored number more accurate than before</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: half the bytes per number means half the data crossing the pipe.">Halves the bytes that must cross the memory pipe</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option: half the bytes per number means half the memory traffic.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>FlashAttention <span class="section-time">3 min</span></h2>
+    <p>Attention compares every token with every other token, so for a sequence of N tokens it builds an N by N table of scores. Standard code writes that table to the GPU's big memory (HBM), reads it back to apply softmax, writes it again, then reads it for the final multiply. The math is modest, the table is large, and the trips dominate. The FlashAttention authors point out that compute has outpaced memory speed, so most transformer operations are bottlenecked by memory accesses (<a href="https://arxiv.org/abs/2205.14135">Dao et al., FlashAttention</a>).</p>
+    <p>FlashAttention uses <dfn>tiling</dfn>: it loads a small block of the inputs into SRAM, a tiny but very fast memory on the chip, computes that block's scores and partial softmax there, and writes only the output. The N by N table never goes to HBM. The answer is exactly the same; the paper reports up to a 7.6x faster attention computation and a 3x end-to-end speedup on GPT-2.</p>
+<!--FIG2-->
+    <p><strong>Example.</strong> Grading a stack of 500 essays against a rubric. Version one: write every essay's score on a sheet, carry the sheets to the filing room, then fetch them back to total them. Version two: score a handful at your desk, total them there, and file only the final result.</p>
+    <p><strong>Walkthrough.</strong> The desk is SRAM. The filing room is HBM. Sheets carried back and forth are the N by N score table. You do the same scoring in both versions; version two just removes the carrying.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>FlashAttention is not an approximation. Other methods make attention cheaper by dropping some comparisons and change the answer. FlashAttention computes the same exact result; it only reorders the work to avoid memory trips.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What does FlashAttention avoid writing to HBM?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The output must still be written; it is the result of the layer.">The final attention output for each token</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the N by N score table stays in on-chip SRAM, block by block.">The full N by N table of attention scores</button></li>
+        <li><button type="button" data-correct="false" data-why="The weights are read, not written, in attention, and they are still needed.">The weight matrices used by the projections</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option: the N by N score table.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>The KV cache <span class="section-time">2 min</span></h2>
+    <p>When a model generates text, each new token attends to all earlier tokens through their keys and values (K and V). Those do not change as new tokens arrive, so recomputing them every step is wasted work. A <dfn>KV cache</dfn> stores them in GPU memory and reuses them; each step computes K and V only for the newest token (<a href="https://huggingface.co/blog/not-lain/kv-caching">Hugging Face: KV caching explained</a>).</p>
+<!--FIG3-->
+    <p>The cost moves to memory. A Red Hat explainer gives the size per token as 2 x layers x KV heads x head dimension x bytes per value, which for a Llama 3.3 70B model is about 320 KB per token (<a href="https://www.redhat.com/en/blog/how-ai-inference-works-clearly-explained">Red Hat</a>). A long conversation can fill the GPU's memory.</p>
+    <p><strong>Example.</strong> You are typing the sentence "The cat sat". At step 3 you do not re-read "The" and "cat" from scratch; you keep notes on them and only take notes on "sat".</p>
+    <p><strong>Walkthrough.</strong> The notes are the cached keys and values. Step 3 adds one row of notes and compares the new token's query against the saved rows. Math per step stays small, which is why each step is memory-bound: it reads the whole cache for little arithmetic.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What is the tradeoff of using a KV cache?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is backwards. The cache grows with the sequence.">It saves memory but costs extra compute per token</button></li>
+        <li><button type="button" data-correct="false" data-why="Caching reuses exact values, so the output does not change.">It saves compute but slightly changes the output text</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: reused K and V avoid recomputation, at the price of storing them.">It saves compute but costs memory that grows</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option: less compute, more memory.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Many GPUs <span class="section-time">2 min</span></h2>
+    <p>Large models do not fit on one GPU, and one GPU is too slow for training anyway. There are three ways to split the work. <dfn>Data parallelism</dfn> gives each GPU a full copy of the model and a different batch. <dfn>Tensor parallelism</dfn> splits each weight matrix across GPUs. <dfn>Pipeline parallelism</dfn> puts different layers on different GPUs. The Megatron-LM paper combines all three: tensor parallelism inside a server, pipeline parallelism across servers, data parallelism on top, and trained a 1-trillion-parameter model on 3,072 GPUs (<a href="https://arxiv.org/abs/2104.04473">Narayanan et al.</a>).</p>
+<!--FIG4-->
+    <p><strong>Example.</strong> A restaurant kitchen. Data parallel: two full kitchens, each cooking different orders. Tensor parallel: two cooks share one dish, each doing half. Pipeline parallel: one cook preps, the next cooks.</p>
+    <p><strong>Walkthrough.</strong> Tensor splitting needs the two cooks to swap results constantly, so it works best between GPUs in the same server with fast links. Pipeline splitting passes results one way, so it tolerates the slower links between servers.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A model's weights do not fit on one GPU. Which split alone does NOT fix that?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: data parallelism keeps a full copy on every GPU, so the model still must fit on one.">Data parallelism, with a full copy on each</button></li>
+        <li><button type="button" data-correct="false" data-why="Splitting each matrix reduces the weights held per GPU, so this does fix it.">Tensor parallelism, with matrices split up</button></li>
+        <li><button type="button" data-correct="false" data-why="Giving each GPU only some layers reduces the weights per GPU, so this does fix it.">Pipeline parallelism, with layers split up</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. Data parallelism speeds up training but every GPU still needs the whole model.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">2 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A 7-billion-parameter model in FP16 generates one token for one user (batch size 1). Is the step memory-bound or compute-bound?</p>
+      <ol>
+        <li>Every weight is read once from HBM. At 2 bytes per weight, that is about 14 GB moved.</li>
+        <li>Each weight takes part in about 2 math operations (a multiply and an add), so about 14 billion operations in total.</li>
+        <li>Intensity is 14 billion operations over 14 GB, about 1 operation per byte.</li>
+        <li>That is far below a GPU's ops:byte ratio (40 to 139 even for the older V100, higher on newer chips), so the step is memory-bound.</li>
+        <li>Fix: serve many users at once. Each weight loaded is then used for every user in the batch, so intensity rises with batch size.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Step 1 is given: the same model is now serving a batch of 64 users, and each weight is still read once. Work out the intensity and say what has changed.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>The bytes moved stay at about 14 GB, but the operations grow 64 times to about 900 billion. Intensity is about 64 operations per byte, which is near or above the V100's break-even range. The step has moved toward compute-bound, which is why batching raises throughput.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Transformers are mostly independent matrix multiplies, which thousands of GPU cores run in parallel.</li>
+        <li>A step is either math-bound or memory-bound, set by its operations per byte moved.</li>
+        <li>Lower precision cuts bytes and uses tensor cores; FlashAttention avoids writing the N by N table; the KV cache trades memory for compute.</li>
+        <li>Many GPUs split the batch (data), the matrices (tensor) or the layers (pipeline).</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> pick one technique and explain which limit it attacks and how, without looking above.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/">NVIDIA GPU Performance Background User's Guide</a>, the source of the math-or-memory idea that organizes this lesson.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention paper</a>: the tiling idea and its measured speedups.</li>
+      <li><a href="https://arxiv.org/abs/2104.04473">Megatron-LM scaling paper</a>: combining data, tensor and pipeline parallelism.</li>
+      <li><a href="https://huggingface.co/blog/not-lain/kv-caching">KV caching explained</a>: a worked code walkthrough.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> I have not found a vetted community for this yet, so I have listed none; ask me and I will look for one.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>

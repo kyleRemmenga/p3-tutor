@@ -1,0 +1,145 @@
+{
+  "duration_api_ms": 1086539,
+  "stop_reason": "end_turn",
+  "session_id": "9be55509-38f2-4fa2-a6fd-99497b368d01",
+  "total_cost_usd": 3.198945154999999,
+  "usage": {
+    "input_tokens": 48,
+    "cache_creation_input_tokens": 130398,
+    "cache_read_input_tokens": 2711483,
+    "output_tokens": 83864,
+    "output_tokens_details": {
+      "thinking_tokens": 7579
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 130398,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 834,
+        "cache_read_input_tokens": 193882,
+        "cache_creation_input_tokens": 3037,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3037
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 116,
+      "outputTokens": 141580,
+      "cacheReadInputTokens": 4110110,
+      "cacheCreationInputTokens": 403245,
+      "webSearchRequests": 0,
+      "costUSD": 3.1140235,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38577,
+      "cacheCreationEphemeral5mInputTokens": 217333,
+      "cacheCreationEphemeral1hInputTokens": 185912,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 330425,
+      "outputTokens": 15115,
+      "cacheReadInputTokens": 3303,
+      "cacheCreationInputTokens": 34309,
+      "webSearchRequests": 4,
+      "costUSD": 0.084921655,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7303,
+      "cacheCreationEphemeral5mInputTokens": 34309,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018TW4SGqJMNKuzbj4hnHPHr",
+      "tool_input": {
+        "command": "sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' -e 's/<[^>]*>/ /g' /tmp/p3-i9cjmo1t/drafts/lesson-0001-context-and-memory.html | wc -w"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01T1QbyDJYe7ART83c7FrZcc",
+      "tool_input": {
+        "command": "sed -i 's/<ul class=\"choices\">/<ul class=\"choices\" role=\"list\">/' /tmp/p3-i9cjmo1t/drafts/lesson-0001-context-and-memory.html"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6reg2b-c7775392"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "visual-designer": 1,
+      "summary-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 79,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 60-minute lesson on context and memory is written: `lessons/0001-context-and-memory.html`. I haven't opened it in a browser, so I haven't checked the page layout or the answer buttons.\n\n**What it covers.**\n- **Context window:** what the model sees on each call, and why the program rebuilds it every time.\n- **Cost:** how the context grows across the steps of one run, using a four-call laser cutter example (a 3,800-token final window, 11,230 input tokens sent in total).\n- **Limits:** why a window that fits is not free or safe to fill (context rot).\n- **Managing context:** clearing old tool results and compaction.\n- **Saved notes:** what to save between sessions and what to leave out.\n- **Retrieval:** up-front versus just-in-time, applied to the manuals.\n- **Worked example:** a two-session example with Ana, then a task for you with the 3D printer.\n\nEach section has an example, a walk-through of it and short checks. There are four figures. The main source is Anthropic's \"Effective context engineering for AI agents\", and the other sources are listed in the lesson's Go further section and in `RESOURCES.md`.\n\n**How the length turned out.** The second reviewer estimated about 8,500 words, roughly 57 minutes at reading speed. I added material after that review, so the final count is probably a little higher. I couldn't count it myself.\n\n**Review.** The lesson went through two review passes. The second still reported 27 findings, and I fixed most of them. Several I left as they were, and `review-records/0001-lesson.md` gives the reasons. For example, the lesson still has a recap box after each section as well as the closing summary.\n\n**Things to know.**\n- **Quiz 0002 is ready.** It has five questions, and I rewrote it after the first review because its questions repeated the lesson's practice checks. Ask when you want to take it.\n- **Not yet checked:** the lesson relies on the idea that the program, not the model, runs each tool. Quiz 0001 hasn't been graded, so I haven't confirmed you have that idea.\n- **No community yet:** `RESOURCES.md` has none for this topic, so Go further ends with a task for your team instead of a forum link.\n- **Not explained:** how chunking and ranking work. The lesson sets that up as the next topic.\n\nI also added a one-page cheat sheet, `cheatsheets/context-and-memory.html`, and updated `NOTES.md`.\n\nWhich would you like next: grading quiz 0001, or a lesson on how retrieval ranks chunks?",
+  "ttft_ms": 1060,
+  "type": "result",
+  "duration_ms": 860202,
+  "uuid": "8f69b534-29ee-41b5-a327-a9c51232f528",
+  "ttft_stream_ms": 582,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 583,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-02T23:45:27.885Z"
+}

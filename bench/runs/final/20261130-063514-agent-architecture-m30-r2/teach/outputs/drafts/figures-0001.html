@@ -1,0 +1,168 @@
+<!-- plan section: 1. What the model sees: the context window (Figure 1) -->
+<figure>
+  <svg viewBox="0 0 640 560" role="img" aria-labelledby="fig1-title">
+    <title id="fig1-title">The context at three model calls in the laser cutter example. The system prompt, tool definitions and notes file are the same at every call. The question, tool call, calendar result and manual excerpts are added as the session goes, and every call resends everything above it.</title>
+    <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+      <text x="112" y="34" font-weight="600">Call 1</text>
+      <text x="320" y="34" font-weight="600">Call 2</text>
+      <text x="528" y="34" font-weight="600">Call 3</text>
+    </g>
+    <!-- fixed parts: same in every call -->
+    <g fill="var(--code-bg)" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="52" width="184" height="40" rx="6"/>
+      <rect x="20" y="116" width="184" height="56" rx="6"/>
+      <rect x="20" y="196" width="184" height="40" rx="6"/>
+      <rect x="228" y="52" width="184" height="40" rx="6"/>
+      <rect x="228" y="116" width="184" height="56" rx="6"/>
+      <rect x="228" y="196" width="184" height="40" rx="6"/>
+      <rect x="436" y="52" width="184" height="40" rx="6"/>
+      <rect x="436" y="116" width="184" height="56" rx="6"/>
+      <rect x="436" y="196" width="184" height="40" rx="6"/>
+    </g>
+    <!-- growing parts -->
+    <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5">
+      <rect x="20" y="260" width="184" height="40" rx="6"/>
+      <rect x="228" y="260" width="184" height="40" rx="6"/>
+      <rect x="228" y="324" width="184" height="40" rx="6"/>
+      <rect x="228" y="388" width="184" height="40" rx="6"/>
+      <rect x="436" y="260" width="184" height="40" rx="6"/>
+      <rect x="436" y="324" width="184" height="40" rx="6"/>
+      <rect x="436" y="388" width="184" height="40" rx="6"/>
+      <rect x="436" y="452" width="184" height="40" rx="6"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+      <text x="112" y="78">System prompt</text>
+      <text x="112" y="140">Tool</text>
+      <text x="112" y="164">definitions</text>
+      <text x="112" y="222">Notes file</text>
+      <text x="112" y="286">Question</text>
+
+      <text x="320" y="78">System prompt</text>
+      <text x="320" y="140">Tool</text>
+      <text x="320" y="164">definitions</text>
+      <text x="320" y="222">Notes file</text>
+      <text x="320" y="286">Question</text>
+      <text x="320" y="350">Tool call</text>
+      <text x="320" y="414">Calendar result</text>
+
+      <text x="528" y="78">System prompt</text>
+      <text x="528" y="140">Tool</text>
+      <text x="528" y="164">definitions</text>
+      <text x="528" y="222">Notes file</text>
+      <text x="528" y="286">Question</text>
+      <text x="528" y="350">Tool call</text>
+      <text x="528" y="414">Calendar result</text>
+      <text x="528" y="478">Manual excerpts</text>
+    </g>
+    <!-- legend -->
+    <rect x="20" y="518" width="24" height="24" rx="4" fill="var(--code-bg)" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="300" y="518" width="24" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+      <text x="54" y="537">Same in every call</text>
+      <text x="334" y="537">Added during the session</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Each call sends the whole stack again, from the system prompt down. Call 3 carries everything from calls 1 and 2 plus the manual excerpts, so the input grows with every step. The model keeps nothing between calls, so this stack is all it knows.</figcaption>
+</figure>
+
+<!-- plan section: 2. Between steps and between sessions (Figure 2) -->
+<figure>
+  <svg viewBox="0 0 640 420" role="img" aria-labelledby="fig2-title">
+    <title id="fig2-title">Two sessions side by side. In session 1 the context grows over three calls, then is discarded when the session ends. A notes file written during session 1 persists and is loaded at the start of session 2.</title>
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <!-- session frames -->
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="50" width="260" height="216" rx="8"/>
+      <rect x="360" y="50" width="260" height="216" rx="8"/>
+    </g>
+    <!-- context bars -->
+    <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5">
+      <rect x="40" y="104" width="100" height="30" rx="5"/>
+      <rect x="40" y="158" width="160" height="30" rx="5"/>
+      <rect x="40" y="212" width="220" height="30" rx="5"/>
+      <rect x="380" y="104" width="170" height="30" rx="5"/>
+      <rect x="380" y="158" width="220" height="30" rx="5"/>
+    </g>
+    <!-- discard marker -->
+    <line x1="320" y1="46" x2="320" y2="266" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- notes file -->
+    <rect x="20" y="340" width="600" height="56" rx="8" fill="var(--code-bg)" stroke="currentColor" stroke-width="2.5"/>
+    <!-- arrows -->
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="150" y1="266" x2="150" y2="336" marker-end="url(#arrow2)"/>
+      <line x1="490" y1="336" x2="490" y2="270" marker-end="url(#arrow2)"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+      <text x="320" y="32" text-anchor="middle" style="fill: var(--warn)">Context discarded</text>
+      <text x="40" y="82" font-weight="600">Session 1</text>
+      <text x="380" y="82" font-weight="600">Session 2</text>
+      <text x="90" y="125" text-anchor="middle">call 1</text>
+      <text x="120" y="179" text-anchor="middle">call 2</text>
+      <text x="150" y="233" text-anchor="middle">call 3</text>
+      <text x="465" y="125" text-anchor="middle">Notes + call 1</text>
+      <text x="490" y="179" text-anchor="middle">call 2</text>
+      <text x="166" y="308">write notes</text>
+      <text x="474" y="308" text-anchor="end">load at start</text>
+      <text x="320" y="373" text-anchor="middle" font-weight="600">Notes file (stays on disk)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2. The context grows inside a session and is gone at its end (dashed line). Session 2 starts with nothing except what the notes file gives it. Only what was written to the notes file crosses the gap.</figcaption>
+</figure>
+
+<!-- plan section: 4. Retrieval: finding the right page in a long manual (Figure 3) -->
+<figure>
+  <svg viewBox="0 0 640 370" role="img" aria-labelledby="fig3-title">
+    <title id="fig3-title">Retrieval flow. The laser cutter manual is split into six chunks. A search for 3 mm acrylic settings scores all chunks, and only the best three, chunks 2, 4 and 5, are placed in the context.</title>
+    <defs>
+      <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <!-- chunk row: chosen = accent, not chosen = dashed -->
+    <g stroke-width="1.5">
+      <rect x="20" y="44" width="80" height="44" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <rect x="124" y="44" width="80" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="228" y="44" width="80" height="44" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+      <rect x="332" y="44" width="80" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="436" y="44" width="80" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <rect x="540" y="44" width="80" height="44" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+    </g>
+    <!-- search box -->
+    <rect x="200" y="132" width="240" height="64" rx="8" fill="var(--code-bg)" stroke="currentColor" stroke-width="1.5"/>
+    <!-- context box -->
+    <rect x="20" y="244" width="600" height="106" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+    <g stroke-width="1.5" fill="var(--accent-soft)" stroke="var(--accent)">
+      <rect x="40" y="292" width="80" height="40" rx="6"/>
+      <rect x="144" y="292" width="80" height="40" rx="6"/>
+      <rect x="248" y="292" width="80" height="40" rx="6"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="320" y1="92" x2="320" y2="128" marker-end="url(#arrow3)"/>
+      <line x1="320" y1="200" x2="320" y2="240" marker-end="url(#arrow3)"/>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+      <text x="320" y="30" text-anchor="middle" font-weight="600">Laser cutter manual, split into chunks</text>
+      <g text-anchor="middle">
+        <text x="60" y="73">1</text>
+        <text x="164" y="73">2</text>
+        <text x="268" y="73">3</text>
+        <text x="372" y="73">4</text>
+        <text x="476" y="73">5</text>
+        <text x="580" y="73">6</text>
+        <text x="320" y="159">Search the chunks</text>
+        <text x="320" y="183">for 3 mm acrylic</text>
+        <text x="80" y="317">2</text>
+        <text x="184" y="317">4</text>
+        <text x="288" y="317">5</text>
+      </g>
+      <text x="336" y="226">top 3</text>
+      <text x="40" y="272" font-weight="600">In the context for call 3</text>
+      <text x="360" y="317">not the whole manual</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3. The search looks at every chunk, but only the three best (solid blue) enter the context. The dashed chunks stay out, so they cost nothing at the model call.</figcaption>
+</figure>

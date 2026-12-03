@@ -1,0 +1,52 @@
+<!-- after section: The context window -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The context is the set of tokens the model is given for a response. The context window limits how many, counting the response. The model can use only what is inside it, so your program must put in facts like a student's training status.</p>
+</div>
+
+<!-- after section: What is kept between steps -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Between calls the model keeps nothing. The program keeps the message list and re-sends all of it each call, so the context grows, every call is billed for the whole stack, and context rot lowers the model's recall.</p>
+</div>
+
+<!-- after section: When the context fills up -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>A full context can be managed three ways: tool-result clearing, compaction into a summary, or saving a fact to notes. Clearing old tool results is the lightest touch. Compaction costs a summarizing call and loses detail.</p>
+</div>
+
+<!-- after section: Between sessions: notes as memory -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>When a session ends, its context is dropped. Memory is information saved outside the window and loaded back later; the simplest form is notes. The model only requests note operations, and your application runs them against its own storage.</p>
+</div>
+
+<!-- after section: Retrieval: finding the right page -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>Retrieval searches an indexed, chunked manual and puts only the top few chunks into the context, through a tool like <code>search_manuals</code>. This keeps tokens per call low. It can miss, and the model has read only the chunks returned.</p>
+</div>
+
+<!-- after section: Worked example and practice -->
+<div class="box summary">
+  <span class="label">In short</span>
+  <p>The laser-cutter request combined every idea. The program loads the note, each call re-sends a growing context, only a few chunks enter, and at the end only the note survives. The calendar result is not saved because it goes stale.</p>
+</div>
+
+<!-- closing summary -->
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>The model sees only its context, the tokens in its input up to the window limit (The context window).</li>
+      <li>The program re-sends the whole message list at every call, so cost and context rot grow with each step (What is kept between steps).</li>
+      <li>A full context is managed by clearing old tool results, compacting into a summary, or saving a fact to notes (When the context fills up).</li>
+      <li>Nothing carries across sessions unless it is saved outside the window and loaded back by the program (Between sessions: notes as memory).</li>
+      <li>Retrieval puts only the best few chunks of a long manual into the context, at the risk of missing the right one (Retrieval: finding the right page).</li>
+    </ul>
+    <p><strong>Mission link:</strong> these are the choices you must defend at your design review: what the assistant keeps in context, what it saves between sessions, and how it finds the right manual page, all within a small budget.</p>
+    <p><strong>Say it in your own words:</strong> the assistant's third answer clearly builds on its first. Without looking, explain what the model itself remembers between those calls, and what actually carries the first step forward.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002). Ask me for it when you want to check what stuck.</p>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 0001</a></div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Core facts</h2>
+  <ul>
+    <li>The model knows only its training and what is in the <strong>context window</strong> on this call.</li>
+    <li>The window holds: system prompt, tool descriptions, the question, every earlier request and tool result, and the output.</li>
+    <li>Each call is separate. The program resends the whole transcript every time.</li>
+    <li>A session's window is discarded when it ends. Nothing carries over unless your program saves it.</li>
+    <li>Bigger windows do not fix cost or <strong>context rot</strong> (recall falls as tokens grow).</li>
+  </ul>
+
+  <h2>Token arithmetic</h2>
+  <p>Input at call n = input at call n&minus;1 + model's last output + new tool result.<br>
+  Total input = sum of every call's input. Anything in the fixed part is multiplied by the number of calls.</p>
+
+  <h2>Where does a fact live?</h2>
+  <table>
+    <thead><tr><th>The fact is...</th><th>Put it in</th></tr></thead>
+    <tbody>
+      <tr><td>Small, needed on every call (rules)</td><td>System prompt, kept short</td></tr>
+      <tr><td>Large, shared, only sometimes relevant (manuals)</td><td>Chunked index and a search tool returning a few chunks</td></tr>
+      <tr><td>Small, personal, must survive sessions (training status)</td><td>Saved notes or records, read by a tool</td></tr>
+      <tr><td>Changes often, owned by another system (calendar)</td><td>A live tool call, returning only what was asked</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Retrieval steps</h2>
+  <ol>
+    <li>Chunk the manuals; keep machine, manual and section with each chunk.</li>
+    <li>Index: keyword search plus embeddings.</li>
+    <li>Search with the question; take the top few chunks.</li>
+    <li>Load only those into the window as the tool result.</li>
+  </ol>
+
+  <h2>Long runs</h2>
+  <ul>
+    <li><strong>Compaction:</strong> summarize, restart from the summary. Lightest form: clear old tool results.</li>
+    <li><strong>Note-taking:</strong> write progress outside the window, read it back later.</li>
+    <li><strong>Sub-agents:</strong> a helper uses its own window and returns a short summary.</li>
+  </ul>
+
+  <p class="meta">Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>.</p>
+</main>
+</body>
+</html>

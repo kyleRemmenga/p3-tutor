@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15624,
+  "stop_reason": "end_turn",
+  "session_id": "821d69a6-6869-48f7-b3c3-9a1bdcf1836d",
+  "total_cost_usd": 0.0846036,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15869,
+    "cache_read_input_tokens": 84216,
+    "output_tokens": 1269,
+    "output_tokens_details": {
+      "thinking_tokens": 108
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15869,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 523,
+        "cache_read_input_tokens": 26594,
+        "cache_creation_input_tokens": 281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1269,
+      "cacheReadInputTokens": 84216,
+      "cacheCreationInputTokens": 15869,
+      "webSearchRequests": 0,
+      "costUSD": 0.0846036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 108,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15869,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right, and your assistant won't remember last week's conversations unless you build that in.\n\n**Why it's tempting:** a chat app feels continuous. You return and the conversation is still there. But the model isn't doing that.\n\n**What's true:** a model keeps nothing between calls. Its knowledge is frozen from training (your record 0001), and it sees only the text it's given on each call. Within one chat, the app resends the whole conversation every turn, so it looks like memory. When a new session starts, that text is gone, and so is anything a student said last week. Memory is something your program does. It saves information somewhere, such as a file or database, and puts the relevant part back into the input next time.\n\n**Example:** a student told the assistant on Monday, \"I finished laser cutter training.\"\n- *Without saving:* On Friday the model gets only \"Book the laser cutter.\" Nothing in that text mentions training, so it can't know. It might ask again, or guess.\n- *With saving:* Your program stores `{\"student\": \"jdoe\", \"laser_cutter_trained\": true}` in a JSON file or database. On Friday it loads that record and adds it to the input: \"Student jdoe has completed laser cutter training.\" Now the model can answer correctly.\n\nThe model never remembered anything. Your code did the remembering, and the model only read what it was handed. This is the \"what to save between sessions\" decision in your mission. It also affects cost, because everything you put back in is input the model reads and you pay for.\n\nQuick check: if you stored every student's full chat history and loaded all of it each visit, what would that do to your budget? Why might saving a short summary like the training record above be better?",
+  "ttft_ms": 3443,
+  "type": "result",
+  "duration_ms": 15806,
+  "uuid": "cc659244-548d-4841-b60f-d02c367387ef",
+  "ttft_stream_ms": 3180,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 3180,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1269,
+      "cacheReadInputTokens": 84216,
+      "cacheCreationInputTokens": 15869,
+      "webSearchRequests": 0,
+      "costUSD": 0.0846036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 108,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15869,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

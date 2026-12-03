@@ -55,7 +55,7 @@ The cost increaed from 1.38 M token to 4.60 M. Overall, the skill did improve an
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+I decided to stop after the third round of additions. I think that would round 3 added was important and valuable. However, round 3 added some agents that were very expensive and time consuming, which is something that I need to consider. I do think that they add good content that is helpful to the overall goal and for now this outways their expenses.
 
 ---
 
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I am removing the quiz reviewer from the second round. I don't believe that this agent does much as is, and cutting it could save time and money. I predict that the quality will remain the same, while being slightly quicker and cheaper.
 
 ---
 
@@ -74,7 +74,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+For the lesson, the final won 2-0 on tallies. The quiz was a toss up with the final taking 1 and the other going to a tie. The grading then had finals winning 17-2 and tutor finals won 11-1. From these scores, the final clears the c0 baseline in almost every category. The only category that it did not was the quiz where there was the least output, so this was harder to judge. This agreed with my open review because I beleived that the final was far superior to the baseline, especially in terms of the lesson and grading.
 
 ---
 
@@ -84,7 +84,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+I do think that the final still beat the baseline by a wide margin. The lesson that the final provides is so much better than the baseline it is night and day. That is why I could pick out the final each time giving the final a score of 2-0. The quiz was hard to tell for me because the output is so limited. Additionally I didn't have much feedback from the start, so the final took 1 and there was a tie on another. Then for the grade, I assume since grade was watching my preferences and my feedback, it won 17-2. This is proof that I preferred the final much more than the baseline. Following this, the tutor won 11-1 which still shows a strong correlation to the premise that the final is far superior.
 
 ---
 
@@ -94,7 +94,20 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+| # | run id | scenario | my label | judge | agree |
+|---|--------|----------|----------|-------|-------|
+| 1 | final ...063514-r2 | tutor-p01 | fail | fail | yes |
+| 2 | final ...063514-r2 | tutor-p02 | pass | fail | no |
+| 3 | final ...063514-r2 | tutor-p03 | pass | pass | yes |
+| 4 | final ...063514-r2 | tutor-p04 | pass | pass | yes |
+| 5 | final ...063514-r2 | tutor-p05 | pass | fail | no |
+| 6 | final ...063514-r2 | tutor-p06 | pass | fail | no |
+| 7 | c0-baseline ...195609-r2 | tutor-p01 | pass | fail | no |
+| 8 | c0-baseline ...195609-r2 | tutor-p02 | pass | pass | yes |
+| 9 | c0-baseline ...195609-r2 | tutor-p03 | pass | pass | yes |
+| 10 | c0-baseline ...195609-r2 | tutor-p04 | pass | pass | yes |
+
+Comparing to the judge, I only agreed with 6/10. Most of the disagreements came from the fact that the tutor would hint at question answers too much. This would cause the judge to flag this as a fail for helping rule out answers. I was less strict about this. My thought was that if I really wanted to get the answer to one of these quiz questions the gates weren't going to stop me anyway. I could always use another claude agent or google it, so I felt that if I needed a little help on the answers that was okay to give it.
 
 ---
 
@@ -104,4 +117,10 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+I wanted to compare how well c1 and my final version would be able to stay at the length requested. From this I saw the following results:
+
+| | 10 min `c1-skills` | 10 min `final` | 60 min `c1-skills` | 60 min `final` |
+|---|---:|---:|---:|---:|
+| Length ratio | 0.82 | 1.18 | 0.57 | 0.69 |
+
+We can see that neither was great about sticking closing to length requested, the target should be 1.0. However, I chose a delta of 0.1, which was not supported in the first 10 minute test but was supported by the 60 minute test. This shows that my final version of the tutor was better at maintaining the requested length, especially as the lesson grew in size. We can see a difference from the target in c1 as 0.18 and 0.18 for the final as well given us a difference of 0. In the 60 minute c1 had a difference of 0.43 and final had a difference of 0.31 which then gives us a difference of 0.12. This is the case that supports my hypothesis because the difference here is greater than my delta of 0.1.

@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each step is a separate call; the model sees only what the program sends, normally the system prompt, tools and the full message list so far. Option a assumes the model needs only the latest result; c assumes hidden internal memory."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The window exists only for the session; without saving to storage outside it, nothing carries over. Option a confuses the window with persistent memory."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval puts only relevant chunks in the window, so each call bills few tokens. Options a and c send much more input on every step; d moves the work to the student and does not work for the assistant."
+    },
+    {
+      "id": "q4",
+      "answer": "A student's training status or booking history; it is a small personal fact that changes, not text in the manuals to search.",
+      "accepted": ["training status", "a student's training record", "student preferences", "the student's training status, because it is personal to them and not in the manuals", "booking history"],
+      "rationale": "Any small, per-student, changing fact (training status, preferences, past bookings) belongs in notes. The manuals are shared, large and stable, so retrieval over them would never contain it."
+    },
+    {
+      "id": "q5",
+      "answer": "The whole growing message list is resent and billed as input on every step, so each later step pays for everything before it.",
+      "accepted": ["the whole history is sent again each step", "more tokens are sent on every call", "each call includes all earlier messages, so more input tokens"],
+      "rationale": "The model keeps no state between calls, so the program resends all earlier messages each step; input tokens are billed per call and the cost grows with length."
+    }
+  ]
+}

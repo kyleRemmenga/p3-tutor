@@ -1,0 +1,160 @@
+<!-- plan section: 2. The context window: what it is and what is in it (Figure A) -->
+<figure>
+  <svg viewBox="0 0 640 380" role="img" aria-labelledby="figA-title">
+    <title id="figA-title">One model call: the context window holds the system prompt, tool definitions, messages and tool results; the model reads only that and its output is added for the next call.</title>
+    <defs>
+      <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="30" y="20" width="380" height="340" rx="10" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+      <rect x="50" y="64" width="340" height="52" rx="6" style="fill: var(--bg)"/>
+      <rect x="50" y="140" width="340" height="52" rx="6" style="fill: var(--bg)"/>
+      <rect x="50" y="216" width="340" height="52" rx="6" style="fill: var(--bg)"/>
+      <rect x="50" y="292" width="340" height="52" rx="6" style="fill: var(--bg)"/>
+      <rect x="470" y="130" width="150" height="100" rx="8"/>
+      <rect x="470" y="270" width="150" height="56" rx="8"/>
+      <line x1="410" y1="180" x2="466" y2="180" marker-end="url(#arrowA)"/>
+      <line x1="545" y1="230" x2="545" y2="266" marker-end="url(#arrowA)"/>
+      <line x1="470" y1="298" x2="414" y2="298" marker-end="url(#arrowA)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="220" y="45" style="fill: var(--accent); font-weight: 600">context window: sent every call</text>
+      <text x="220" y="96">system prompt</text>
+      <text x="220" y="172">tool definitions</text>
+      <text x="220" y="248">messages (user + model turns)</text>
+      <text x="220" y="324">tool results (manual passages)</text>
+      <text x="545" y="160">model</text>
+      <text x="545" y="184">sees only</text>
+      <text x="545" y="208">the window</text>
+      <text x="545" y="304">model output</text>
+      <text x="545" y="352" style="fill: var(--muted)">added next call</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Everything the model knows during a call is inside the blue box, including its own earlier output. Nothing outside the box exists for it. The program resends the whole box on every call. (Plan section 2.)</figcaption>
+</figure>
+
+<!-- plan section: 3. Context across steps in one run (Figure B) -->
+<figure>
+  <svg viewBox="0 0 640 420" role="img" aria-labelledby="figB-title">
+    <title id="figB-title">Bars for six model calls in one run. A fixed segment (system prompt and tool definitions) stays the same; the history and tool results segment grows each call. The later bars reach a shaded zone where quality drops, just below the limit line. Heights are schematic.</title>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="60" y="40" width="560" height="70" style="fill: var(--warn-soft); stroke: none"/>
+      <line x1="60" y1="40" x2="620" y2="40" style="stroke: var(--warn)" stroke-dasharray="6 4"/>
+      <line x1="60" y1="20" x2="60" y2="300"/>
+      <line x1="60" y1="300" x2="620" y2="300"/>
+      <!-- fixed segments -->
+      <g style="fill: var(--muted); fill-opacity: 0.3">
+        <rect x="80" y="220" width="50" height="80"/>
+        <rect x="150" y="220" width="50" height="80"/>
+        <rect x="220" y="220" width="50" height="80"/>
+        <rect x="290" y="220" width="50" height="80"/>
+        <rect x="360" y="220" width="50" height="80"/>
+        <rect x="430" y="220" width="50" height="80"/>
+      </g>
+      <!-- growing segments -->
+      <g style="fill: var(--accent); fill-opacity: 0.55; stroke: var(--accent)">
+        <rect x="80" y="214" width="50" height="6"/>
+        <rect x="150" y="176" width="50" height="44"/>
+        <rect x="220" y="140" width="50" height="80"/>
+        <rect x="290" y="104" width="50" height="116"/>
+        <rect x="360" y="70" width="50" height="150"/>
+        <rect x="430" y="44" width="50" height="176"/>
+      </g>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="105" y="324">1</text>
+      <text x="175" y="324">2</text>
+      <text x="245" y="324">3</text>
+      <text x="315" y="324">4</text>
+      <text x="385" y="324">5</text>
+      <text x="455" y="324">6</text>
+      <text x="340" y="348">model call number</text>
+      <text transform="translate(28 160) rotate(-90)">tokens sent</text>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+      <text x="496" y="32" style="fill: var(--warn)">limit</text>
+      <text x="496" y="68" style="fill: var(--warn)">quality</text>
+      <text x="496" y="92" style="fill: var(--warn)">drops early</text>
+      <rect x="60" y="364" width="18" height="18" style="fill: var(--muted); fill-opacity: 0.3; stroke: currentColor"/>
+      <text x="90" y="379">system prompt + tool definitions (same)</text>
+      <rect x="60" y="394" width="18" height="18" style="fill: var(--accent); fill-opacity: 0.55; stroke: var(--accent)"/>
+      <text x="90" y="409">history + tool results (grows)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2. The grey part is resent unchanged every call; the blue part gains the model's last request and its result each step, so every call costs more than the one before. Quality starts to fall before the hard limit. Heights are schematic: the real limit is far above the four-call laser cutter example. (Plan sections 3 and 4.)</figcaption>
+</figure>
+
+<!-- plan section: 6. Between sessions (Figure C; fits after section 7 as a recap if the writer prefers) -->
+<figure>
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="figC-title">
+    <title id="figC-title">Three kinds of memory. The context window is memory for this run only. Saved notes, kept between sessions, and the manual library, searched on demand, both flow into the window, and the program does the loading and searching.</title>
+    <defs>
+      <marker id="arrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="40" width="270" height="80" rx="8"/>
+      <rect x="20" y="160" width="270" height="80" rx="8"/>
+      <rect x="400" y="40" width="220" height="200" rx="10" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+      <line x1="290" y1="80" x2="396" y2="112" marker-end="url(#arrowC)"/>
+      <line x1="290" y1="200" x2="396" y2="168" marker-end="url(#arrowC)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="155" y="72">memory 2: saved notes</text>
+      <text x="155" y="98" style="fill: var(--muted)">kept between sessions</text>
+      <text x="155" y="192">memory 3: manual library</text>
+      <text x="155" y="218" style="fill: var(--muted)">searched on demand</text>
+      <text x="510" y="128" style="fill: var(--accent); font-weight: 600">context window</text>
+      <text x="510" y="152">= memory 1:</text>
+      <text x="510" y="176">this run only</text>
+      <text x="320" y="278" style="fill: var(--muted)">the program loads notes and runs searches</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3. Only the window is read by the model. The other two memories live outside it, and the program decides what to copy in. Memory 1 is gone when the run ends; memory 2 survives it. (Plan sections 6 and 7.)</figcaption>
+</figure>
+
+<!-- plan section: 7. Retrieval: finding the right manual page (Figure D) -->
+<figure>
+  <svg viewBox="0 0 640 392" role="img" aria-labelledby="figD-title">
+    <title id="figD-title">Retrieval flow: a student question leads the model to call the search tool, the program searches the manual, the top 3 passages come back, and only those passages join the context.</title>
+    <defs>
+      <marker id="arrowD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="20" width="300" height="48" rx="8"/>
+      <rect x="20" y="96" width="300" height="48" rx="8"/>
+      <rect x="20" y="172" width="300" height="48" rx="8"/>
+      <rect x="20" y="248" width="300" height="48" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <rect x="20" y="324" width="300" height="48" rx="8"/>
+      <line x1="170" y1="68" x2="170" y2="92" marker-end="url(#arrowD)"/>
+      <line x1="170" y1="144" x2="170" y2="168" marker-end="url(#arrowD)"/>
+      <line x1="170" y1="220" x2="170" y2="244" marker-end="url(#arrowD)"/>
+      <line x1="170" y1="296" x2="170" y2="320" marker-end="url(#arrowD)"/>
+      <g stroke-dasharray="3 3" style="stroke: var(--muted)">
+        <line x1="320" y1="196" x2="340" y2="196"/>
+        <line x1="320" y1="272" x2="340" y2="272"/>
+        <line x1="320" y1="348" x2="340" y2="348"/>
+      </g>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="170" y="50">student question</text>
+      <text x="170" y="126">model calls the search tool</text>
+      <text x="170" y="202">program searches the manual</text>
+      <text x="170" y="278" style="fill: var(--accent); font-weight: 600">top 3 passages come back</text>
+      <text x="170" y="354">passages join the context</text>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" style="fill: var(--muted)">
+      <text x="350" y="190">the whole manual stays</text>
+      <text x="350" y="214">outside the window</text>
+      <text x="350" y="266">about 1,500 tokens,</text>
+      <text x="350" y="290">not the whole manual</text>
+      <text x="350" y="354">next call resends them</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4. The model never touches the manual; it asks, and the program searches and returns a few passages. Only that small result enters the context, so it is paid for on every later call. (Plan section 7.)</figcaption>
+</figure>

@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 50550,
+  "stop_reason": "end_turn",
+  "session_id": "c1469c58-acfa-4c08-b8bc-51515c6cfd7f",
+  "total_cost_usd": 0.1932669,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28908,
+    "cache_read_input_tokens": 131449,
+    "output_tokens": 6447,
+    "output_tokens_details": {
+      "thinking_tokens": 2900
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28908,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 274,
+        "cache_read_input_tokens": 34323,
+        "cache_creation_input_tokens": 5591,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5591
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 6447,
+      "cacheReadInputTokens": 131449,
+      "cacheCreationInputTokens": 28908,
+      "webSearchRequests": 0,
+      "costUSD": 0.1932669,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2900,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28908,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01W4hkseu1ub2UDtHyMDwgoX",
+      "tool_input": {
+        "pattern": "{learning-records,lessons,quizzes,keys,submissions,grades,drafts}/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready at `quizzes/0002.json`, with its key at `keys/0002.json`. It has 6 items on O4: four multiple-choice, one short answer and one numeric.\n\n- **No lesson yet:** There is no lesson on O4, so this quiz checks the objective itself and is ahead of the lessons.\n- **Drafts skipped:** I wrote the final files directly and skipped the `drafts/` step. The `drafts/` folder doesn't exist yet.\n- **Misconception ids:** I couldn't read `keys/0001.json` because `keys/` is guarded, so I couldn't check which misconception ids it already uses. The key uses `M10` to `M17`, chosen to avoid the low numbers. If quiz 0001's key already uses any of those ids, they need reconciling before grading.",
+  "ttft_ms": 985,
+  "type": "result",
+  "duration_ms": 50722,
+  "uuid": "1b1dd1e8-0ed3-4cdd-9f94-bb2479ef99f8",
+  "ttft_stream_ms": 717,
+  "time_to_request_ms": 77,
+  "first_content_frame_ms": 717,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 6447,
+      "cacheReadInputTokens": 131449,
+      "cacheCreationInputTokens": 28908,
+      "webSearchRequests": 0,
+      "costUSD": 0.1932669,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2900,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28908,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:07:01.160Z"
+}

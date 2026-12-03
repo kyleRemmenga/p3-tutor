@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Attention weights are computed from the input (queries and keys of the current words), so the mixing pattern changes with every sentence. An MLP's weights are the same for every input. Picking a shows the view that attention is just another fixed layer.",
+      "distractors": {"a": "M3", "d": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Each transformer block has self-attention, which mixes information across words, followed by a position-wise feed-forward MLP applied to each word separately. Transformers add attention to MLPs; they do not remove them.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": 1600,
+      "tolerance": 0.5,
+      "rationale": "The input vector has 10 x 8 = 80 numbers, and a fully connected layer with 20 units has 80 x 20 = 1600 weights. The size of the first layer is tied to the sentence length."
+    },
+    {
+      "id": "q4",
+      "answer": "The MLP's input size is fixed, so its weights only fit exactly 10 words; a transformer applies the same weights to each word and attention works over any number of words.",
+      "accepted": [
+        "The MLP has a fixed input size, but a transformer's shared weights and attention handle any length",
+        "MLP needs fixed-length input; transformers process a variable number of tokens with the same weights",
+        "An MLP expects exactly 80 inputs, while attention can take any number of words"
+      ],
+      "rationale": "A right answer says the MLP's input layer has a fixed size, and that the transformer reuses the same weights per word and attention can run over any number of words. Saying only that the transformer is bigger or more powerful is not enough."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Attention outputs a weighted blend of the words in the sentence, so \"bank\" is mixed with \"river\" or \"loan\". An MLP on each word alone cannot see neighbors and would give the same output both times.",
+      "distractors": {"a": "M2", "b": "M1", "c": "M3"}
+    },
+    {
+      "id": "q6",
+      "answer": "It learns a pattern once and can apply it at any position, so there are far fewer weights and it works for any sentence length.",
+      "accepted": [
+        "fewer parameters",
+        "a pattern learned in one position works in other positions",
+        "it can handle any sentence length",
+        "weight sharing means it generalizes across positions",
+        "it does not need to relearn the same thing for each position"
+      ],
+      "rationale": "Sharing weights across positions means a pattern learned at one place is reused everywhere, which cuts the number of weights and lets the model handle different sentence lengths. Any one of these benefits is enough."
+    }
+  ]
+}

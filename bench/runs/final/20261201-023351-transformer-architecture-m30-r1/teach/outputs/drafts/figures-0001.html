@@ -1,0 +1,154 @@
+<!-- plan section: 2. The mask: attention as a grid (Figure A) -->
+<figure>
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="figA-title">
+    <title id="figA-title">Three 4 by 4 attention-mask grids: encoder with every cell filled, causal decoder with only the lower triangle filled, and prefix decoder where the two input tokens see each other and the rest are causal.</title>
+    <defs>
+      <pattern id="hatchA" patternUnits="userSpaceOnUse" width="8" height="8">
+        <path d="M0,8 L8,0" stroke="var(--muted)" stroke-width="1" fill="none" opacity="0.7"/>
+      </pattern>
+    </defs>
+    <!-- blocked backgrounds -->
+    <rect x="258" y="74" width="144" height="144" fill="url(#hatchA)"/>
+    <rect x="472" y="74" width="144" height="144" fill="url(#hatchA)"/>
+    <!-- allowed cells -->
+    <g fill="var(--accent)" fill-opacity="0.3">
+      <rect x="44" y="74" width="144" height="144"/>
+      <rect x="258" y="74" width="36" height="36"/>
+      <rect x="258" y="110" width="72" height="36"/>
+      <rect x="258" y="146" width="108" height="36"/>
+      <rect x="258" y="182" width="144" height="36"/>
+      <rect x="472" y="74" width="72" height="36"/>
+      <rect x="472" y="110" width="72" height="36"/>
+      <rect x="472" y="146" width="108" height="36"/>
+      <rect x="472" y="182" width="144" height="36"/>
+    </g>
+    <!-- grid lines -->
+    <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.4">
+      <path d="M44,74H188M44,110H188M44,146H188M44,182H188M44,218H188M44,74V218M80,74V218M116,74V218M152,74V218M188,74V218"/>
+      <path d="M258,74H402M258,110H402M258,146H402M258,182H402M258,218H402M258,74V218M294,74V218M330,74V218M366,74V218M402,74V218"/>
+      <path d="M472,74H616M472,110H616M472,146H616M472,182H616M472,218H616M472,74V218M508,74V218M544,74V218M580,74V218M616,74V218"/>
+    </g>
+    <!-- input block outline in prefix grid -->
+    <rect x="472" y="74" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <!-- panel titles -->
+      <text x="116" y="26" font-weight="600">Encoder</text>
+      <text x="330" y="26" font-weight="600">Causal decoder</text>
+      <text x="544" y="26" font-weight="600">Prefix decoder</text>
+      <!-- column labels -->
+      <text x="62" y="64">t1</text><text x="98" y="64">t2</text><text x="134" y="64">t3</text><text x="170" y="64">t4</text>
+      <text x="276" y="64">t1</text><text x="312" y="64">t2</text><text x="348" y="64">t3</text><text x="384" y="64">t4</text>
+      <text x="490" y="64">t1</text><text x="526" y="64">t2</text><text x="562" y="64">t3</text><text x="598" y="64">t4</text>
+      <!-- row labels -->
+      <g text-anchor="end">
+        <text x="36" y="98">t1</text><text x="36" y="134">t2</text><text x="36" y="170">t3</text><text x="36" y="206">t4</text>
+        <text x="250" y="98">t1</text><text x="250" y="134">t2</text><text x="250" y="170">t3</text><text x="250" y="206">t4</text>
+        <text x="464" y="98">t1</text><text x="464" y="134">t2</text><text x="464" y="170">t3</text><text x="464" y="206">t4</text>
+      </g>
+      <!-- per-panel notes -->
+      <text x="116" y="248" style="fill: var(--muted)">sees all tokens</text>
+      <text x="330" y="248" style="fill: var(--muted)">sees the past</text>
+      <text x="544" y="248" style="fill: var(--muted)">t1, t2 = input</text>
+      <!-- axis explanation -->
+      <text x="320" y="284">Row = the token that looks (looks from)</text>
+      <text x="320" y="308">Column = the token looked at (looks at)</text>
+    </g>
+    <!-- legend -->
+    <rect x="140" y="326" width="24" height="24" fill="var(--accent)" fill-opacity="0.3" stroke="currentColor" stroke-width="1"/>
+    <rect x="360" y="326" width="24" height="24" fill="url(#hatchA)" stroke="currentColor" stroke-width="1"/>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+      <text x="174" y="344">allowed</text>
+      <text x="394" y="344">blocked (weight 0)</text>
+    </g>
+  </svg>
+  <figcaption>Figure A (section 2). Each grid is one attention mask. Notice the hatched upper triangle in the causal decoder: no token looks at a token to its right. The prefix mask is a causal mask with the input block (dashed) opened up, so t1 and t2 see each other.</figcaption>
+</figure>
+
+<!-- plan section: 3. The trick: put the input in the prompt (Figure B) -->
+<figure>
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="figB-title">
+    <title id="figB-title">Left: encoder-decoder pipeline with input, encoder, cross-attention into the decoder, and output. Right: decoder-only, where input, separator and output form one stream into a single decoder stack.</title>
+    <defs>
+      <marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+      <marker id="arrowBa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+      </marker>
+    </defs>
+    <line x1="320" y1="10" x2="320" y2="350" stroke="var(--rule)" stroke-width="1.5"/>
+    <!-- left panel -->
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="30" y="40" width="200" height="44" rx="8"/>
+      <rect x="30" y="108" width="200" height="44" rx="8"/>
+      <rect x="30" y="228" width="200" height="44" rx="8"/>
+      <rect x="30" y="296" width="200" height="44" rx="8"/>
+      <line x1="130" y1="84" x2="130" y2="104" marker-end="url(#arrowB)"/>
+      <line x1="130" y1="272" x2="130" y2="292" marker-end="url(#arrowB)"/>
+      <line x1="130" y1="152" x2="130" y2="224" stroke-width="3" style="stroke: var(--accent)" marker-end="url(#arrowBa)"/>
+    </g>
+    <!-- right panel -->
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="360" y="40" width="90" height="44"/>
+      <rect x="450" y="40" width="60" height="44"/>
+      <rect x="510" y="40" width="90" height="44"/>
+      <rect x="360" y="108" width="240" height="164" rx="8"/>
+      <rect x="360" y="296" width="240" height="44" rx="8"/>
+      <line x1="480" y1="84" x2="480" y2="104" marker-end="url(#arrowB)"/>
+      <line x1="480" y1="272" x2="480" y2="292" marker-end="url(#arrowB)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="130" y="26" font-weight="600">Encoder-decoder</text>
+      <text x="480" y="26" font-weight="600">Decoder-only</text>
+      <text x="130" y="68">Input tokens</text>
+      <text x="130" y="136">Encoder</text>
+      <text x="130" y="256">Decoder</text>
+      <text x="130" y="324">Output tokens</text>
+      <text x="142" y="194" text-anchor="start" style="fill: var(--accent)">cross-attention</text>
+      <text x="405" y="68">input</text>
+      <text x="480" y="68">SEP</text>
+      <text x="555" y="68">output</text>
+      <text x="480" y="186" font-weight="600">One decoder stack</text>
+      <text x="480" y="210" style="fill: var(--muted)">causal mask only</text>
+      <text x="480" y="324">Next token</text>
+    </g>
+  </svg>
+  <figcaption>Figure B (section 3). Left: two stacks joined by cross-attention. Right: the input sits in the same stream as the output, so one stack does both jobs. Notice that the accent arrow on the left has no counterpart on the right; the stream replaces the bridge.</figcaption>
+</figure>
+
+<!-- plan section: 3. The trick: put the input in the prompt (Figure C, after Figure B or beside the check on "chat") -->
+<figure>
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="figC-title">
+    <title id="figC-title">Token strip for "Translate: cat SEP chat". Three arrows run from the output token "chat" back to Translate:, cat and SEP, showing that it attends to the whole prompt.</title>
+    <defs>
+      <marker id="arrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+      </marker>
+    </defs>
+    <!-- attention arcs from "chat" back to earlier tokens -->
+    <g fill="none" style="stroke: var(--accent)" stroke-width="2.5">
+      <path d="M480,200 Q434,150 388,198" marker-end="url(#arrowC)"/>
+      <path d="M502,200 Q393,100 284,198" marker-end="url(#arrowC)"/>
+      <path d="M524,200 Q337,50 150,198" marker-end="url(#arrowC)"/>
+    </g>
+    <!-- tokens -->
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="80" y="200" width="140" height="50" rx="8"/>
+      <rect x="244" y="200" width="80" height="50" rx="8"/>
+      <rect x="348" y="200" width="80" height="50" rx="8"/>
+      <rect x="452" y="200" width="100" height="50" rx="8" style="stroke: var(--accent)" stroke-width="3"/>
+      <path d="M80,262V270H428V262M452,262V270H552V262"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="320" y="28" font-weight="600">"chat" looks back at every earlier token</text>
+      <text x="150" y="231">Translate:</text>
+      <text x="284" y="231">cat</text>
+      <text x="388" y="231">SEP</text>
+      <text x="502" y="231" style="fill: var(--accent)" font-weight="600">chat</text>
+      <text x="254" y="298">prompt (input)</text>
+      <text x="502" y="298">output</text>
+      <text x="320" y="340" style="fill: var(--muted)">Ordinary causal attention reaches the prompt</text>
+    </g>
+  </svg>
+  <figcaption>Figure C (section 3). The output token "chat" attends to all three prompt tokens through plain causal attention, doing what cross-attention did. Notice the direction: arrows point only backward, so "Translate:" cannot look ahead at "cat".</figcaption>
+</figure>

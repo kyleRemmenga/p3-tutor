@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="15">
+  <meta name="p3-objective" content="O1">
+  <title>How GPUs make transformers fast</title>
+  <style>
+    :root {
+      --bg: #fbfcfe;
+      --text: #14181f;
+      --muted: #5a6472;
+      --rule: #dde3ec;
+      --accent: #1d5fd1;
+      --accent-soft: #e8f0fd;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #eef2f7;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12151a;
+        --text: #e6eaf0;
+        --muted: #98a3b3;
+        --rule: #2b323d;
+        --accent: #7fb0ff;
+        --accent-soft: #1a2536;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #1b2029;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: transparent; border-left: 4px solid var(--warn); border-radius: 0; }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Lesson 1 &middot; 15 minutes</div>
+    <h1>How GPUs make transformers fast</h1>
+    <p class="lead">By the end of this lesson you can look at a step in a transformer, say whether it is limited by math or by memory, and name the GPU technique that helps.</p>
+    <div class="meta">
+      <span>Objective O1: how GPUs speed up transformers</span>
+      <span>About 15 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You asked how GPUs optimize transformers. Every technique below answers one question: what is the step waiting on? Once you can ask that, the techniques stop being a list and become one idea.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Parallel matrix math</a></li>
+      <li><a href="#s2">Two limits: math and memory</a></li>
+      <li><a href="#s3">Lower precision</a></li>
+      <li><a href="#s4">FlashAttention</a></li>
+      <li><a href="#s5">The KV cache</a></li>
+      <li><a href="#s6">Many GPUs</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up prediction <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Predict</span>
+      <p>Prediction before we start: when a GPU generates one new token using a KV cache, is the bottleneck compute or memory movement? Commit to a guess before you open the answer.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Memory movement. Each new token does a small amount of math but must read the whole cache and all the weights. This lesson shows why.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Parallel matrix math <span class="section-time">2 min</span></h2>
+    <p>A transformer is mostly matrix multiplication: the attention projections and the feed-forward layers are each a big matrix times a batch of vectors. A <dfn>GPU</dfn> is a chip with thousands of small cores that run the same operation on different numbers at the same time. The two fit together. Every output number of a matrix multiply can be computed independently, so thousands of cores can each take a piece.</p>
+    <p>Transformers also process every token in a sequence at once during training, unlike recurrent networks, which had to go one token at a time. That is a large part of why transformers took over: they give a GPU enough independent work to keep busy.</p>
+    <p><strong>Example.</strong> A mail room sorts 10,000 letters. One clerk handles them one by one. A thousand clerks each take ten letters and finish together, because no letter depends on another. Multiplying a weight matrix by 10,000 token vectors is the same job: each output is independent.</p>
+    <p><strong>Walkthrough.</strong> The letters are the token vectors. The sorting rule is the weight matrix. The clerks are GPU cores. The speedup exists only because no letter waits on another; a task where each step needs the last step's answer gets no benefit.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why does a GPU speed up the feed-forward layer so much?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="An individual GPU core is no faster than a CPU core. It wins by running many at once.">Each GPU core runs far faster than a CPU core</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: outputs of a matrix multiply are independent, so thousands of cores work at once.">Its outputs are independent, so cores work at once</button></li>
+        <li><button type="button" data-correct="false" data-why="The result is the same math. The GPU changes how fast it is done, not what is computed.">The GPU changes the math so fewer steps are needed</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Its outputs are independent. Matrix-multiply outputs do not depend on each other, so thousands of cores can compute them together.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Two limits: math and memory <span class="section-time">3 min</span></h2>
+    <p>A GPU can run out of one of two things. It can run out of math capacity, or it can run out of memory bandwidth: the rate at which numbers move from memory to the cores. NVIDIA's guide says an operation's time is set by whichever is longer, the math time or the memory time (<a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/">NVIDIA GPU Performance Background</a>).</p>
+    <p>Which one limits an operation depends on its <dfn>arithmetic intensity</dfn>: the number of math operations it does per byte it moves. Every GPU has a break-even point, its ops:byte ratio. For the older V100 the guide puts it between 40 and 139. Below that ratio, the operation is <dfn>memory-bound</dfn>: the cores wait for data. Above it, the operation is <dfn>compute-bound</dfn>: the memory waits for the cores.</p>
+<figure>
+  <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig1-title">
+    <title id="fig1-title">Data flows from big memory through a narrow pipe to the compute cores; either the pipe or the cores can be the limit.</title>
+    <defs>
+      <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="40" width="150" height="130" rx="8"/>
+      <rect x="358" y="40" width="262" height="130" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <line x1="174" y1="105" x2="354" y2="105" stroke-width="4" style="stroke: var(--accent)" marker-end="url(#arrow1)"/>
+      <rect x="20" y="200" width="290" height="64" rx="8"/>
+      <rect x="334" y="200" width="286" height="64" rx="8"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="95" y="98" font-weight="700">HBM</text>
+      <text x="95" y="122">big memory</text>
+      <text x="264" y="84">narrow pipe</text>
+      <text x="264" y="140">bytes moved</text>
+      <text x="489" y="98" font-weight="700">Compute cores</text>
+      <text x="489" y="122">(tensor cores)</text>
+      <text x="165" y="226" font-weight="700">Memory-bound</text>
+      <text x="165" y="250">pipe full, cores idle</text>
+      <text x="477" y="226" font-weight="700">Compute-bound</text>
+      <text x="477" y="250">cores busy, pipe idle</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Every number the cores use must first cross the pipe. When an operation does little math per byte moved, the pipe is the limit and the cores wait; when it does a lot, the cores are the limit.</figcaption>
+</figure>
+    <p><strong>Example.</strong> A cook has a fast stove (the cores) and a pantry down the hall (the memory). Boiling pasta needs one trip for ingredients and a long cook: stove-limited. Making a salad needs one trip per ingredient and almost no cooking: walking-limited. A faster stove does nothing for the salad.</p>
+    <p><strong>Walkthrough.</strong> The stove is the cores and the hallway is the memory pipe. Pasta has high intensity: lots of cooking per trip. Salad has low intensity: little cooking per trip. NVIDIA's matmul guide gives the transformer version: multiplying a matrix by a single vector is always memory-limited, while multiplying two big square matrices can be compute-limited (<a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/">NVIDIA matmul guide</a>).</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think a faster GPU always means a faster model. But take a chip with double the math capacity and the same memory bandwidth: on a memory-bound step the cores were already idle, so the step takes just as long. Most of what follows exists because many transformer steps are memory-bound.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An operation does 2 math operations for every 1 byte moved, and the GPU's break-even is 100 ops per byte. What limits it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: 2 is far below 100, so the cores wait on memory.">Memory movement, because intensity is below break-even</button></li>
+        <li><button type="button" data-correct="false" data-why="That would need intensity above 100. This operation does 2.">Math capacity, because intensity is below break-even</button></li>
+        <li><button type="button" data-correct="false" data-why="Both limits exist, but the longer time sets the limit; they do not cancel.">Neither, because the two limits cancel each other out</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Memory movement. Intensity 2 is below 100, so the operation is memory-bound.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Lower precision <span class="section-time">2 min</span></h2>
+    <p>Numbers can be stored in fewer bits. FP32 uses 32 bits per number; FP16 and BF16 use 16. Half the bits means half the bytes to move, which helps memory-bound steps, and GPU <dfn>tensor cores</dfn> are units built to multiply small blocks of 16-bit numbers very fast, which helps compute-bound steps. NVIDIA reports up to a 3x overall training speedup from mixed precision on the most math-heavy models (<a href="https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html">NVIDIA mixed precision guide</a>).</p>
+    <p>There is a catch: FP16 has a narrow range, so training in it needs extra care (loss scaling) to avoid overflow and underflow. BF16 keeps FP32's exponent range, so it is easier to convert to and from FP32 (<a href="https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html">NVIDIA mixed precision guide, on formats</a>).</p>
+    <p><strong>Example.</strong> You move a library by carrying books. If you shave each book's size in half, every trip carries twice as many.</p>
+    <p><strong>Walkthrough.</strong> The books are numbers and the trips are memory transfers. Smaller books mean fewer bytes per number, so the memory pipe carries twice as many numbers. The risk is that a very small number can fall outside what 16 bits can represent.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Switching a memory-bound step from FP32 to BF16 helps mainly because it:</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Precision does not change the amount of math in the algorithm; it changes the size of each number.">Cuts the number of math operations in the step</button></li>
+        <li><button type="button" data-correct="false" data-why="Lower precision loses a little accuracy per number, not gains it.">Makes every stored number a bit more accurate</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: half the bytes per number means half the data crossing the pipe.">Halves the bytes that cross the memory pipe each step</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It halves the bytes that cross the memory pipe: half the bytes per number means half the memory traffic.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>FlashAttention <span class="section-time">3 min</span></h2>
+    <p>Attention compares every token with every other token, so for a sequence of N tokens it builds an N by N table of scores. Standard code writes that table to the GPU's big main memory (<dfn>HBM</dfn>, high-bandwidth memory), then reads it back to apply softmax and multiply by V. The math is modest, the table is large, and the trips dominate. The FlashAttention authors point out that compute has outpaced memory speed, so most transformer operations are bottlenecked by memory accesses (<a href="https://arxiv.org/abs/2205.14135">Dao et al., FlashAttention</a>).</p>
+    <p>FlashAttention uses <dfn>tiling</dfn>: it loads a small block of the inputs into SRAM, a tiny but very fast memory on the chip, computes that block's scores and partial softmax there, and writes only the output. The N by N table never goes to HBM. The answer is exactly the same; the paper reports a 3x speedup on GPT-2 at sequence length 1K.</p>
+<figure>
+  <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig2-title">
+    <title id="fig2-title">Standard attention writes the N by N score matrix to HBM and reads it back; FlashAttention keeps each block in on-chip SRAM and writes only the output.</title>
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="50" width="170" height="60" rx="8"/>
+      <rect x="225" y="50" width="190" height="60" rx="8" stroke-width="3"/>
+      <rect x="450" y="50" width="170" height="60" rx="8"/>
+      <line x1="190" y1="80" x2="221" y2="80" marker-end="url(#arrow2)"/>
+      <line x1="415" y1="80" x2="446" y2="80" marker-end="url(#arrow2)"/>
+      <rect x="20" y="170" width="170" height="60" rx="8"/>
+      <rect x="225" y="170" width="190" height="60" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <rect x="450" y="170" width="170" height="60" rx="8"/>
+      <line x1="190" y1="200" x2="221" y2="200" marker-end="url(#arrow2)"/>
+      <line x1="415" y1="200" x2="446" y2="200" marker-end="url(#arrow2)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="20" y="32" text-anchor="start" font-weight="700">Standard: scores go through HBM</text>
+      <text x="105" y="86">Read Q, K</text>
+      <text x="320" y="74">Write N x N</text>
+      <text x="320" y="98">scores to HBM</text>
+      <text x="535" y="74">Read back,</text>
+      <text x="535" y="98">softmax, x V</text>
+      <text x="20" y="152" text-anchor="start" font-weight="700">FlashAttention: blocks stay in SRAM</text>
+      <text x="105" y="194">Load a block</text>
+      <text x="105" y="218">of Q, K, V</text>
+      <text x="320" y="194">On-chip SRAM:</text>
+      <text x="320" y="218">scores, softmax</text>
+      <text x="535" y="194">Write only</text>
+      <text x="535" y="218">the output</text>
+      <text x="320" y="268">repeat for each block</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2. The outlined N x N matrix is the expensive part: it is written out and read back in the top row and never leaves the chip in the bottom row. The output is the same; only the memory traffic changes.</figcaption>
+</figure>
+    <p><strong>Example.</strong> Grading a stack of 500 essays against a rubric. Version one: write every essay's score on a sheet, carry the sheets to the filing room, then fetch them back to total them. Version two: score a handful at your desk, total them there, and file only the final result.</p>
+    <p><strong>Walkthrough.</strong> The desk is SRAM. The filing room is HBM. Sheets carried back and forth are the N by N score table. You do the same scoring in both versions; version two just removes the carrying.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>FlashAttention is not an approximation. Other methods make attention cheaper by dropping some comparisons and change the answer. FlashAttention computes the same exact result; it only reorders the work to avoid memory trips.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What does FlashAttention avoid writing to HBM?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The output must still be written; it is the result of the layer.">The final attention output for each token</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the N by N score table stays in on-chip SRAM, block by block.">The full N by N table of attention scores</button></li>
+        <li><button type="button" data-correct="false" data-why="The weights are read, not written, in attention, and they are still needed.">The weight matrices used by the projections</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The full N by N table of attention scores.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>The KV cache <span class="section-time">2 min</span></h2>
+    <p>When a model generates text, each new token attends to all earlier tokens through their keys and values (K and V). Those do not change as new tokens arrive, so recomputing them every step is wasted work. A <dfn>KV cache</dfn> stores them in GPU memory and reuses them; each step computes K and V only for the newest token (<a href="https://huggingface.co/blog/not-lain/kv-caching">Hugging Face: KV caching explained</a>).</p>
+<figure>
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig3-title">
+    <title id="fig3-title">Generating "The cat sat": at each step only the new token's key and value are computed; earlier ones are reused from the cache, which grows by one row per step.</title>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="150" y="44" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="150" y="124" width="96" height="56" rx="8"/>
+      <rect x="270" y="124" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="150" y="204" width="96" height="56" rx="8"/>
+      <rect x="270" y="204" width="96" height="56" rx="8"/>
+      <rect x="390" y="204" width="96" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+
+      <rect x="20" y="290" width="20" height="20" rx="4"/>
+      <rect x="260" y="290" width="20" height="20" rx="4" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="520" y="26" text-anchor="start" font-weight="700">Cache size</text>
+
+      <text x="20" y="78" text-anchor="start">Step 1</text>
+      <text x="198" y="68">K, V</text>
+      <text x="198" y="92">The</text>
+      <text x="520" y="78" text-anchor="start">1 row</text>
+
+      <text x="20" y="158" text-anchor="start">Step 2</text>
+      <text x="198" y="148">K, V</text>
+      <text x="198" y="172">The</text>
+      <text x="318" y="148">K, V</text>
+      <text x="318" y="172">cat</text>
+      <text x="520" y="158" text-anchor="start">2 rows</text>
+
+      <text x="20" y="238" text-anchor="start">Step 3</text>
+      <text x="198" y="228">K, V</text>
+      <text x="198" y="252">The</text>
+      <text x="318" y="228">K, V</text>
+      <text x="318" y="252">cat</text>
+      <text x="438" y="228">K, V</text>
+      <text x="438" y="252">sat</text>
+      <text x="520" y="238" text-anchor="start">3 rows</text>
+
+      <text x="50" y="306" text-anchor="start">reused from cache</text>
+      <text x="290" y="306" text-anchor="start">computed this step</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3. Each step computes keys and values for one new token only, then attends over every cached row. Compute per step stays small, but the cache gains a row each step, so memory use grows.</figcaption>
+</figure>
+    <p>The cost moves to memory. A Red Hat explainer gives the size per token as 2 x layers x KV heads x head dimension x bytes per value, which for a Llama 3.3 70B model is about 320 KB per token (<a href="https://www.redhat.com/en/blog/how-ai-inference-works-clearly-explained">Red Hat</a>). A long conversation can fill the GPU's memory.</p>
+    <p><strong>Example.</strong> You are typing the sentence "The cat sat". At step 3 you do not re-read "The" and "cat" from scratch; you keep notes on them and only take notes on "sat".</p>
+    <p><strong>Walkthrough.</strong> The notes are the cached keys and values. Step 3 adds one row of notes and compares the new token's query against the saved rows. Math per step stays small, which is why each step is memory-bound: it reads the whole cache for little arithmetic.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What is the tradeoff of using a KV cache?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: reused K and V avoid recomputation, at the price of storing them.">It saves compute but costs memory that grows</button></li>
+        <li><button type="button" data-correct="false" data-why="Caching reuses exact values, so the output does not change.">It saves compute but slightly changes the output text</button></li>
+        <li><button type="button" data-correct="false" data-why="That is backwards. The cache grows with the sequence.">It saves memory but costs extra compute per token</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It saves compute but costs memory that grows: less recomputation, more stored K and V.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Many GPUs <span class="section-time">2 min</span></h2>
+    <p>Large models do not fit on one GPU, and one GPU is too slow for training anyway. There are three ways to split the work. <dfn>Data parallelism</dfn> gives each GPU a full copy of the model and a different batch. <dfn>Tensor parallelism</dfn> splits each weight matrix across GPUs. <dfn>Pipeline parallelism</dfn> puts different layers on different GPUs. The Megatron-LM paper composes all three and trained a 1-trillion-parameter model on 3,072 GPUs (<a href="https://arxiv.org/abs/2104.04473">Narayanan et al.</a>).</p>
+<figure>
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig4-title">
+    <title id="fig4-title">Three ways to split work across two GPUs: data parallel copies the model, tensor parallel splits each matrix, pipeline parallel splits the layers.</title>
+    <defs>
+      <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="20" y="44" width="270" height="56" rx="8"/>
+      <rect x="350" y="44" width="270" height="56" rx="8"/>
+
+      <rect x="20" y="150" width="270" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <rect x="350" y="150" width="270" height="56" rx="8" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+      <line x1="294" y1="178" x2="346" y2="178" marker-start="url(#arrow4)" marker-end="url(#arrow4)"/>
+
+      <rect x="20" y="256" width="270" height="56" rx="8"/>
+      <rect x="350" y="256" width="270" height="56" rx="8"/>
+      <line x1="294" y1="284" x2="346" y2="284" marker-end="url(#arrow4)"/>
+    </g>
+    <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <text x="20" y="30" text-anchor="start" font-weight="700">Data: full copy each, different batches</text>
+      <text x="155" y="68">GPU 1: full model</text>
+      <text x="155" y="92">batch A</text>
+      <text x="485" y="68">GPU 2: full model</text>
+      <text x="485" y="92">batch B</text>
+
+      <text x="20" y="136" text-anchor="start" font-weight="700">Tensor: one matrix split across GPUs</text>
+      <text x="155" y="174">GPU 1: left half of</text>
+      <text x="155" y="198">each matrix</text>
+      <text x="485" y="174">GPU 2: right half of</text>
+      <text x="485" y="198">each matrix</text>
+
+      <text x="20" y="242" text-anchor="start" font-weight="700">Pipeline: layers split across GPUs</text>
+      <text x="155" y="290">GPU 1: layers 1 to 16</text>
+      <text x="485" y="290">GPU 2: layers 17 to 32</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4. Data parallel splits the inputs, tensor parallel splits each weight matrix (the two-way arrow marks a combine step every layer), pipeline parallel splits the model by layers and passes activations forward.</figcaption>
+</figure>
+    <p><strong>Example.</strong> A restaurant kitchen. Data parallel: two full kitchens, each cooking different orders. Tensor parallel: two cooks share one dish, each doing half. Pipeline parallel: one cook preps, the next cooks.</p>
+    <p><strong>Walkthrough.</strong> Tensor splitting needs the two cooks to swap results constantly, so it needs fast links between GPUs. Pipeline splitting passes results one way, so it asks less of the links.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which split alone still requires the whole model to fit on a single GPU?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Giving each GPU only some layers reduces the weights per GPU, so no single GPU needs the whole model.">Pipeline parallelism, with layers split up</button></li>
+        <li><button type="button" data-correct="false" data-why="Splitting each matrix reduces the weights held per GPU, so no single GPU needs the whole model.">Tensor parallelism, with matrices split up</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: data parallelism keeps a full copy on every GPU, so the whole model must fit on one.">Data parallelism, with a full copy on each</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Data parallelism. It speeds up training but every GPU still needs the whole model.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">2 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A 7-billion-parameter model in FP16 generates one token for one user (batch size 1). Is the step memory-bound or compute-bound?</p>
+      <ol>
+        <li>Every weight is read once from HBM. At 2 bytes per weight, that is about 14 GB moved.</li>
+        <li>Each weight takes part in about 2 math operations (a multiply and an add), so about 14 billion operations in total.</li>
+        <li>Intensity is 14 billion operations over 14 GB, about 1 operation per byte.</li>
+        <li>That is far below a GPU's ops:byte ratio (40 to 139 for the V100), so the step is memory-bound.</li>
+        <li>Fix: serve many users at once. Each weight loaded is then used for every user in the batch, so intensity rises with batch size.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>The same model now serves a batch of 64 users, and each weight is still read once. Step 1 is given: the bytes moved are still about 14 GB. Now work out the operations, then the intensity, and say what changed.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <ol><li>Bytes moved stay at about 14 GB.</li><li>Operations grow 64 times to about 900 billion.</li><li>Intensity is about 64 operations per byte.</li></ol><p>That is inside the V100's break-even range of 40 to 139. The step has moved from deep in memory-bound territory toward compute-bound, which is why batching raises throughput.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+  <h2>Summary <span class="section-time">1 min</span></h2>
+  <div class="box summary">
+    <ol>
+      <li>Transformers are mostly independent matrix multiplies, so thousands of GPU cores work at once (Parallel matrix math).</li>
+      <li>Each step is limited by math or by memory, set by its operations per byte moved (Two limits: math and memory).</li>
+      <li>Lower precision, FlashAttention and the KV cache each attack a limit: fewer bytes moved, no N by N table written to HBM, and less recomputation at the price of memory (Lower precision, FlashAttention, The KV cache).</li>
+      <li>Data, tensor and pipeline parallelism split the batch, the matrices or the layers across GPUs (Many GPUs).</li>
+      <li>Batching raises a memory-bound step's intensity because each loaded weight is reused across users (Worked example and practice).</li>
+    </ol>
+    <p><strong>Say it in your own words:</strong> a friend says a faster GPU always makes a model faster. Explain, without looking above, when that is false and why.</p>
+  </div>
+</section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/">NVIDIA GPU Performance Background User's Guide</a>, the source of the math-or-memory idea that organizes this lesson.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention paper</a>: the tiling idea and its measured speedups.</li>
+      <li><a href="https://arxiv.org/abs/2104.04473">Megatron-LM scaling paper</a>: combining data, tensor and pipeline parallelism.</li>
+      <li><a href="https://huggingface.co/blog/not-lain/kv-caching">KV caching explained</a>: a worked code walkthrough.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

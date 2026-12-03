@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In step 1 of a run, a student tells your assistant, \"My name is Dana.\" In step 3, a separate model call, the model writes \"Thanks, Dana.\" What made that possible?",
+      "options": [
+        {"id": "a", "text": "The model's stored weights were updated by the step 1 message"},
+        {"id": "b", "text": "The program re-sent the earlier messages as part of the step 3 input"},
+        {"id": "c", "text": "The model keeps a private memory that carries over between calls"},
+        {"id": "d", "text": "The context window stores each message permanently once it is sent"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run makes three model calls, and the third writes the final answer. The system prompt and tool definitions are 1,000 tokens and the student's question is 100 tokens. After call 1 the history gains 550 tokens (a tool request and its result). After call 2 it gains another 250 tokens (a second request and result). Each call re-sends the whole history. How many input tokens are billed across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your search_manuals tool often misses a chunk that reads only \"Replace it every 200 hours,\" because the chunk never names the machine or part. Which change targets that cause?",
+      "options": [
+        {"id": "a", "text": "Switch to a model whose context window is much larger"},
+        {"id": "b", "text": "Lengthen the system prompt to demand more careful answers"},
+        {"id": "c", "text": "Add a short note naming the machine and section to each chunk before indexing"},
+        {"id": "d", "text": "Return the whole manual from the tool instead of three chunks"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your manuals total 200,000 tokens and the model's window could hold them. Give two reasons, in one or two sentences, why you should still retrieve a few chunks instead of putting all the manuals in every call."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says the assistant does not need any storage because it will \"learn from each conversation\" and know returning students. In one or two sentences, what is wrong with this, and what must the system do instead?"
+    }
+  ]
+}

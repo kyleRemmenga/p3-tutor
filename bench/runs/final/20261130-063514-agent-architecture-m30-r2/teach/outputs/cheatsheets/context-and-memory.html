@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fbfcfe; --text:#14181f; --muted:#5a6472; --rule:#dde3ec; --accent:#1d5fd1; --code-bg:#eef2f7;
+      --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12151a; --text:#e6eaf0; --muted:#98a3b3; --rule:#2b323d; --accent:#7fb0ff; --code-bg:#1b2029; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; font-family: var(--sans); }
+    table { width:100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align:left; vertical-align:top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; font-size: 0.85em; }
+    a { color: var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --code-bg:#f2f2f2; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>One-page reference for objective O3. Full lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory in an agent</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A piece of text (short word or word part); the unit of window size and price.</td></tr>
+    <tr><td>Context</td><td>All tokens sent to the model in one call: system prompt, tool definitions, messages, tool results.</td></tr>
+    <tr><td>Context window</td><td>The maximum size of the context, output included.</td></tr>
+    <tr><td>Context rot</td><td>Recall of details gets worse as the context grows.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a long conversation and continue from the summary.</td></tr>
+    <tr><td>Chunk</td><td>A passage of a document, cut at natural boundaries, that is searched and retrieved.</td></tr>
+    <tr><td>Retrieval</td><td>Search the documents and put only the best chunks in context.</td></tr>
+    <tr><td>Memory</td><td>Information your program saves outside the context (file, database) and loads into a later one.</td></tr>
+  </table>
+
+  <h2>What is kept, and where</h2>
+  <table>
+    <tr><th>Span</th><th>Kept?</th><th>By whom</th></tr>
+    <tr><td>Between calls in a session</td><td>Yes</td><td>Your program resends the whole message list. The model keeps nothing.</td></tr>
+    <tr><td>Between sessions</td><td>No, unless saved</td><td>Your program saves notes and loads them into the next context.</td></tr>
+  </table>
+
+  <h2>Where does each fact go?</h2>
+  <table>
+    <tr><th>Kind of fact</th><th>Put it in</th></tr>
+    <tr><td>Rules and role, same for everyone</td><td>System prompt</td></tr>
+    <tr><td>Manual text</td><td>Retrieval (search tool), a few chunks per question</td></tr>
+    <tr><td>Fast-changing facts (calendar)</td><td>A tool call, fetched fresh</td></tr>
+    <tr><td>Small durable facts about a student</td><td>Notes file loaded at session start</td></tr>
+    <tr><td>Safety-critical records (training)</td><td>The authoritative database, read by a tool</td></tr>
+  </table>
+
+  <h2>Keeping context small</h2>
+  <p>Return less from tools; clear old tool results; compact long conversations; save essentials outside the context first.</p>
+
+  <h2>Search choice</h2>
+  <p>Keyword (BM25): exact codes and part numbers. Embeddings: questions worded differently from the manual. Hybrid: both.</p>
+</main>
+</body>
+</html>

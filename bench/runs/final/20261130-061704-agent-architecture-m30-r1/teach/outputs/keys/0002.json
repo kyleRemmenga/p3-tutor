@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls; it only sees what the program sends. Without the earlier messages it has no question to answer, so its reply is unreliable. Picking a shows M10 (the model remembers earlier steps).",
+      "distractors": {"a": "M10", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": 4500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,000; call 2 sends 1,000 + 500 = 1,500; call 3 sends 1,500 + 500 = 2,000. The total is 4,500. An answer of 2,000 counts only the last call, and 3,000 counts the setup once plus the results: both treat the context as sent once (M10)."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A new chat starts with an empty context, whatever the window size. Only a note saved outside the window and loaded by the program carries the status across sessions. Picking b shows M11 (a bigger window gives memory); picking c shows M10 (telling the model to remember is enough).",
+      "distractors": {"b": "M11", "c": "M10"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The model reads only the chunks the search returns. If the right chunk was missed, the model answers from other text and can sound sure. Picking a shows M12 (retrieval means the model read the whole manual).",
+      "distractors": {"a": "M12", "b": "M12"}
+    },
+    {
+      "id": "q5",
+      "answer": "The old result is re-sent and billed on every later call and adds clutter, but the agent no longer needs it.",
+      "accepted": [
+        "It saves tokens and cost because the old result is sent every call and is no longer needed",
+        "It frees up context space and reduces context rot since the old result is not needed",
+        "Old results are resent on every call, so removing them cuts cost and clutter"
+      ],
+      "rationale": "Every call re-sends all messages, so a stale tool result costs tokens each time and crowds the window while adding nothing. A response that says the model needs the result to remember it, or that clearing erases the model's memory, shows M10."
+    }
+  ]
+}

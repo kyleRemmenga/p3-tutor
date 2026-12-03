@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Why modern transformers don't need encoders</title>
+  <style>
+    :root {
+      --bg: #fbfcfe;
+      --text: #14181f;
+      --muted: #5a6472;
+      --rule: #dde3ec;
+      --accent: #1d5fd1;
+      --accent-soft: #e8f0fd;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #eef2f7;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12151a;
+        --text: #e6eaf0;
+        --muted: #98a3b3;
+        --rule: #2b323d;
+        --accent: #7fb0ff;
+        --accent-soft: #1a2536;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #1b2029;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { border: 1px solid var(--rule); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border: 2px solid var(--warn); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Why modern transformers don't need encoders</h1>
+    <p class="lead">By the end of this lesson you can explain, with a picture of the attention mask, how a decoder-only transformer does the job an encoder used to do, and when an encoder still helps.</p>
+    <div class="meta">
+      <span>Objective O2: why modern transformers don't need encoders</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to talk about transformers conversationally. "Why is GPT decoder-only?" is one of the first questions anyone asks. This lesson gives you the answer in words and in the small piece of math that makes it true.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">What the encoder was for</a></li>
+      <li><a href="#s2">The attention mask: a grid of who sees whom</a></li>
+      <li><a href="#s3">The trick: put the input in the prompt</a></li>
+      <li><a href="#s4">Why decoder-only won, and what it did not kill</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Your notes say you know the motivation for transformers. Use it once before we build on it.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In one or two sentences: what was the weakness of reading a sentence one word at a time (an RNN) that pushed people toward transformers?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A word-by-word reader squeezes everything it has seen into one running memory, so distant words fade, and it cannot process words in parallel. Attention lets any word reach any other word directly. Today's question is <em>which</em> words each word is allowed to look at, and that choice is the whole story of encoders.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>What the encoder was for <span class="section-time">5 min</span></h2>
+    <p>The original transformer was built for translation: a sentence goes in, a sentence in another language comes out. It had two halves, and each half had a different job.</p>
+    <p>The <dfn>encoder</dfn> reads the entire input and turns each input word into a vector (a list of numbers) that carries the word's meaning in context. Every input word can look at every other input word, left and right. Reading "bank" next to "river" gives a different vector than "bank" next to "loan".</p>
+    <p>The <dfn>decoder</dfn> writes the output one word at a time. Each new word can look at the words the decoder has already written, and nothing later, because later words do not exist yet. That rule is called <dfn>causal</dfn> attention.</p>
+    <p>The decoder also needs the input. The bridge is <dfn>cross-attention</dfn>: a third sub-layer in each decoder layer whose queries come from the decoder and whose keys and values come from the encoder's output. It lets every decoder position look at every input position (<a href="https://arxiv.org/abs/1706.03762">Vaswani et al., 2017</a>).</p>
+    <aside class="note">A reminder of the roles: a <em>query</em> is what a word is looking for, a <em>key</em> is what a word offers to be matched against, and a <em>value</em> is the content that gets passed along when the match is strong. Queries and keys are compared; values are blended.</aside>
+    <p><strong>An everyday example.</strong> A human translator reads the whole French sentence first and underlines what matters. Then they write the English sentence word by word, glancing back at the French page after each word.</p>
+    <p><strong>Walking through it.</strong> Reading the whole page with the eye free to jump anywhere is the encoder: two-way attention over the input. Writing one word at a time, never knowing the next word yet, is the decoder: causal attention. The glance back at the French page is cross-attention. Two stages, one bridge.</p>
+    <p>So the encoder earned its place by doing two things: (1) it let input words see <em>both</em> directions, and (2) it kept the input in a separate stack that the output side consulted. The rest of this lesson asks whether a design can keep what matters from those two things without the second stack.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the original encoder-decoder transformer, where do the keys and values used in cross-attention come from?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Those come from the decoder's own self-attention, which only sees words already written. Cross-attention exists precisely to reach outside that.">The decoder's own earlier layer outputs</button></li>
+        <li><button type="button" data-correct="true" data-why="Keys and values come from the encoder's final output. Only the queries come from the decoder.">The final output of the encoder stack</button></li>
+        <li><button type="button" data-correct="false" data-why="The output words written so far feed the decoder's self-attention, not the bridge to the input.">The output words already written down</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The encoder stack's final output. Queries come from the decoder; keys and values come from the encoder.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Explain it back</span>
+      <p>Why can an encoder let each word look in both directions, while a decoder may only look backward?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The whole input already exists, so looking right is harmless. The output does not exist yet while the decoder writes it, and during training the next output word is the very answer the decoder must predict, so seeing it would be cheating.</p>
+      </details>
+    </div>
+    <div class="box summary">
+      <span class="label">In short</span>
+      <p>The original transformer split the work. The encoder reads the whole input with every word seeing both directions; the decoder writes output one word at a time with causal attention, and cross-attention lets it look back at the encoder's output.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>The attention mask: a grid of who sees whom <span class="section-time">6 min</span></h2>
+    <p>You need one idea from linear algebra here: a <dfn>matrix</dfn> is a grid of numbers with rows and columns.</p>
+    <p>First, self-attention in one line: every token compares itself with every token in the sequence, itself included. A 4-token sequence makes 4 &times; 4 = 16 comparisons.</p>
+    <p>Take a sequence of <em>n</em> tokens (a token is a word or word piece). Attention first compares every token with every other token and records the result in an <em>n</em> by <em>n</em> grid of <dfn>scores</dfn>. Row <em>i</em>, column <em>j</em> holds one number: how strongly token <em>i</em> (the one looking) matches token <em>j</em> (the one being looked at). High score, strong interest.</p>
+    <p>Scores are not yet usable as weights. They can be negative and do not add up to anything. So each row is passed through <dfn>softmax</dfn>, which turns a row of scores into positive weights that add up to 1. Think of splitting 100% of a token's attention across the tokens it looks at. Those weights then decide how much of each token's value gets blended in.</p>
+    <p>Now the key move. Before softmax, we can add a <dfn>mask</dfn> to the scores: a grid of the same size, holding 0 where looking is allowed and minus infinity (&minus;&infin;) where it is forbidden. Softmax turns a score into <code>exp(score)</code> before normalizing, and <code>exp(&minus;&infin;)</code> is exactly 0. A forbidden cell therefore gets weight 0 and the allowed cells share all of the attention. In short: <code>weights = softmax(scores + mask)</code>, row by row.</p>
+    <p>The self-attention in the encoder and in the decoder differs only in its mask (the decoder also has cross-attention). Figure 1 shows three masks for 4 tokens.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Three 4 by 4 attention-mask grids: encoder with every cell filled, causal decoder with only the lower triangle filled, and prefix decoder where the two input tokens see each other and the rest are causal.</title>
+        <defs>
+          <pattern id="hatch1" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0,8 L8,0" stroke="var(--muted)" stroke-width="1" fill="none" opacity="0.7"/>
+          </pattern>
+        </defs>
+        <path d="M294,74H402V110H294Z M330,110H402V146H330Z M366,146H402V182H366Z" fill="url(#hatch1)"/>
+        <path d="M544,74H616V146H544Z M580,146H616V182H580Z" fill="url(#hatch1)"/>
+        <g fill="var(--accent)" fill-opacity="0.3">
+          <rect x="44" y="74" width="144" height="144"/>
+          <rect x="258" y="74" width="36" height="36"/>
+          <rect x="258" y="110" width="72" height="36"/>
+          <rect x="258" y="146" width="108" height="36"/>
+          <rect x="258" y="182" width="144" height="36"/>
+          <rect x="472" y="74" width="72" height="36"/>
+          <rect x="472" y="110" width="72" height="36"/>
+          <rect x="472" y="146" width="108" height="36"/>
+          <rect x="472" y="182" width="144" height="36"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.4">
+          <path d="M44,74H188M44,110H188M44,146H188M44,182H188M44,218H188M44,74V218M80,74V218M116,74V218M152,74V218M188,74V218"/>
+          <path d="M258,74H402M258,110H402M258,146H402M258,182H402M258,218H402M258,74V218M294,74V218M330,74V218M366,74V218M402,74V218"/>
+          <path d="M472,74H616M472,110H616M472,146H616M472,182H616M472,218H616M472,74V218M508,74V218M544,74V218M580,74V218M616,74V218"/>
+        </g>
+        <rect x="472" y="74" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="116" y="26" font-weight="600">Encoder</text>
+          <text x="330" y="26" font-weight="600">Causal decoder</text>
+          <text x="544" y="26" font-weight="600">Prefix decoder</text>
+          <text x="62" y="64">t1</text><text x="98" y="64">t2</text><text x="134" y="64">t3</text><text x="170" y="64">t4</text>
+          <text x="276" y="64">t1</text><text x="312" y="64">t2</text><text x="348" y="64">t3</text><text x="384" y="64">t4</text>
+          <text x="490" y="64">t1</text><text x="526" y="64">t2</text><text x="562" y="64">t3</text><text x="598" y="64">t4</text>
+          <g text-anchor="end">
+            <text x="36" y="98">t1</text><text x="36" y="134">t2</text><text x="36" y="170">t3</text><text x="36" y="206">t4</text>
+            <text x="250" y="98">t1</text><text x="250" y="134">t2</text><text x="250" y="170">t3</text><text x="250" y="206">t4</text>
+            <text x="464" y="98">t1</text><text x="464" y="134">t2</text><text x="464" y="170">t3</text><text x="464" y="206">t4</text>
+          </g>
+          <text x="116" y="248" style="fill: var(--muted)">sees all tokens</text>
+          <text x="330" y="248" style="fill: var(--muted)">sees the past</text>
+          <text x="544" y="248" style="fill: var(--muted)">t1, t2 = input</text>
+          <text x="320" y="284">Row = the token that looks (looks from)</text>
+          <text x="320" y="308">Column = the token looked at (looks at)</text>
+        </g>
+        <rect x="140" y="326" width="24" height="24" fill="var(--accent)" fill-opacity="0.3" stroke="currentColor" stroke-width="1"/>
+        <rect x="360" y="326" width="24" height="24" fill="url(#hatch1)" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="174" y="344">allowed</text>
+          <text x="394" y="344">blocked (weight 0)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Each grid is one attention mask. Notice the hatched upper triangle in the causal decoder: no token looks at a token to its right. The prefix mask is a causal mask with the input block (dashed) opened up, so t1 and t2 see each other.</figcaption>
+    </figure>
+
+    <p><strong>Example with numbers.</strong> Suppose a sequence has 3 tokens and, to keep arithmetic clean, every raw score is 0, so no token is more interesting than another. With no mask, softmax gives every row <code>[1/3, 1/3, 1/3]</code>. With the causal mask, row 1 is <code>[1, 0, 0]</code>, row 2 is <code>[1/2, 1/2, 0]</code> and row 3 is <code>[1/3, 1/3, 1/3]</code>. Row by row, each token splits all of its attention among the tokens it is allowed to see.</p>
+    <p><strong>Walking through it.</strong> Row 1 has one allowed cell, so token 1 puts all of its weight on itself. Row 2 has two, so each gets one half. Row 3 has three, so nothing is blocked and it matches the unmasked row. The weights in every row still add up to 1, because softmax renormalizes over what is left. And the last token sees everything in both designs, so the last position can always carry a summary of the whole sequence.</p>
+    <p>The encoder uses the first grid in Figure 1. The decoder uses the second. So the difference between the self-attention of the two halves is <em>a different shape of mask</em>.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A sequence has 5 tokens and every raw score is 0. Under a causal mask, what are the attention weights in row 4?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the unmasked row. Under a causal mask, token 4 cannot see token 5, so the fifth cell must be 0.">[1/5, 1/5, 1/5, 1/5, 1/5] across all five</button></li>
+        <li><button type="button" data-correct="false" data-why="Token 4 may see itself and everything before it, not only token 1. A one-hot row would mean it ignores tokens 2 to 4.">[1, 0, 0, 0, 0] on the first token</button></li>
+        <li><button type="button" data-correct="true" data-why="Four allowed cells share the attention equally, so each gets 1/4, and the blocked fifth cell gets 0. The row still sums to 1.">[1/4, 1/4, 1/4, 1/4, 0] on four tokens</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>[1/4, 1/4, 1/4, 1/4, 0]. Row <em>i</em> of a causal mask allows exactly <em>i</em> cells, and equal scores split the weight equally among them.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why does the mask put &minus;&infin; in forbidden cells instead of 0?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Softmax computes exp(score). exp(&minus;&infin;) = 0, so the cell gets exactly zero weight; exp(0) = 1 would leave it fully in play.">Softmax turns it into weight zero</button></li>
+        <li><button type="button" data-correct="false" data-why="Adding 0 leaves the score unchanged, so the forbidden token would still get a normal weight after softmax. Zero blocks nothing.">Zero would block it just as well</button></li>
+        <li><button type="button" data-correct="false" data-why="Size is not the issue. The issue is what softmax does with the number it is given.">Infinity makes the scores larger</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Because softmax exponentiates: exp(&minus;&infin;) is 0, so the blocked token gets exactly zero weight. A mask of 0 would leave exp(0) = 1, which is a normal, full weight.</p>
+      </details>
+    </div>
+    <div class="box summary">
+      <span class="label">In short</span>
+      <p>A mask is a grid added to the attention scores before softmax: 0 where looking is allowed, &minus;&infin; where it is blocked. Softmax turns &minus;&infin; into weight 0, so each token splits its attention among allowed tokens only. The self-attention of the encoder and decoder differs in the shape of its mask.</p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>The trick: put the input in the prompt <span class="section-time">6 min</span></h2>
+    <p>Now we can state the idea behind a decoder-only model. Drop the encoder and the cross-attention bridge. Take the input, a separator token, and the output, and lay them end to end as <em>one sequence</em>. Then run a single decoder stack with a causal mask over the whole thing.</p>
+    <p>This was done in 2018 for summarizing long documents: the model "drops the encoder module", combines the input and output into a single sequence with a separator token between them, and is trained as a standard language model (<a href="https://arxiv.org/abs/1801.10198v1">Liu et al., 2018, section 4.2.3</a>).</p>
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Left: encoder-decoder pipeline with input, encoder, cross-attention into the decoder, and output. Right: decoder-only, where input, separator and output form one stream into a single decoder stack.</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+          <marker id="arrow2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+          </marker>
+        </defs>
+        <line x1="320" y1="10" x2="320" y2="350" stroke="var(--rule)" stroke-width="1.5"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="30" y="40" width="200" height="44" rx="8"/>
+          <rect x="30" y="108" width="200" height="44" rx="8"/>
+          <rect x="30" y="228" width="200" height="44" rx="8"/>
+          <rect x="30" y="296" width="200" height="44" rx="8"/>
+          <line x1="130" y1="84" x2="130" y2="104" marker-end="url(#arrow2)"/>
+          <line x1="130" y1="272" x2="130" y2="292" marker-end="url(#arrow2)"/>
+          <line x1="130" y1="152" x2="130" y2="224" stroke-width="3" style="stroke: var(--accent)" marker-end="url(#arrow2a)"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="360" y="40" width="90" height="44"/>
+          <rect x="450" y="40" width="60" height="44"/>
+          <rect x="510" y="40" width="90" height="44"/>
+          <rect x="360" y="108" width="240" height="164" rx="8"/>
+          <rect x="360" y="296" width="240" height="44" rx="8"/>
+          <line x1="480" y1="84" x2="480" y2="104" marker-end="url(#arrow2)"/>
+          <line x1="480" y1="272" x2="480" y2="292" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="130" y="26" font-weight="600">Encoder-decoder</text>
+          <text x="480" y="26" font-weight="600">Decoder-only</text>
+          <text x="130" y="68">Input tokens</text>
+          <text x="130" y="136">Encoder</text>
+          <text x="130" y="256">Decoder</text>
+          <text x="130" y="324">Output tokens</text>
+          <text x="142" y="194" text-anchor="start" style="fill: var(--accent)">cross-attention</text>
+          <text x="405" y="68">input</text>
+          <text x="480" y="68">SEP</text>
+          <text x="555" y="68">output</text>
+          <text x="480" y="186" font-weight="600">One decoder stack</text>
+          <text x="480" y="210" style="fill: var(--muted)">causal mask only</text>
+          <text x="480" y="324">Next token</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Left: two stacks joined by cross-attention. Right: the input sits in the same stream as the output, so one stack does both jobs. Notice that the accent arrow on the left has no counterpart on the right; the stream replaces the bridge.</figcaption>
+    </figure>
+    <p><strong>Why this works.</strong> Cross-attention existed so that output positions could read the input. In the single stream, the input tokens come <em>earlier</em> than the output tokens. A causal mask lets every token see everything earlier. So every output token can already see the entire input, through ordinary self-attention, using the same weights. The bridge is no longer a separate part; it is a side effect of order.</p>
+    <p><strong>An everyday example.</strong> An exam page prints the question, then leaves lines for the answer. You do not need a second room to read the question in. Because it sits above your answer on the same page, you can look at it any time while writing. A chat with an AI assistant works the same way: your message is the printed question, and the reply continues the page.</p>
+    <p><strong>Walking through it.</strong> The printed question is the prompt tokens. The answer lines are the output tokens. Your glance up at the question is causal attention to earlier tokens. Figure 3 shows one case. The stream is <code>Translate: | cat | SEP | chat</code>. The position holding <code>chat</code> attends to <code>Translate:</code>, <code>cat</code>, <code>SEP</code> and itself, and never to anything later. The instruction, the word to translate and the separator all sit in its view.</p>
+    <aside class="note">Convention used throughout: a "token attends" means the position holding that token attends, and that position then predicts the next token. So the position holding <code>SEP</code> is the one that produces <code>chat</code>, and the position holding <code>chat</code> sees the same prompt plus itself. The mask rule is the same for both.</aside>
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Token strip for "Translate: cat SEP chat". Three arrows run from the output token "chat" back to Translate:, cat and SEP, showing that it attends to the whole prompt.</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+          </marker>
+        </defs>
+        <g fill="none" style="stroke: var(--accent)" stroke-width="2.5">
+          <path d="M480,200 Q434,150 388,198" marker-end="url(#arrow3)"/>
+          <path d="M502,200 Q393,100 284,198" marker-end="url(#arrow3)"/>
+          <path d="M524,200 Q337,50 150,198" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="80" y="200" width="140" height="50" rx="8"/>
+          <rect x="244" y="200" width="80" height="50" rx="8"/>
+          <rect x="348" y="200" width="80" height="50" rx="8"/>
+          <rect x="452" y="200" width="100" height="50" rx="8" style="stroke: var(--accent)" stroke-width="3"/>
+          <path d="M80,262V270H428V262M452,262V270H552V262"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="28" font-weight="600">"chat" looks back at every earlier token</text>
+          <text x="150" y="231">Translate:</text>
+          <text x="284" y="231">cat</text>
+          <text x="388" y="231">SEP</text>
+          <text x="502" y="231" style="fill: var(--accent)" font-weight="600">chat</text>
+          <text x="254" y="298">prompt (input)</text>
+          <text x="502" y="298">output</text>
+          <text x="320" y="340" style="fill: var(--muted)">Ordinary causal attention reaches the prompt</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The output token "chat" attends to all three prompt tokens through plain causal attention, doing what cross-attention did. Notice the direction: arrows point only backward, so "Translate:" cannot look ahead at "cat".</figcaption>
+    </figure>
+    <p><strong>What is lost.</strong> Within the prompt, tokens are still causal. "Translate:" cannot see "cat". An encoder would let it. This is the one real thing an encoder offered that a plain causal decoder lacks: two-way reading of the input. We return to it in the next section.</p>
+    <p><strong>What is gained.</strong> One stack, one set of weights, one kind of attention. The same weights read the prompt and write the answer. And the "input" can be anything: a question, a document, a few examples, an instruction. There is no fixed input/output split to design around.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In a decoder-only model, what plays the role that cross-attention played in the original design?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Input tokens sit earlier in the same sequence, so causal self-attention already lets every output token read them.">Plain self-attention over earlier prompt tokens</button></li>
+        <li><button type="button" data-correct="false" data-why="No hidden encoder is kept. The point is that the encoder stack and its output are gone entirely.">A smaller hidden encoder kept inside the decoder</button></li>
+        <li><button type="button" data-correct="false" data-why="The separator marks where the input ends; it does not carry the input's meaning. The tokens before it do the informing.">The separator token summarizing the entire input</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Ordinary causal self-attention. Order does the work: input first, output after, and the mask lets later tokens see earlier ones.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Predict</span>
+      <p>With a purely causal mask over a prompt, what is the cost compared with an encoder?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Output tokens still see the whole prompt. What changes is how the prompt tokens see each other.">Output tokens lose all access to the prompt</button></li>
+        <li><button type="button" data-correct="false" data-why="The model can read the prompt just fine; the weights are shared with the writing side, not removed.">The model can no longer read input text</button></li>
+        <li><button type="button" data-correct="true" data-why="An early prompt token cannot see later prompt tokens, because the mask is lower-triangular over the prompt too.">Early prompt tokens cannot see later ones</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Early prompt tokens cannot see later prompt tokens. Output tokens still see the whole prompt.</p>
+      </details>
+    </div>
+    <div class="box summary">
+      <span class="label">In short</span>
+      <p>A decoder-only model lays input, separator and output end to end as one sequence under a causal mask. Input tokens come earlier, so output tokens see them through ordinary self-attention and no cross-attention is needed. The cost: prompt tokens cannot see later prompt tokens.</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Why decoder-only won, and what it did not kill <span class="section-time">5 min</span></h2>
+    <p>Three reasons for the shift to decoder-only models, the first being an argument from how the training works and the other two backed by the cited papers.</p>
+    <h3>1. Any plain text is training data</h3>
+    <p>A causal decoder is trained to predict the next token. Because the mask hides the future, one pass over a text of <em>n</em> tokens yields <em>n</em> predictions at once: token 1 predicts token 2, tokens 1 to 2 predict token 3, and so on. No token can peek at its own answer. Unlike translation, which needs paired input and output texts, plain text with no split and no labels becomes training data, and every position contributes to the loss.</p>
+    <p><strong>Everyday example.</strong> Cover the next word of any sentence with your thumb, guess it, then slide your thumb. <strong>Walking through it:</strong> each position in a book is a free flashcard, the thumb is the causal mask, and the word under it is the label. No one had to write the label.</p>
+    <h3>2. Long inputs</h3>
+    <p>The 2018 summarization model was built to "scalably attend to very long sequences", much longer than typical encoder-decoder models of the time handled, and the authors report that the decoder-only version performed better as inputs grew longer (<a href="https://arxiv.org/abs/1801.10198v1">Liu et al., 2018</a>).</p>
+    <h3>3. Zero-shot results after plain pretraining</h3>
+    <p>Wang et al. trained models of three kinds: causal decoder and non-causal (prefix) decoder, whose masks are in Figure 1, and encoder-decoder, with over 5 billion parameters, on more than 170 billion tokens. They crossed these designs with two pretraining objectives: next-token prediction, and masked language modeling (hide some words, predict them). <dfn>Zero-shot</dfn> means doing a task the model was never explicitly trained on, given only an instruction. Their finding: causal decoder-only models trained to predict the next token showed the strongest zero-shot generalization after purely unsupervised pretraining (<a href="https://arxiv.org/abs/2204.05832v1">Wang et al., 2022</a>).</p>
+    <aside class="note">A further reason often given is simplicity: one stack is easier to build, scale and serve than two. That is a reasonable engineering argument, but the sources above do not test it, so treat it as a plausible extra, not a measured result.</aside>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"No encoder means the model cannot understand its input."</strong> It is tempting because the encoder was literally the part that "reads". But understanding was never tied to a separate stack. Take the prompt <code>Translate: cat SEP</code>. At every layer, the vector at <code>cat</code> is already built from <code>Translate:</code> and <code>cat</code>, so it carries "the word to translate is cat". The output positions attend to that vector. The mask only limits direction: a prompt token sees what came before it, not after.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A second mix-up</span>
+      <p><strong>"Encoders are obsolete."</strong> Wang et al. also found that models with non-causal visibility on the input, trained with masked language modeling and then fine-tuned on many tasks, performed best overall in their experiments. They also showed that a pretrained causal decoder can be adapted into a non-causal one, and the reverse (<a href="https://arxiv.org/abs/2204.05832v1">Wang et al., 2022</a>). The idea is tempting because the best-known chatbots are all decoder-only. Here is where two-way reading helps: in "the bank by the river", a causal reader at <code>bank</code> has not yet seen <code>river</code>, while an encoder has. BERT (encoder-only) and T5 (encoder-decoder) are examples of designs that keep an encoder for that reason. So the honest claim is narrower: for general-purpose models trained on next-token prediction, an encoder is <em>not required</em>. For some uses, two-way reading of the input still helps. The prefix mask in Figure 1 gets it without a separate stack.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why can one text of 1,000 tokens give a causal decoder about 1,000 training signals at once?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="The mask hides later tokens from each position, so each position can safely predict its own next token in the same pass.">Each position predicts its next token safely</button></li>
+        <li><button type="button" data-correct="false" data-why="Labels are not needed. The next token in the text itself is the answer, so no human labeling happens.">People hand-label every single token first</button></li>
+        <li><button type="button" data-correct="false" data-why="Repeated reading is not the mechanism. A single pass already yields a prediction at every position.">The text is read 1,000 separate times over</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Because the mask stops each position from seeing its answer, every position can predict its own next token in the same pass.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which claim do the Wang et al. results support?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Too strong. The best overall result in that study used non-causal input visibility with masked language modeling and fine-tuning.">Causal decoders beat every other setup</button></li>
+        <li><button type="button" data-correct="true" data-why="That is the stated finding for purely unsupervised pretraining. It is a narrower claim than 'always best'.">Causal decoders led zero-shot after pretraining</button></li>
+        <li><button type="button" data-correct="false" data-why="The study trained encoder-decoder models at the same scale and compared them with the others. It reports differences, not that they cannot be trained.">Encoder-decoder models cannot be trained well</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Causal decoders led zero-shot generalization after purely unsupervised pretraining. The study does not claim they win everywhere.</p>
+      </details>
+    </div>
+    <div class="box summary">
+      <span class="label">In short</span>
+      <p>Decoder-only won on three grounds: every position is a training example, long inputs worked well in 2018, and causal decoders led zero-shot (an untrained task, given only an instruction) after unsupervised pretraining. Encoders are not required, but two-way reading can still help.</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>An encoder-decoder system and a decoder-only system both translate "I like tea". For the decoder-only version, the stream is <code>I | like | tea | SEP | J'aime | le | thé</code> (7 tokens). Which tokens can the position holding <code>le</code> (position 6) attend to, and what does that replace?</p>
+      <ol>
+        <li><strong>Find the position.</strong> <code>le</code> is token 6 of 7.</li>
+        <li><strong>Apply the causal rule.</strong> Row 6 of the mask allows columns 1 to 6 and blocks column 7. So <code>le</code> sees <code>I</code>, <code>like</code>, <code>tea</code>, <code>SEP</code>, <code>J'aime</code> and itself; it cannot see <code>thé</code>.</li>
+        <li><strong>Read off the input access.</strong> Columns 1 to 3 hold the whole input sentence. So <code>le</code> can read all of "I like tea", which is exactly what cross-attention gave a decoder position in the original design.</li>
+        <li><strong>Check the cost.</strong> Row 1 (<code>I</code>) allows only column 1. So <code>I</code> does not see <code>like</code> or <code>tea</code>. An encoder would have let it. A prefix mask would open rows 1 to 3 to each other, which restores that two-way reading of the input.</li>
+        <li><strong>Check that the weights are sensible.</strong> If all scores were equal, row 6 would be <code>[1/6, 1/6, 1/6, 1/6, 1/6, 1/6, 0]</code>: six allowed cells share the weight, and the seventh is exactly 0.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>The stream is <code>the | cat | sat | down</code> (4 tokens), and "the cat" is the input. All raw scores are 0. Step 1 is given: in the causal mask, row 1 is A B B B and row 2 is A A B B (A = allowed, B = blocked). Your steps: (2) write rows 3 and 4 of the mask. (3) Write the attention weights of row 3. (4) Say whether making "the cat" a prefix with two-way attention would change row 3, and write the new row 1. (5) Which token sees the full sequence in both designs?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>2.</strong> Row 3: A A A B. Row 4: A A A A.</p>
+        <p><strong>3.</strong> Row 3 has three allowed cells, so the weights are <code>[1/3, 1/3, 1/3, 0]</code>.</p>
+        <p><strong>4.</strong> Row 3 does not change: it already sees tokens 1 to 3 and token 4 is outside the prefix. Row 1 changes: with the prefix open, it sees tokens 1 and 2, so its weights are <code>[1/2, 1/2, 0, 0]</code>.</p>
+        <p><strong>5.</strong> Token 4 (<code>down</code>): its row is all allowed in both masks.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The original transformer paired an encoder (two-way attention over the input) with a causal decoder, joined by cross-attention (from "What the encoder was for").</li>
+        <li>The self-attention of the two halves differs in its mask, <code>weights = softmax(scores + mask)</code>, with &minus;&infin; wherever looking is blocked (from "The attention mask").</li>
+        <li>A decoder-only model puts input, separator and output in one stream, so output tokens reach the input by ordinary causal attention, at the cost that prompt tokens cannot see later prompt tokens (from "The trick: put the input in the prompt").</li>
+        <li>Decoder-only models train on every position and led zero-shot after unsupervised pretraining, yet encoders are not obsolete, because two-way reading of the input can still help (from "Why decoder-only won, and what it did not kill").</li>
+      </ul>
+      <p><strong>Why it matters for your goal:</strong> you can now answer "why is GPT decoder-only?" conversationally, with the mask as the reason.</p>
+      <p><strong>Say it in your own words:</strong> before moving on, explain how a decoder-only model can understand its prompt without an encoder, and what the causal mask does and does not limit. Use the words "mask" and "prompt".</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://arxiv.org/abs/2204.05832v1">Wang et al. (2022), What Language Model Architecture and Pretraining Objective Work Best for Zero-Shot Generalization?</a>, the cleanest side-by-side test of the three designs, with the masks drawn in its Figure 2.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1801.10198v1">Liu et al. (2018), Generating Wikipedia by Summarizing Long Sequences</a>: the early decoder-only transformer, with the concatenation trick in section 4.2.3.</li>
+      <li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), Attention Is All You Need</a>: the original encoder-decoder design and cross-attention.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the r/MachineLearning subreddit and the Hugging Face forums are active places to ask about architecture choices. Try posting your own explanation of why GPT-style models have no encoder and see whether practitioners correct it.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

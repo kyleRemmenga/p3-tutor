@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant has made four model calls in one session. Before the fifth call, what does the model know about the first four?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model stores each call in its own memory"},
+        {"id": "b", "text": "Only what the program includes in the text it sends on call five"},
+        {"id": "c", "text": "Only the final answer, since earlier steps are discarded after use"},
+        {"id": "d", "text": "Everything, because the provider links calls from the same user"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student books a 3D printer today. Next week they open a new session and the assistant must know their training is complete. Which design makes this work?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger window so the session stays open"},
+        {"id": "b", "text": "Save a note outside the context, then load it at session start"},
+        {"id": "c", "text": "Tell the model in its prompt to remember every student it meets"},
+        {"id": "d", "text": "Repeat the full manual in every prompt so nothing gets forgotten"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The laser cutter manual is 200 pages and fits inside the model's context window. Give one reason to still retrieve only a few relevant passages instead of loading the whole manual on every call."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After 30 steps, an agent's context holds many old raw tool results that it no longer needs. Which fix keeps the useful information and frees the most space?",
+      "options": [
+        {"id": "a", "text": "Restart the agent with an empty context and the original question"},
+        {"id": "b", "text": "Switch to a model with a larger window and keep everything"},
+        {"id": "c", "text": "Clear the old tool results, keeping a short summary of findings"},
+        {"id": "d", "text": "Delete the system prompt, since the model has already read it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: the assistant must remember each student's training status between visits. Where should that be stored, and when does it enter the context?"
+    }
+  ]
+}

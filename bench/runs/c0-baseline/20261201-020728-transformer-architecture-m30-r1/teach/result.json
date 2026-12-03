@@ -1,0 +1,161 @@
+{
+  "duration_api_ms": 140362,
+  "stop_reason": "end_turn",
+  "session_id": "6ce37b1d-21b7-4626-ab5c-fbaf816f8c86",
+  "total_cost_usd": 0.5158031999999999,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 58807,
+    "cache_read_input_tokens": 399341,
+    "output_tokens": 18144,
+    "output_tokens_details": {
+      "thinking_tokens": 515
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58807,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 796,
+        "cache_read_input_tokens": 69016,
+        "cache_creation_input_tokens": 797,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 797
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 18144,
+      "cacheReadInputTokens": 399341,
+      "cacheCreationInputTokens": 58807,
+      "webSearchRequests": 0,
+      "costUSD": 0.45664209999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 515,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 58807,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 69621,
+      "outputTokens": 4398,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.05916110000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1171,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01VS9yWwyHTZHrcZiNz9RuMp",
+      "tool_input": {
+        "command": "cd /tmp/p3-m90n8m11/lessons && python3 -I -c \"\nimport re,sys\nt=open('0001-why-modern-transformers-dont-need-encoders.html').read()\nt=re.sub(r'<(script|style).*?</\\1>','',t,flags=re.S)\nt=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is written, with a short quiz ready behind it. I haven't checked the word count: the shell blocked my counting script. My own estimate is around 3,000 words, which is inside the 2,700–6,750 range for a 30-minute lesson. I added a few paragraphs near the end after that estimate to make sure it clears the lower limit.\n\n**Lesson:** `lessons/0001-why-modern-transformers-dont-need-encoders.html`\n\n- **Starting point:** a translator who reads a sentence first and then writes, compared with phone autocomplete.\n- **What it covers:**\n  - what an encoder and a decoder each do;\n  - attention as a grid showing which token may look at which, with the vectors, dot product and matrix defined as they appear;\n  - causal masking, where each token sees only earlier tokens;\n  - why the prompt works as earlier tokens in the same text, so no separate encoder is needed;\n  - the practical reasons decoder-only models took over.\n- **Misconceptions addressed:** that a model with no encoder can't understand its input, and that encoders are obsolete.\n- **Practice:** three check-yourself questions with instant feedback, plus a worked example and a practice task on counting open attention cells.\n\n**Quiz 0002 and its key** are written. Ask me for the quiz when you want to take it. It has four questions, and none repeat the lesson's practice.\n\n**Also updated:** `RESOURCES.md` lists the sources I used. `NOTES.md` has the misconception ids (M3–M5) and a plan for the next lesson, which I'd make queries, keys and softmax with small numeric examples.\n\n- **Sources:** I read search summaries of the Hugging Face LLM course, the original transformer paper, the 2018 Wikipedia paper and the GPT-3 paper. I did not open the pages themselves. The lesson links only to URLs that appeared in those results.\n- **Community link:** I didn't verify one, so the lesson doesn't give one.\n- **Unsettled claim:** the lesson says there's no settled proof that decoder-only beats encoder-decoder at equal size.\n- **My own addition:** the note about some designs using two-way attention on the prompt is from my own background knowledge, not from a source I read. It's worth checking before you repeat it in class.\n\nIf anything in the lesson is unclear, ask me, especially the linear algebra. Do you want the next lesson to go into the attention math?",
+  "ttft_ms": 1410,
+  "type": "result",
+  "duration_ms": 126506,
+  "uuid": "91949d4a-1af7-4d08-90b2-c3e0852b4067",
+  "ttft_stream_ms": 1139,
+  "time_to_request_ms": 110,
+  "first_content_frame_ms": 1139,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 18144,
+      "cacheReadInputTokens": 399341,
+      "cacheCreationInputTokens": 58807,
+      "webSearchRequests": 0,
+      "costUSD": 0.45664209999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 515,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 58807,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 69621,
+      "outputTokens": 4398,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.05916110000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1171,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:09:35.075Z"
+}

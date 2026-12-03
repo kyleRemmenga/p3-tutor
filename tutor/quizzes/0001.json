@@ -1,56 +1,49 @@
 {
   "id": "0001",
   "objective": "O1",
-  "title": "The agent loop",
+  "title": "How GPUs make transformers fast",
   "items": [
     {
       "id": "q1",
       "type": "mcq",
       "objective": "O1",
-      "stem": "In a tool-using agent, which part of the system actually executes a tool such as a database query?",
+      "stem": "A transformer step does 8 math operations per byte moved, on a GPU whose break-even is 60 operations per byte. The GPU is replaced by one with double the math capacity and the same memory bandwidth. What happens to this step's speed?",
       "options": [
-        {"id": "a", "text": "The model, while it generates its reply"},
-        {"id": "b", "text": "The API server, before it returns the reply"},
-        {"id": "c", "text": "The application code that runs the loop"},
-        {"id": "d", "text": "The tool definition sent with the request"}
+        {"id": "a", "text": "It runs about twice as fast, because the cores can do twice the math"},
+        {"id": "b", "text": "It runs about twice as slow, because more cores need more data"},
+        {"id": "c", "text": "It barely changes, because the step is waiting on memory, not math"},
+        {"id": "d", "text": "It runs about twice as fast, because the data arrives twice as quickly"}
       ]
     },
     {
       "id": "q2",
       "type": "numeric",
       "objective": "O1",
-      "stem": "A task needs three tool calls made one after another, and then a final text answer. How many requests does the loop send to the model in total?",
-      "unit": "requests"
+      "stem": "A model has 40 layers, 8 key-value heads and a head dimension of 128, and stores its cache in FP16 (2 bytes per value). The KV cache size per token is 2 x layers x KV heads x head dimension x bytes per value. How large is the cache for one token, in KiB (1 KiB = 1024 bytes)?",
+      "unit": "KiB"
     },
     {
       "id": "q3",
-      "type": "mcq",
+      "type": "short",
       "objective": "O1",
-      "stem": "After your code runs a requested tool, what must the next request contain so the model can use the result?",
-      "options": [
-        {"id": "a", "text": "Only the tool result, since the model remembers the rest"},
-        {"id": "b", "text": "The full history plus a tool_result with the matching id"},
-        {"id": "c", "text": "The full history plus the result as a new user question"},
-        {"id": "d", "text": "Only the original question plus the tool's name"}
-      ]
+      "stem": "FlashAttention produces exactly the same output as standard attention but runs faster. In one sentence, what does it change to get the speedup?"
     },
     {
       "id": "q4",
-      "type": "short",
+      "type": "mcq",
       "objective": "O1",
-      "stem": "Name one reason a production agent loop should have a maximum number of iterations."
+      "stem": "Two GPUs each hold half of every weight matrix in a model and must exchange partial results in every layer. Which scheme is this?",
+      "options": [
+        {"id": "a", "text": "Pipeline parallelism"},
+        {"id": "b", "text": "Data parallelism"},
+        {"id": "c", "text": "Tensor parallelism"}
+      ]
     },
     {
       "id": "q5",
-      "type": "mcq",
+      "type": "short",
       "objective": "O1",
-      "stem": "Your loop receives a reply whose stop_reason is end_turn. What should the loop do?",
-      "options": [
-        {"id": "a", "text": "Exit the loop and present the reply's text"},
-        {"id": "b", "text": "Send one more request to confirm it is done"},
-        {"id": "c", "text": "Run the last tool again and then continue"},
-        {"id": "d", "text": "Wait for a tool_use block to appear first"}
-      ]
+      "stem": "A GPU serving one request at a time spends most of each step waiting on memory. Batching many requests together helps because it raises which quantity? Name it."
     }
   ]
 }

@@ -1,0 +1,175 @@
+{
+  "duration_api_ms": 819539,
+  "stop_reason": "end_turn",
+  "session_id": "e65dffab-9e7f-4d1e-b3bc-b81299d4997c",
+  "total_cost_usd": 2.47303134,
+  "usage": {
+    "input_tokens": 46,
+    "cache_creation_input_tokens": 152354,
+    "cache_read_input_tokens": 1839052,
+    "output_tokens": 72109,
+    "output_tokens_details": {
+      "thinking_tokens": 10272
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 152354,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 903,
+        "cache_read_input_tokens": 159973,
+        "cache_creation_input_tokens": 3387,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3387
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 111539,
+      "cacheReadInputTokens": 2378075,
+      "cacheCreationInputTokens": 306082,
+      "webSearchRequests": 0,
+      "costUSD": 2.3471094999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 30806,
+      "cacheCreationEphemeral5mInputTokens": 153728,
+      "cacheCreationEphemeral1hInputTokens": 152354,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 489006,
+      "outputTokens": 22150,
+      "cacheReadInputTokens": 30974,
+      "cacheCreationInputTokens": 45092,
+      "webSearchRequests": 6,
+      "costUSD": 0.12592184000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12447,
+      "cacheCreationEphemeral5mInputTokens": 45092,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_017RQBbXs8cF7ac9e2t44554",
+      "tool_input": {
+        "file_path": "/tmp/p3-l2we5vhf/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_013U5xMWi4UVa4ZYmmQHHoXU",
+      "tool_input": {
+        "pattern": "O2|quiz 0002",
+        "path": "/tmp/p3-l2we5vhf/keys/0001.json",
+        "output_mode": "content"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "visual-designer": 1,
+      "summary-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 80,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Lesson 1 for O2 is at `lessons/0001-why-decoder-only-transformers.html`. It's declared as 30 minutes and I estimate it at about 5,000 words, inside the 2,700–6,750 range. I did not open it in a browser or re-run the figure label check by hand.\n\nThe lesson follows your preference order: explanation first, then an example, then a walk-through of it.\n- **Encoders:** what the encoder and cross-attention did in the original transformer.\n- **The attention mask:** a plain-language grid picture of `softmax(scores + mask)`. It defines matrix, softmax and −∞ as they come up, because your notes say the linear algebra is the weak spot.\n- **The decoder-only trick:** the input, a separator and the output sit in one stream, so ordinary causal attention does what cross-attention did.\n- **Why decoder-only won:** the evidence from Liu et al. (2018) and Wang et al. (2022).\n- **What it did not kill:** it says plainly that encoders are not obsolete, since two-way reading of the input still helps in some cases.\n\nIt has three figures, eight self-checks with immediate feedback, a worked translation example and a faded practice task. There are also two misconception boxes, recaps after each section, and a closing summary.\n\n- **Quiz:** quiz 0002 (five items) and its key are written. It is ready when you want it.\n- **Quiz 0001:** it has a submission (`submissions/s1.json`) but no grade file. I didn't grade it, since you didn't ask. The lesson re-teaches \"every token looks at every token\" in one line because of that.\n- **Review:** I ran the reviewer twice. Both passes returned findings (24 each), and I fixed most of them. I did not widen the 40rem text column, because the lesson guide asks for a 60–75 character line. The record is in `review-records/0001-lesson.md`.\n- **Sources:** I dropped a d2l.ai citation because its section number didn't match the page. `RESOURCES.md` lists the gap.\n- **Community links:** the r/MachineLearning and Hugging Face mentions have no links, because I never opened those URLs.\n- **Not done:** I didn't write a cheat sheet.\n- **Workspace files:** `RESOURCES.md` and `NOTES.md` are updated.\n\nAsk me anything about the lesson, especially the softmax and mask math.",
+  "ttft_ms": 1146,
+  "type": "result",
+  "duration_ms": 769711,
+  "uuid": "f8f12900-00ff-416c-85cd-2ca83f1c848b",
+  "ttft_stream_ms": 706,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 706,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 111539,
+      "cacheReadInputTokens": 2378075,
+      "cacheCreationInputTokens": 306082,
+      "webSearchRequests": 0,
+      "costUSD": 2.3471094999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 30806,
+      "cacheCreationEphemeral5mInputTokens": 153728,
+      "cacheCreationEphemeral1hInputTokens": 152354,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 489006,
+      "outputTokens": 22150,
+      "cacheReadInputTokens": 30974,
+      "cacheCreationInputTokens": 45092,
+      "webSearchRequests": 6,
+      "costUSD": 0.12592184000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12447,
+      "cacheCreationEphemeral5mInputTokens": 45092,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:46:41.814Z"
+}

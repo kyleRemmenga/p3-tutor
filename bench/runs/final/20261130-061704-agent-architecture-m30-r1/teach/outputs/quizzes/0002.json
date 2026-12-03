@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your assistant about booking the laser cutter. The model requests check_calendar, and your program runs it. For the next model call, a bug makes the program send only the tool result and the system prompt, not the earlier messages. What does the model most likely do?",
+      "options": [
+        {"id": "a", "text": "Carries on normally, because it remembers the student's question"},
+        {"id": "b", "text": "Reruns check_calendar itself to recover the student's question"},
+        {"id": "c", "text": "Cannot tell what the student asked, so its reply is unreliable"},
+        {"id": "d", "text": "Reads the question back from its training, then answers it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt, tool definitions and the student's question total 1,000 tokens. It makes three model calls. After call 1, a 500-token tool result is added to the messages; after call 2, another 500-token tool result is added. Ignore the size of the model's own outputs and requests. Counting every call's input, how many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student finishes laser-cutter training in a chat with your assistant. On Thursday they start a new chat, and the assistant asks them to do the training again, even though your model has a very large context window. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Save the training status as a note, and load it when a chat starts"},
+        {"id": "b", "text": "Switch to a model with an even larger context window"},
+        {"id": "c", "text": "Add a line to the system prompt telling it to remember students"},
+        {"id": "d", "text": "Make the assistant answer more slowly so it can think harder"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant searches a 90-page manual by retrieval and then states a wrong maximum spindle speed with full confidence. The correct figure is in the manual. Which explanation fits retrieval best?",
+      "options": [
+        {"id": "a", "text": "The model read the whole manual and then misread the correct page"},
+        {"id": "b", "text": "The manual was too long, so the model forgot its first pages"},
+        {"id": "c", "text": "The search tool wrote the wrong figure into the manual itself"},
+        {"id": "d", "text": "The chunk with the figure was not returned, so the model never saw it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: why does clearing an old tool result from the messages help an agent that is partway through a long request?"
+    }
+  ]
+}

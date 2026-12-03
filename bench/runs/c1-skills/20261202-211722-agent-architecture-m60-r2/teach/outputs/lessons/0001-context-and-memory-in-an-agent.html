@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="60">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 60 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can decide, for each fact the makerspace assistant needs, whether it belongs in the context window, in a saved note, or in a searchable manual index, and defend that choice with a cost.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 60 minutes</span>
+      <span>Builds on your notes on the agent loop (record 0002)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your assistant has to answer from long machine manuals, remember each student's training status between visits, and stay inside a small model budget. All three problems are context and memory problems. This lesson gives you the vocabulary and the numbers to design that part and defend it at your design review.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#window">The context window: everything the model sees</a></li>
+      <li><a href="#steps">What is kept between steps</a></li>
+      <li><a href="#rot">Why a bigger window is not the fix</a></li>
+      <li><a href="#sessions">What is kept between sessions: nothing, by default</a></li>
+      <li><a href="#notes">Notes as memory</a></li>
+      <li><a href="#retrieval">Retrieval: finding the right page</a></li>
+      <li><a href="#budget">Putting a number on your budget</a></li>
+      <li><a href="#long">When a run gets too long</a></li>
+      <li><a href="#practice">Worked design and your turn</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">3 min</span></h2>
+    <p>Two questions from the agent loop, answered from memory. Retrieving them now makes today's material stick to them.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>A student asks, "Is the laser cutter free Friday?" The model decides to use <code>check_calendar</code>. What does the model produce at that moment, and who actually runs the tool?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The model produces text: a request naming the tool and its arguments (machine, date). The program around the model runs the tool and sends the result back. Today's question builds on this: what exactly does the program send back <em>to</em> the model, and how much of it?</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>From your first lesson: besides what it learned in training, what does a language model know when it writes its answer?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Only the text it is given as input. That one fact is the foundation of this whole lesson: "memory" in an agent means nothing more than putting the right text in front of the model.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="window">
+    <h2>The context window: everything the model sees <span class="section-time">9 min</span></h2>
+
+    <p>The <dfn>context window</dfn> is all the text a language model can look at when it writes a response, including the response it is writing. Anthropic's documentation calls it the model's "working memory", and says it is different from the large body of data the model was trained on (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows, Claude docs</a>).</p>
+
+    <p>Text is measured in <dfn>tokens</dfn>: small pieces of words. A short English word is often one token; a long or rare word is several. The window has a fixed size in tokens. Today, the window ranges up to 1 million tokens depending on the model, and some models have 200,000 (same docs page; sizes change often, so check the page for the model you pick).</p>
+
+    <p>Two things sit inside the window that beginners forget:</p>
+    <ul>
+      <li><strong>Your instructions and tool descriptions.</strong> The system prompt (the standing instructions you write) and every tool definition are text. They are in the window on every call.</li>
+      <li><strong>Everything that came back from tools.</strong> A tool result is text too. If <code>search_manuals</code> returns three pages of a laser cutter manual, those three pages are now in the window.</li>
+    </ul>
+
+    <p>The docs say it plainly: the window counts the system prompt, every message, tool results, tool definitions and the model's own output for the turn (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). Anthropic's engineering team uses a broader name for the job of managing all of this: <dfn>context engineering</dfn>, the strategies for curating and maintaining the best set of tokens given to the model (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The context window drawn as a stack of text blocks the model reads on every call</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="140" y="20" width="360" height="44" rx="6"/>
+          <rect x="140" y="70" width="360" height="44" rx="6"/>
+          <rect x="140" y="120" width="360" height="44" rx="6"/>
+          <rect x="140" y="170" width="360" height="44" rx="6" style="stroke: var(--accent)"/>
+          <rect x="140" y="220" width="360" height="44" rx="6" style="stroke: var(--accent)"/>
+          <rect x="140" y="278" width="360" height="40" rx="6" stroke-dasharray="5 4"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="48">System prompt and rules</text>
+          <text x="320" y="98">Tool descriptions</text>
+          <text x="320" y="148">Student's question</text>
+          <text x="320" y="198" style="fill: var(--accent)">Model's tool requests</text>
+          <text x="320" y="248" style="fill: var(--accent)">Tool results (text)</text>
+          <text x="320" y="303">Room left for the answer</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Everything in this stack is input the model reads. The blue blocks grow with every step of the loop; the black ones are the fixed cost you pay on every call.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers things, so it must have a memory that I can fill." It does not. The model has its training and the window, nothing else. A chatbot that seems to remember your last message is being sent that message again, inside the window, every time. Keep this in mind for the rest of the lesson: <strong>every kind of agent memory is a way of putting text into the window.</strong></p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your assistant's system prompt is 800 tokens and its three tool descriptions total 1,200 tokens. A student has sent no message yet. How much of the window is already used?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Nothing is used only before you define the assistant. Instructions and tool descriptions are text the model must read each call, so they count from the start.">Nothing, until the student writes a first message</button></li>
+        <li><button type="button" data-correct="false" data-why="The system prompt counts, but so do the tool descriptions. The model only learns what tools exist by reading them.">800 tokens, the system prompt alone is counted</button></li>
+        <li><button type="button" data-correct="true" data-why="Tool definitions are counted in the window next to the system prompt, so 800 + 1,200 = 2,000 tokens are used before any question arrives.">2,000 tokens, prompt and tool descriptions together</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>2,000 tokens. The model learns which tools exist only by reading their descriptions, so they count like any other text.</p>
+      </details>
+    </div>
+
+    <h3>Worked example: what is in the window for one request</h3>
+    <p>Read this first, then I will walk through it. The student asks, "Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?" Here is the window at the moment the model is called for the first time:</p>
+<pre><code>[system]  You are the makerspace assistant. Be brief. Never book without confirming. (800 tokens)
+[tools]   check_calendar(machine, date), search_manuals(query), check_training_record(student_id) (1,200 tokens)
+[user]    Is the laser cutter free tomorrow at 3 pm, and do I need training to use it? (50 tokens)</code></pre>
+    <p><strong>Walk-through.</strong> The first block tells the model how to behave; it is yours, and it costs the same on every call. The second block is how the model knows it has tools at all, as in your first lesson: it picks from descriptions, not code. The third block is the only part the student wrote, and it is the smallest. So before the model has done anything, 2,050 tokens are in the window, and 98% of them were put there by you, the designer. That is why trimming the system prompt and tool list is the first place to look when the budget is tight.</p>
+  </section>
+
+  <section id="steps">
+    <h2>What is kept between steps <span class="section-time">10 min</span></h2>
+
+    <p>You already know the loop: the model asks for a tool, the program runs it, the result goes back. The question for today: when the result goes back, what does the model see?</p>
+
+    <p>Answer: <strong>the whole transcript so far.</strong> Each model call is separate, and the model keeps nothing from the previous call on its own side. So the program builds the input again each time: the system prompt, the tool descriptions, the question, every earlier tool request and every earlier result, and then the new result at the end. The docs describe this as turns accumulating, with previous turns "preserved completely" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+
+    <p>That sentence has a cost consequence you can calculate. Each call re-reads everything before it, so the total input you pay for grows much faster than the final window size. (Prompt caching can make repeated text cheaper to process, but it does not shrink the window: cached text still takes up space.)</p>
+
+    <h3>Worked example: the four calls</h3>
+    <p>Same request as before. The fixed part (system prompt, tools, question) is 2,050 tokens. Each tool request the model writes is about 50 tokens. These sizes are made up for illustration, but realistic in shape: a calendar answer is small, a manual search is big.</p>
+    <table>
+      <thead><tr><th>Call</th><th>What is new since last call</th><th>Input size</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Nothing: question only</td><td>2,050</td></tr>
+        <tr><td>2</td><td>Request (50) + calendar result (300)</td><td>2,400</td></tr>
+        <tr><td>3</td><td>Request (50) + manual pages (3,000)</td><td>5,450</td></tr>
+        <tr><td>4</td><td>Request (50) + training record (200)</td><td>5,700</td></tr>
+      </tbody>
+    </table>
+    <p>Call 4 writes the final answer. <strong>Walk-through.</strong> Each row's input is the previous row's input plus what was just added. The window at the end is 5,700 tokens, but the total input processed across the run is 2,050 + 2,400 + 5,450 + 5,700 = <strong>15,600 tokens</strong>, almost three times the final size. The 3,000-token manual result is paid for in calls 3 and 4; if the run went on for ten more steps, it would be paid for in each of them.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Bar chart of input tokens at each of four model calls: 2,050, 2,400, 5,450 and 5,700</title>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="46">Call 1</text>
+          <text x="20" y="96">Call 2</text>
+          <text x="20" y="146">Call 3</text>
+          <text x="20" y="196">Call 4</text>
+          <text x="214" y="46">2,050</text>
+          <text x="232" y="96">2,400</text>
+          <text x="392" y="146">5,450</text>
+          <text x="405" y="196">5,700</text>
+        </g>
+        <g stroke="none">
+          <rect x="100" y="28" width="108" height="26" fill="currentColor" opacity="0.55"/>
+          <rect x="100" y="78" width="126" height="26" fill="currentColor" opacity="0.55"/>
+          <rect x="100" y="128" width="129" height="26" fill="currentColor" opacity="0.55"/>
+          <rect x="229" y="128" width="157" height="26" style="fill: var(--accent)"/>
+          <rect x="100" y="178" width="129" height="26" fill="currentColor" opacity="0.55"/>
+          <rect x="229" y="178" width="157" height="26" style="fill: var(--accent)"/>
+          <rect x="386" y="178" width="13" height="26" fill="currentColor" opacity="0.55"/>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Input size per call (illustrative, widths to scale). The blue part at calls 3 and 4 is the 3,000-token manual result, carried along and paid for again.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Cost is the size of the final answer." The model's output is usually the small part. In an agent, cost is dominated by <em>input</em>: the same growing transcript re-read at every step. This is why a long tool result is expensive: it is not paid once but at every later call in the run.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the four-call run above, the program wants to cut cost. Which change helps most?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A bigger window raises the ceiling, not the bill. You still pay for each token that is in it, at every call.">Choose a model with a much larger context window</button></li>
+        <li><button type="button" data-correct="false" data-why="The model's tool requests are 50 tokens each. Shortening them barely changes a 15,600-token total.">Make the model's tool requests shorter and terser</button></li>
+        <li><button type="button" data-correct="true" data-why="The 3,000-token manual result is carried through calls 3 and 4. Returning only the relevant paragraph cuts a large block that is re-read at every later call.">Return only the relevant paragraphs from the manual</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Shrink the biggest block that is re-read most often: the manual result. Tool results are the lever you control.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Predict</span>
+      <p>Change the run: at call 4 (input 5,700) the model does not answer yet. It calls <code>check_calendar</code> again (request 50, result 300), and writes the final answer at the next call. What is that next call's input size? Work it out before opening the answer.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>In this longer run, call 4 (input 5,700) ends with the model requesting the calendar, not with the final answer. Call 5's input is 5,700 + 50 + 300 = 6,050, and the model writes the final answer there. Call 6 does not exist, because a final answer ends the run. If you wanted the answer at call 6, the model would have to make one more tool request first. The rule: each call's input equals the previous call's input, plus the model's last output, plus the new tool result.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="rot">
+    <h2>Why a bigger window is not the fix <span class="section-time">6 min</span></h2>
+
+    <p>It is tempting to say: windows are up to a million tokens, so put the whole manual library in and be done. Two problems stop you.</p>
+
+    <p><strong>Cost.</strong> Everything in the window is paid for at every call, as you just saw. A 200-page manual in the window is paid for at every step of every request.</p>
+
+    <p><strong>Quality.</strong> Anthropic describes <dfn>context rot</dfn>: as the number of tokens in the window grows, the model's ability to recall information from it goes down. The article frames context as "a finite resource with diminishing marginal returns" and says models have an "attention budget" that each new token uses up. It describes this as a gradient, not a cliff: the model still works with long contexts, but is less precise at retrieving and reasoning over them (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). The docs make the same point: curating what is in the window matters as much as how much room there is (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+
+    <p>The goal, in the article's words, is the smallest possible set of high-signal tokens that gives the best chance of the result you want. Everything else in this lesson is a tool for that goal.</p>
+
+    <aside class="note">What happens at the limit: if the input alone is bigger than the window, the API refuses it with an error ("prompt is too long"). On newer models, a response that runs out of room stops with a special stop reason instead. Either way, the program must plan for it; the model cannot fix it (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A teammate proposes putting all 40 machine manuals into the system prompt "so it always knows everything". What is the strongest reason to say no?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Models do read system prompts well. The issue is not that they ignore it, but how much it costs and how it dilutes attention.">The model cannot read manuals placed in a system prompt</button></li>
+        <li><button type="button" data-correct="false" data-why="Manuals from a library are not new to the model in any way that matters here. The problem is paying for and attending to them on every call.">The model is forbidden from using documents it has not seen</button></li>
+        <li><button type="button" data-correct="true" data-why="Every token is re-read and billed at every call, and a very full window makes recall less reliable, so most of the spend buys noise.">Every call pays for all of it, and recall gets worse</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Cost at every call, plus context rot. Both are about what you put in, not what fits.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="sessions">
+    <h2>What is kept between sessions: nothing, by default <span class="section-time">7 min</span></h2>
+
+    <p>A <dfn>session</dfn> is one conversation or run, from the first message to the end. When it ends, the window is thrown away. The model is not changed by the conversation: it does not learn from it, and it keeps no copy.</p>
+
+    <p>So on Monday a student says "I finished the laser cutter safety training." On Thursday the same student asks, "Can I book the laser cutter?" A fresh session starts with the system prompt, the tool descriptions and the question. Monday is not in the window, so the model does not know. Unless your <em>program</em> saved something on Monday and put it back on Thursday, the assistant has no idea.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Three places information can live: the context window, a saved notes store, and a searchable manual index</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="20" width="190" height="130" rx="8" style="stroke: var(--accent)"/>
+          <rect x="225" y="20" width="190" height="130" rx="8"/>
+          <rect x="440" y="20" width="190" height="130" rx="8"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="105" y="50" style="fill: var(--accent)">Context window</text>
+          <text x="320" y="50">Saved notes</text>
+          <text x="535" y="50">Manual index</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="105" y="84">What the model reads</text>
+          <text x="105" y="106">right now</text>
+          <text x="105" y="134">Lost when run ends</text>
+          <text x="320" y="84">Facts the program</text>
+          <text x="320" y="106">writes down and</text>
+          <text x="320" y="128">reads back later</text>
+          <text x="535" y="84">Long documents,</text>
+          <text x="535" y="106">searched by the</text>
+          <text x="535" y="128">model on demand</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="320" y="190">Notes and index results are only useful</text>
+          <text x="320" y="214">once they are loaded into the window.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Only the window is read by the model. The other two stores persist, but they matter only when a tool or the program copies the relevant part into the window.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A bigger or smarter model will remember the student." Memory between sessions is not a model feature you can switch on by choosing a better model. It is a design decision: what your program stores, where, and when it reloads it. The model only ever reads what is placed in front of it.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>On Thursday a student asks, "Am I cleared for the laser cutter?" The assistant has no stored data. What will it most likely do if the prompt tells it to be helpful?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Without the record in its window, the model cannot know. With no data it either says so or, worse, guesses. This is why status needs to be stored and fetched, not assumed.">Say it cannot tell, or guess without any basis</button></li>
+        <li><button type="button" data-correct="false" data-why="The model has no way of reading last Monday's conversation. That conversation's window was discarded when it ended.">Recall Monday's conversation from its own memory</button></li>
+        <li><button type="button" data-correct="false" data-why="Models are not updated by conversations. Nothing a student says is written into the model itself.">Use what it learned from earlier student chats</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It cannot know. It might admit that, or it might guess; you design so that neither is needed.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>Notes as memory <span class="section-time">8 min</span></h2>
+
+    <p>The fix is the same thing people do: write it down. <dfn>Notes as memory</dfn> (Anthropic calls it structured note-taking, or agentic memory) means that notes are saved outside the window, in a file or database, and read back into the window when needed. The article gives examples: a to-do list, a <code>NOTES.md</code> file, and a game-playing agent that kept tallies and maps across thousands of steps and carried on after its window was reset (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+
+    <p>The notes can be written two ways, and the choice is yours:</p>
+    <ul>
+      <li><strong>By the program, as ordinary code.</strong> When a training result arrives, your Python updates the student's record. Fully reliable, no model involved.</li>
+      <li><strong>By the model, through a tool.</strong> You give it <code>save_note(student_id, text)</code> and <code>read_notes(student_id)</code>. Flexible, but the model decides what is worth saving and can forget or get it wrong.</li>
+    </ul>
+
+    <p>For the makerspace, training status is a structured fact with high stakes (a student on a laser cutter). That points to program-written, structured storage. Free-text notes suit softer facts, such as "prefers morning slots".</p>
+
+    <h3>Worked example: Monday to Thursday</h3>
+<pre><code>Monday    student s_4821 completes laser training
+          program:  records["s_4821"]["laser"] = "2026-11-30"      # saved to a file
+
+Thursday  student s_4821 asks: "Can I book the laser cutter Friday at 3?"
+          model:    check_training_record("s_4821")                 # tool request
+          program:  returns {"laser": "2026-11-30", "bandsaw": null}
+          model:    check_calendar("laser", "Friday") ...
+          model:    "You're trained on the laser cutter and Friday 3 pm is free. Book it?"</code></pre>
+    <p><strong>Walk-through.</strong> On Monday nothing about the model changed; your program wrote one line into a file. On Thursday the window starts empty again, as it always does. The model reaches the stored fact the same way it reaches the calendar: through a tool, and the result lands in the window as text. That is the whole idea. Memory between sessions is storage outside the model, plus a tool or step that loads the relevant part, and it costs only the few tokens you load, not the whole history.</p>
+
+    <p>Two design rules follow. First, <strong>load only what this request needs</strong>: one student's laser entry, not every student's whole record. Second, <strong>keep notes short and organized</strong>, because anything you load is paid for at every later step of the run.</p>
+
+    <aside class="note">The Claude platform also offers a ready-made file-based memory tool in beta, which the article mentions. You do not need it to start: a JSON file and two functions is a legitimate first design.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which fact should the makerspace assistant store as a note between sessions, rather than keep only in the window?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A single step's tool output is useful only inside this run; saving it between sessions just clutters storage.">The raw calendar result from this one request</button></li>
+        <li><button type="button" data-correct="false" data-why="A manual's text belongs in a searchable index you query on demand, not in per-student notes.">The full text of the laser cutter's manual</button></li>
+        <li><button type="button" data-correct="true" data-why="Training status is small, personal, and long-lived, and the assistant cannot rediscover it, so it is the right thing to persist.">Which machines this student has completed training on</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Training status: small, personal, long-lived, and not recoverable any other way.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="retrieval">
+    <h2>Retrieval: finding the right page <span class="section-time">10 min</span></h2>
+
+    <p>Notes cover small facts about one student. The manuals are the opposite: big, shared, and mostly irrelevant to any one question. The tool for this is <dfn>retrieval</dfn>: finding the few relevant passages in a large collection and putting only those in the window. The pattern of generating an answer from retrieved passages is often called RAG (retrieval-augmented generation).</p>
+
+    <h3>How a manual search works</h3>
+    <ol>
+      <li><strong>Chunk.</strong> Before any student asks anything, split each manual into <dfn>chunks</dfn>: passages of a few hundred words, ideally a section each.</li>
+      <li><strong>Index.</strong> Store the chunks so they can be searched. Two common ways: <em>keyword search</em> (such as BM25), which matches exact words like "kerf" or "E-17", and <em>embeddings</em>, where each chunk becomes a list of numbers so that passages with similar meaning end up close together, even with different words.</li>
+      <li><strong>Search.</strong> At question time, the query is matched against the index and the top few chunks come back.</li>
+      <li><strong>Load.</strong> Only those few chunks go into the window as the tool result. The model answers from them and can say which manual they came from.</li>
+    </ol>
+
+    <figure>
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Pipeline from manuals to chunks to an index, then a query searches the index and the top chunks enter the window</title>
+        <defs>
+          <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="170" y="10" width="300" height="44" rx="6"/>
+          <rect x="170" y="84" width="300" height="44" rx="6"/>
+          <rect x="170" y="158" width="300" height="44" rx="6"/>
+          <rect x="170" y="232" width="300" height="44" rx="6" style="stroke: var(--accent)"/>
+          <rect x="170" y="306" width="300" height="44" rx="6" style="stroke: var(--accent)"/>
+          <line x1="320" y1="54" x2="320" y2="80" marker-end="url(#arrow4)"/>
+          <line x1="320" y1="128" x2="320" y2="154" marker-end="url(#arrow4)"/>
+          <line x1="320" y1="202" x2="320" y2="228" marker-end="url(#arrow4)"/>
+          <line x1="320" y1="276" x2="320" y2="302" marker-end="url(#arrow4)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="38">Manuals (PDF, text)</text>
+          <text x="320" y="112">Split into chunks</text>
+          <text x="320" y="186">Index: keywords + embeddings</text>
+          <text x="320" y="260" style="fill: var(--accent)">Search with the question</text>
+          <text x="320" y="334" style="fill: var(--accent)">Top chunks enter the window</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="320" y="382">Black steps happen once, ahead of time. Blue steps happen per question.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. Retrieval moves the expensive work ahead of time. At question time only a few chunks enter the window.</figcaption>
+    </figure>
+
+    <h3>Where it fails</h3>
+    <p>Most retrieval errors are not the model's fault: the right passage was never returned. A classic cause is a chunk that lost its meaning when cut out of the document. A chunk reading "Replace the blade every 20 hours" does not say which machine. Anthropic's <a href="https://www.anthropic.com/research/contextual-retrieval">Contextual Retrieval</a> fixes this by prepending a short, chunk-specific context note, such as which manual and section it came from, before indexing. Anthropic reports that this, combined with keyword search, cut the rate of failing to retrieve the right chunk by 49% in their tests (their own evaluation, so treat the number as an example of the effect, not a promise for your manuals).</p>
+
+    <p>You can get most of that benefit with a cheap version: store each chunk with its manual title, machine name and section heading as metadata, and put them in the text you index.</p>
+
+    <h3>Retrieve up front, or let the model search?</h3>
+    <p>There are two designs, and the article describes both (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>):</p>
+    <ul>
+      <li><strong>Up front:</strong> the program searches before the model is called and places the chunks in the first prompt. One model call, but the model cannot refine a bad search.</li>
+      <li><strong>Just in time:</strong> the model gets a <code>search_manuals</code> tool and decides what to look for, reading more only if needed. More flexible and it can search again, at the price of more calls and more design care.</li>
+    </ul>
+    <p>The article's default advice is to do the simplest thing that works. For a first makerspace version, a <code>search_manuals(machine, query)</code> tool that returns three short chunks is a sound starting design: the model decides when it needs the manual, and questions like "what are your opening hours?" never trigger a search.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Retrieval means the model looks up the manual itself." The model writes a search request; your search code finds the chunks. The result is text that enters the window, like any tool result. The model never browses your files, and its answer is only as good as the chunks it received.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student asks "what speed for cutting 3 mm acrylic?" The search returns a chunk about wood. Where is the best place to look first for the problem?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The model can only answer from what it was given. Retraining it is out of scope, and it would not fix a search that returns the wrong chunk.">Retrain the model so that it knows acrylic</button></li>
+        <li><button type="button" data-correct="false" data-why="A bigger window lets you pass more chunks, but the right one still has to be retrieved; it adds cost and noise.">Return twenty chunks so one is surely right</button></li>
+        <li><button type="button" data-correct="true" data-why="If the indexed chunk text lacks the material and machine name, the search has little to match on. Adding that context to each chunk is the fix the source describes.">Check the chunks carry their material and machine</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Inspect the index. Wrong chunks usually mean the chunks are missing the context a search needs.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Explain it back</span>
+      <p>In two sentences, say why retrieval costs less per request than putting the manuals in the system prompt. Then open the answer.</p>
+      <details>
+        <summary>Show a model answer</summary>
+        <p>Indexing is done once ahead of time, so each request pays only for the few chunks that are returned instead of for all the manuals. The window stays small, which is cheaper at every later call and also keeps recall sharper.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="budget">
+    <h2>Putting a number on your budget <span class="section-time">7 min</span></h2>
+
+    <p>Your sponsor gave you a small budget, and you now know what drives it. Model usage is billed per token, with a price for input tokens and a higher one per output token. Prices differ by model and change, so read them off the provider's pricing page when you choose a model; the method below does not depend on them.</p>
+
+    <p>The method is a <dfn>token budget</dfn> per request: an estimate of the input and output tokens one typical request uses, added up over every model call in the run. You can make it before writing any code, from three numbers you control:</p>
+    <ol>
+      <li><strong>The fixed part:</strong> system prompt plus tool descriptions plus the question. Paid at every call.</li>
+      <li><strong>The tool results:</strong> each one is paid at every call after it arrives.</li>
+      <li><strong>The number of calls:</strong> one more than the number of tool requests, if each call makes one request.</li>
+    </ol>
+
+    <h3>Worked example: pricing a design choice</h3>
+    <p>Compare two designs for the manual question, using the illustrative sizes from before.</p>
+    <table>
+      <thead><tr><th>Design</th><th>Manual result</th><th>Final window</th><th>Total input</th></tr></thead>
+      <tbody>
+        <tr><td>Return 3 whole pages</td><td>3,000 tokens</td><td>5,700</td><td>15,600</td></tr>
+        <tr><td>Return 3 short chunks</td><td>600 tokens</td><td>3,300</td><td>10,800</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Walk-through.</strong> In the second design the calls are 2,050, 2,400, 3,050 and 3,300 tokens: call 3 is 2,400 + 50 + 600, and call 4 is 3,050 + 50 + 200. The sum is 10,800, about 31% less input than 15,600, from one change in what a single tool returns. Then multiply by the number of requests you expect: at 500 questions in a term, that gap is 2.4 million input tokens. You can now say at your design review, with arithmetic, why the search tool returns short chunks.</p>
+
+    <aside class="note">Not every saving is free. Chunks that are too short can lose the sentence that mattered, which is the retrieval failure from the last section. The right size is a thing to test with real questions from your makerspace, not to guess.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You add a 1,500-token "helpful tips" section to the system prompt. A typical request makes four model calls. About how many extra input tokens does this add per request?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That counts the tips once. The system prompt is part of the input at every call, so it is paid for each time.">1,500 tokens, since the tips are written only once</button></li>
+        <li><button type="button" data-correct="false" data-why="This multiplies by five, but a four-call run has four inputs. Count the calls, not the calls plus one.">7,500 tokens, since the tips are read five times</button></li>
+        <li><button type="button" data-correct="true" data-why="The fixed part is re-read at every one of the four calls, so 1,500 x 4 = 6,000 extra input tokens per request.">6,000 tokens, since the tips are read four times</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>6,000. Anything in the fixed part is multiplied by the number of calls. Prompt caching can reduce the price of repeated text, but that is a pricing feature to check for your model; the text still fills the window.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Explain it back</span>
+      <p>Your teammate says, "Answers are short, so each request must be cheap." In two sentences, say what is wrong with that claim. Then open the answer.</p>
+      <details>
+        <summary>Show a model answer</summary>
+        <p>The answer is only the output; most of the spend is input, because the whole transcript, including the fixed prompt and every tool result, is sent again at every call. Cost depends on how many calls there are and how large the fixed part and tool results are.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="long">
+    <h2>When a run gets too long <span class="section-time">4 min</span></h2>
+
+    <p>Your assistant's runs will be short. Other agents, such as coding agents, run for hundreds of steps and fill their windows. The article lists three techniques; it is worth knowing their names because you will meet them at your design review (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>):</p>
+    <ul>
+      <li><dfn>Compaction</dfn>: when the window nears its limit, have the model summarize the conversation and restart a new window with that summary. The lightest form is clearing old tool results, since the raw output is rarely needed once used. The risk: a summary can drop a detail that matters later.</li>
+      <li><dfn>Note-taking</dfn>: the agent writes progress to a file during the run and reads it back after a reset, as in the last section.</li>
+      <li><dfn>Sub-agents</dfn>: a helper agent does a big search in its own fresh window and returns a short summary (the article gives about 1,000 to 2,000 tokens back from tens of thousands used). You will study when this pays off in a later lesson.</li>
+    </ul>
+    <p>For a three-or-four-step makerspace request none of these is needed. Keep the system prompt small, keep tool results short, and the run never gets near a limit.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An agent has run for 300 steps and its window is nearly full, with a long history of old, fully used tool outputs. Which is the lightest-touch first step?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Deleting the whole history discards the goal and decisions the agent needs. Compaction keeps the useful parts as a summary instead.">Delete the whole history and start again blank</button></li>
+        <li><button type="button" data-correct="true" data-why="Old raw tool outputs are rarely needed once used, so clearing them frees space while the conversation and decisions stay intact.">Clear old tool results, keeping the rest in place</button></li>
+        <li><button type="button" data-correct="false" data-why="Adding sub-agents to a run that is already half done is a big redesign, not a light first step for a full window.">Split the remaining work across several sub-agents</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Clear old tool results. Heavier steps (full compaction, sub-agents) come after.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked design and your turn <span class="section-time">11 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked design</span>
+      <p>Decide where each fact lives for the makerspace assistant. Facts: (A) the assistant's rules, (B) the 40 machine manuals, (C) each student's training status, (D) tomorrow's bookings, (E) what the student just asked.</p>
+      <ol>
+        <li><strong>Ask: is it needed on every call, and is it small?</strong> (A) yes: it goes in the system prompt, kept short because it is paid for at every call. (E) is the question itself, already in the window.</li>
+        <li><strong>Ask: is it large and shared, and relevant only sometimes?</strong> (B) yes: chunk and index it, and give the model a <code>search_manuals</code> tool that returns a few chunks.</li>
+        <li><strong>Ask: is it small, personal, and must survive between sessions?</strong> (C) yes: stored by the program, read with <code>check_training_record</code>, one student at a time.</li>
+        <li><strong>Ask: does it change by the hour and live in another system?</strong> (D) yes: do not copy it anywhere. Read it fresh with <code>check_calendar</code> every time, returning only the machine and day asked about, so a stale copy cannot mislead the student.</li>
+      </ol>
+      <p><strong>Walk-through of the result.</strong> Only (A) and (E) are in the window by default, about 2,050 tokens. Everything else enters on demand, as a small tool result. The three stores in Figure 3 map directly: the window holds A and E, saved notes hold C, the manual index holds B, and a live tool serves D. Cost per request stays near the 15,600-token example, not the millions the full library would be.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>The team adds three new facts. Place each one using the questions above; the first is done for you.</p>
+      <ol>
+        <li><strong>Done:</strong> "Safety rule: never book a student onto a machine they are untrained on." It is short, needed on every call, and a rule rather than a fact about one student. It goes in the system prompt.</li>
+        <li>"Student s_4821 prefers booking afternoons, and told us last month."</li>
+        <li>"The 3D printer's nozzle-swap procedure, 12 pages, in the printer manual."</li>
+        <li>"Whether the laser cutter is currently out of service for repair."</li>
+      </ol>
+      <details>
+        <summary>Show a solution</summary>
+        <ol>
+          <li>Done above.</li>
+          <li>Saved note. It is small, personal and must survive between sessions, but it is a soft fact, so a free-text note the model can read and write is acceptable.</li>
+          <li>Manual index. It is large, shared and only occasionally relevant, so chunk it, index it and retrieve the relevant chunk, rather than keeping it in the prompt.</li>
+          <li>Live tool, as with the calendar. It changes unpredictably and is owned by another system, so read it fresh each time rather than saving a copy that could be wrong. An alternative, if the status is also exposed in the calendar tool, is to return it inside that result.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: cost</span>
+      <p>Redo the four-call table with a new order: the model searches the manuals first (3,000-token result), then the calendar (300), then the training record (200), then answers. The fixed part is 2,050 and each tool request is 50. Give the input size of each call and the total. The first call is done: 2,050.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Call 2: 2,050 + 50 + 3,000 = 5,100. Call 3: 5,100 + 50 + 300 = 5,450. Call 4: 5,450 + 50 + 200 = 5,700. Total: 2,050 + 5,100 + 5,450 + 5,700 = 18,300 tokens. The final window is still 5,700, but the order changed the total by 2,700, because the large result was carried through three calls instead of two. Placing a large result later in a run is cheaper; when order is free, put the biggest result last.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The context window is everything the model reads on a call: instructions, tool descriptions, history and tool results. It is the only memory the model has.</li>
+        <li>Between steps, the program resends the whole transcript, so input cost grows with each step and large tool results are paid for repeatedly.</li>
+        <li>Between sessions, nothing is kept. Memory is notes your program saves and later loads, and manuals are handled by retrieval: chunk, index, search, load a few chunks.</li>
+        <li>A bigger window does not replace these, because cost and context rot both grow with what you put in.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to a teammate why the assistant forgot a student's training on Thursday, and name the two things you would build so it does not.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic Engineering). It is the primary source for this lesson and covers context rot, just-in-time retrieval, compaction, note-taking and sub-agents.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (Claude docs): how the window fills across turns, and what happens at the limit.</li>
+      <li><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual Retrieval</a> (Anthropic): why chunks lose meaning and how to repair it.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> your team's own design review. Bring the Figure 3 table filled in for the makerspace assistant, with a token estimate per request, and see whether your teammates would place any fact differently. I have not yet found a high-trust community for this I can link; ask me and I will look.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck. A one-page <a href="../cheatsheets/context-and-memory.html">cheat sheet</a> is saved for quick lookup.</p>
+  </footer>
+
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

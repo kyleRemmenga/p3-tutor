@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 19664,
+  "stop_reason": "end_turn",
+  "session_id": "6c981946-2e6e-4d6e-a1a6-404719b87d3e",
+  "total_cost_usd": 0.14776630000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27403,
+    "cache_read_input_tokens": 102583,
+    "output_tokens": 2788,
+    "output_tokens_details": {
+      "thinking_tokens": 165
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27403,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 420,
+        "cache_read_input_tokens": 36609,
+        "cache_creation_input_tokens": 1800,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1800
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2788,
+      "cacheReadInputTokens": 102583,
+      "cacheCreationInputTokens": 27403,
+      "webSearchRequests": 0,
+      "costUSD": 0.14776630000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 for quiz 0001 and wrote `grades/0001-s1.json`: 0 correct, 1 partial and 2 wrong.\n\n- **q1: wrong (M1).** You picked a, \"reads one word at a time\". That describes older step-by-step models. In attention, each word looks at the other words around it and weighs how much each one matters. The answer is b.\n- **q2: wrong.** You answered 8, but each of the 4 words looks at all 4 words, so the total is 4 × 4 = 16. Picture a 4-by-4 grid with one cell per look.\n- **q3: partial.** You're right that word order changes meaning. What's missing is why the model needs help: it sees all the words at once, so attention alone has no sense of order. Positional encoding adds it.\n\nThe main thing to work on is that attention happens across all words at once, not one word at a time. That idea also explains q2 and q3. As a next step, sketch a 4-word sentence as a 4-by-4 grid of looks. Then explain in one sentence why that grid says nothing about word order.\n\nI also added `learning-records/0002-quiz-0001-attention-misconception.md` and updated `NOTES.md`. Would you like a short lesson on the all-at-once picture of attention, starting from that grid?",
+  "ttft_ms": 1026,
+  "type": "result",
+  "duration_ms": 19835,
+  "uuid": "48dd2f24-6449-44c6-927d-f58c19637b5b",
+  "ttft_stream_ms": 766,
+  "time_to_request_ms": 117,
+  "first_content_frame_ms": 766,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2788,
+      "cacheReadInputTokens": 102583,
+      "cacheCreationInputTokens": 27403,
+      "webSearchRequests": 0,
+      "costUSD": 0.14776630000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z",
+  "written_at": "2026-12-01T02:10:30.558Z"
+}

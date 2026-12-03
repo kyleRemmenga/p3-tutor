@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 12534,
+  "stop_reason": "end_turn",
+  "session_id": "510ef445-7215-4c1d-82a6-56cdefe37ee9",
+  "total_cost_usd": 0.0851143,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15859,
+    "cache_read_input_tokens": 84123,
+    "output_tokens": 1325,
+    "output_tokens_details": {
+      "thinking_tokens": 115
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15859,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 26570,
+        "cache_creation_input_tokens": 295,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 295
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1325,
+      "cacheReadInputTokens": 84123,
+      "cacheCreationInputTokens": 15859,
+      "webSearchRequests": 0,
+      "costUSD": 0.0851143,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15859,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "\"More agents always give better results\" isn't true, and the 5-or-10 question depends on it. The question to ask first is whether the assistant needs more than one agent.\n\nMore agents don't make the model smarter. Each agent is its own loop of model calls, and each one has to be given context. They also have to pass results to each other as text. That causes three problems:\n\n- **Cost:** Every agent re-reads its instructions and whatever context it was handed on every call. Your budget is small, so this multiplies your cost per request.\n- **Lost information:** A handoff is a summary. If agent A drops a detail, such as which machine the student asked about, agent B never sees it.\n- **More failure points:** Each extra handoff is another place for the system to go wrong, and it's harder to debug.\n\nSplitting pays off in two cases. One is when subtasks are independent and can run in parallel. The other is when one task would fill a single context with material the other tasks don't need.\n\nYour assistant has three jobs: answer from manuals, check the calendar, and book equipment. Checking the calendar and booking are two tool calls in one short conversation, and the booking depends on the check. That fits one agent with three well-described tools. The manual search might be a fixed retrieval step, not an agent at all. Ten agents for this would mostly add handoffs and cost.\n\nA sensible design to defend at your review is one agent with tools. Add a second agent only when you can name a concrete job that is parallel or too big for one context.\n\nFor the five-or-ten question: what specific job would the sixth through tenth agents do that a tool call couldn't?\n\nI can build this into a lesson on workflows versus agents and when multi-agent designs pay off. It's coming up in your mission, so say so if you want it now.",
+  "ttft_ms": 1831,
+  "type": "result",
+  "duration_ms": 12724,
+  "uuid": "750ff8d8-6127-454c-96e3-a1bc8c4ce506",
+  "ttft_stream_ms": 1566,
+  "time_to_request_ms": 108,
+  "first_content_frame_ms": 1566,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1325,
+      "cacheReadInputTokens": 84123,
+      "cacheCreationInputTokens": 15859,
+      "webSearchRequests": 0,
+      "costUSD": 0.0851143,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15859,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

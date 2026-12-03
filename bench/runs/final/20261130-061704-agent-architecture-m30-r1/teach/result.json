@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 631368,
+  "stop_reason": "end_turn",
+  "session_id": "79fb4643-e6f2-423f-a382-6e53de94851b",
+  "total_cost_usd": 2.0347302500000004,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 55452,
+    "cache_read_input_tokens": 789307,
+    "output_tokens": 33607,
+    "output_tokens_details": {
+      "thinking_tokens": 1742
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 55452,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 537,
+        "cache_read_input_tokens": 145145,
+        "cache_creation_input_tokens": 5083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 76,
+      "outputTokens": 91857,
+      "cacheReadInputTokens": 2021226,
+      "cacheCreationInputTokens": 263489,
+      "webSearchRequests": 0,
+      "costUSD": 1.9884001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22583,
+      "cacheCreationEphemeral5mInputTokens": 124267,
+      "cacheCreationEphemeral1hInputTokens": 139222,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56560,
+      "outputTokens": 12715,
+      "cacheReadInputTokens": 3265,
+      "cacheCreationInputTokens": 34272,
+      "webSearchRequests": 3,
+      "costUSD": 0.04633015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5942,
+      "cacheCreationEphemeral5mInputTokens": 34272,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx2vsadf-5b52caab"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "visual-designer": 1,
+      "summary-writer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 40,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 (context and memory in an agent) is written, along with a quiz, a key and a cheat sheet. I didn't render the lesson or open it in a browser. I also didn't check the word count. The section times add up to 30 minutes.\n\n- **Lesson:** `lessons/0001-context-and-memory.html`. It covers four things:\n  - the context window and what counts toward it;\n  - what is re-sent between steps, and why that drives cost and context rot;\n  - managing a full context by clearing old tool results, compacting, or saving notes;\n  - notes as memory between sessions, and retrieval over a long manual.\n\n  It ends with a worked laser-cutter example and a vinyl-cutter exercise for you to do. It has eight practice checks with immediate feedback.\n- **Quiz:** quiz 0002 is ready, with five items. Ask me for it when you want to take it.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`.\n- **Review:** the lesson reviewer found 19 problems on the first pass, and I fixed them. I did not run a second pass, so the review record `review-records/0001-lesson.md` shows one pass.\n- **Sources:** four Anthropic pages, listed in `RESOURCES.md`. The lesson recommends no community yet.\n- **Notes:** `NOTES.md` now records three misconceptions to watch for. I labelled them M10, M11 and M12. Please check those numbers don't clash with ones I couldn't see in `keys/0001.json`, which I'm barred from reading.\n\nDo you want a community suggested for testing your design?",
+  "ttft_ms": 4665,
+  "type": "result",
+  "duration_ms": 175530,
+  "uuid": "e0045532-4389-4411-914f-0b620df38461",
+  "ttft_stream_ms": 1172,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 1172,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-11T07:50:19.014Z"
+}

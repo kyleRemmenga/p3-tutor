@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Why modern transformers don't need encoders</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a;
+        --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); } .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); } .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); } .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; } figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); } .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; } .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print { :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+        --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      .box, .check, figure, table { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Why modern transformers don't need encoders</h1>
+    <p class="lead">By the end of this lesson you can explain, in a few plain sentences, why chat-style models such as GPT work with only a decoder, and when an encoder is still useful.</p>
+    <div class="meta">
+      <span>Objective O2: why modern transformers don't need encoders</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to talk about transformers conversationally and keep up in your class. "Why is GPT decoder-only?" is one of the questions that comes up first, and a clear answer shows you understand what attention actually does. We will use a little linear algebra, and I will define every piece of it as it comes up.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Two jobs: understand, then write</a></li>
+      <li><a href="#s2">What attention does, in vectors and a matrix</a></li>
+      <li><a href="#s3">Causal masking: the decoder's rule</a></li>
+      <li><a href="#s4">The prompt is just earlier tokens</a></li>
+      <li><a href="#s5">Why the field moved this way</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Your first quiz covered attention, so let us start from there. Answer in your head before you open the answer.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In a transformer, what does "attention" let each word do? And why does the model need some extra way of knowing word order?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Attention lets each word look at the other words in the sentence and decide which ones matter most for its meaning. Attention by itself treats the words like a bag, so word order has to be added separately (position information). Today we ask a new question about the same machinery: <em>which</em> words is each word allowed to look at?</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Two jobs: understand, then write <span class="section-time">5 min</span></h2>
+    <p>Picture a human translator turning a French sentence into English. They do two things. First they <em>read</em> the whole French sentence, so they know what it means. Then they <em>write</em> the English one word at a time, glancing back at the French as they go.</p>
+    <p>The original transformer was built like that, for translation. It had two halves (<a href="https://arxiv.org/abs/1706.03762">Vaswani et al., 2017</a>):</p>
+    <ul>
+      <li>The <dfn>encoder</dfn> reads the input sentence. Every input word can look at every other input word, in both directions. It outputs a rich description of the input.</li>
+      <li>The <dfn>decoder</dfn> writes the output, one token at a time. A <dfn>token</dfn> is a chunk of text, usually a word or part of one. The decoder looks back at what it has already written, and also at the encoder's description of the input (this second look is called <dfn>cross-attention</dfn>).</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Encoder-decoder transformer compared with a decoder-only transformer</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="40" width="130" height="70" rx="8"/>
+          <rect x="190" y="40" width="130" height="70" rx="8" style="stroke: var(--accent)"/>
+          <line x1="140" y1="75" x2="186" y2="75" marker-end="url(#arrow1)"/>
+          <rect x="400" y="40" width="230" height="70" rx="8" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="24" font-weight="600" text-anchor="middle" style="display:none">x</text>
+          <text x="75" y="70">Encoder</text>
+          <text x="75" y="94" font-size="15">reads input</text>
+          <text x="255" y="70" style="fill: var(--accent)">Decoder</text>
+          <text x="255" y="94" font-size="15">writes output</text>
+          <text x="515" y="70" style="fill: var(--accent)">Decoder only</text>
+          <text x="515" y="94" font-size="15">reads and writes</text>
+          <text x="165" y="150" font-size="16">Original (2017): two stacks</text>
+          <text x="515" y="150" font-size="16">GPT-style: one stack</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="320" y="215">French sentence goes in the encoder; English comes out of the decoder.</text>
+          <text x="320" y="245">One text goes in: prompt followed by answer. The same stack handles both.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The original design splits reading and writing into two stacks. The decoder-only design keeps only the writing stack and gives it the reading job too.</figcaption>
+    </figure>
+
+    <p>Now the question for today: if the decoder already looks at its past tokens, can it also do the reading? The rest of this lesson says yes, and shows why.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the original two-part transformer, which part lets every input word look at every other input word in both directions?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The decoder writes output one token at a time and cannot see tokens it has not written yet.">The decoder, as it writes each output token</button></li>
+        <li><button type="button" data-correct="true" data-why="The encoder reads the whole input at once, with no left-to-right restriction.">The encoder, as it reads the whole input</button></li>
+        <li><button type="button" data-correct="false" data-why="Cross-attention is how the decoder consults the encoder's output. It is not where input words see each other.">The cross-attention link between the two</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details><summary>Show the answer</summary><p>The encoder. It reads the whole input with no left-to-right restriction.</p></details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>What attention does, in vectors and a matrix <span class="section-time">6 min</span></h2>
+    <p>To see what the encoder buys us, we need a small piece of linear algebra. A <dfn>vector</dfn> is just a list of numbers. We give each token a vector that captures something about its meaning. Say the tokens "the cat sat" get these made-up two-number vectors.</p>
+    <p>Attention compares tokens. The comparison score between two tokens is their <dfn>dot product</dfn>: multiply the numbers position by position, then add. For example, (1, 2) and (3, 1) give 1&times;3 + 2&times;1 = 5. A bigger score means the vectors point in more similar directions, so the tokens are more relevant to each other.</p>
+    <p>Do this for every pair of tokens and you get a <dfn>matrix</dfn>, a grid of numbers with rows and columns. For three tokens it is a 3&times;3 grid: row <em>i</em>, column <em>j</em> holds how much token <em>i</em> attends to token <em>j</em>. (Real attention first turns each token vector into separate "query" and "key" vectors, and divides and normalizes the scores. The grid idea stays the same.)</p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A 3 by 3 attention grid for the tokens the, cat, sat with every cell open</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+          <text x="320" y="30" font-weight="600">Encoder-style: every cell is allowed</text>
+          <text x="230" y="70">the</text><text x="320" y="70">cat</text><text x="410" y="70">sat</text>
+          <text x="140" y="115" text-anchor="end">the</text>
+          <text x="140" y="175" text-anchor="end">cat</text>
+          <text x="140" y="235" text-anchor="end">sat</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" style="fill: var(--accent-soft)">
+          <rect x="185" y="85" width="90" height="50"/><rect x="275" y="85" width="90" height="50"/><rect x="365" y="85" width="90" height="50"/>
+          <rect x="185" y="135" width="90" height="50"/><rect x="275" y="135" width="90" height="50"/><rect x="365" y="135" width="90" height="50"/>
+          <rect x="185" y="185" width="90" height="50"/><rect x="275" y="185" width="90" height="50"/><rect x="365" y="185" width="90" height="50"/>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Rows are the token doing the looking; columns are the token being looked at. In an encoder, all nine cells are open, so "the" can use information from "sat".</figcaption>
+    </figure>
+
+    <p>That is the encoder's superpower: every token sees the full sentence, including words after it. The word "bank" in "the bank of the river" gets resolved by words on <em>both</em> sides. This is why encoder-only models such as BERT are used for understanding tasks (<a href="https://huggingface.co/learn/llm-course/chapter1/4?fw=pt">Hugging Face LLM course</a>).</p>
+    <aside class="note">You do not need to compute these by hand for this lesson. The aim is to see the grid as a picture of "who may look at whom". That one picture is the whole difference between the three architecture families.</aside>
+  </section>
+
+  <section id="s3">
+    <h2>Causal masking: the decoder's rule <span class="section-time">6 min</span></h2>
+    <p>A decoder is trained to predict the next token. Think of phone autocomplete: it sees "I am running" and guesses " late". If, while practicing, it could peek at the real next word, it would learn to copy instead of predict, and it would be useless when writing for real, because the future does not exist yet.</p>
+    <p>So the decoder uses <dfn>causal masking</dfn>: each token may look only at itself and earlier tokens. In grid terms, we blank out every cell above the diagonal. Decoder attention is therefore limited to earlier tokens, which is why these models are called auto-regressive (<a href="https://huggingface.co/learn/llm-course/chapter1/4?fw=pt">Hugging Face LLM course</a>). <dfn>Auto-regressive</dfn> means each new token is predicted from the tokens before it, then added to the text and used for the next prediction.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">A 3 by 3 attention grid with the cells above the diagonal blocked</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+          <text x="320" y="30" font-weight="600">Decoder-style: the future is masked</text>
+          <text x="230" y="70">the</text><text x="320" y="70">cat</text><text x="410" y="70">sat</text>
+          <text x="140" y="115" text-anchor="end">the</text>
+          <text x="140" y="175" text-anchor="end">cat</text>
+          <text x="140" y="235" text-anchor="end">sat</text>
+          <text x="410" y="115" font-size="22">&times;</text><text x="320" y="115" font-size="22">&times;</text>
+          <text x="410" y="165" font-size="22">&times;</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="185" y="85" width="90" height="50" style="fill: var(--accent-soft)"/><rect x="275" y="85" width="90" height="50" style="fill: var(--code-bg)"/><rect x="365" y="85" width="90" height="50" style="fill: var(--code-bg)"/>
+          <rect x="185" y="135" width="90" height="50" style="fill: var(--accent-soft)"/><rect x="275" y="135" width="90" height="50" style="fill: var(--accent-soft)"/><rect x="365" y="135" width="90" height="50" style="fill: var(--code-bg)"/>
+          <rect x="185" y="185" width="90" height="50" style="fill: var(--accent-soft)"/><rect x="275" y="185" width="90" height="50" style="fill: var(--accent-soft)"/><rect x="365" y="185" width="90" height="50" style="fill: var(--accent-soft)"/>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Same grid, but cells marked &times; are blocked. "the" sees only itself, "cat" sees "the" and itself, "sat" sees all three. The pattern is a lower triangle.</figcaption>
+    </figure>
+
+    <p>Notice the cost: early tokens never see later ones. "the" cannot use "sat". That looks like a handicap compared with the encoder, and it is the reason people first assumed you <em>needed</em> an encoder to understand an input. The next section shows why that worry mostly fades.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A decoder processes the 4 tokens "I like green tea". Which tokens can the token "green" attend to?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That would include 'tea', a later token. Causal masking blocks it.">All four tokens, including the one after it</button></li>
+        <li><button type="button" data-correct="false" data-why="Only looking at the previous token is a different, weaker rule. Decoders can see every earlier token, not just the last.">Only the token directly before it, 'like'</button></li>
+        <li><button type="button" data-correct="true" data-why="Itself and every earlier token: I, like, green. 'tea' is in the future, so it is masked.">'I', 'like', and itself, but not 'tea'</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details><summary>Show the answer</summary><p>"I", "like" and "green" itself. The token "tea" comes later and is masked.</p></details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>The prompt is just earlier tokens <span class="section-time">6 min</span></h2>
+    <p>Back to the translator. In a decoder-only model we do not hand the French sentence to a separate reader. We simply put it at the start of the text the model is continuing:</p>
+    <p><code>Translate to English: "Le chat dort." English:</code></p>
+    <p>The model now predicts the next token, then the next, and so on. Everything the model must understand, the instruction and the French, sits <em>before</em> the point where it starts writing. Every new token is allowed to look at all of it. So the information that the encoder used to supply is available anyway, as earlier tokens in the same text. GPT-3 worked this way: one autoregressive language model, given examples or instructions in its prompt, handled translation, question answering and more without a separate encoder (<a href="https://arxiv.org/abs/2005.14165">Brown et al., 2020</a>).</p>
+    <p>The idea of dropping the encoder is older than GPT-3. A 2018 paper on generating Wikipedia articles proposed a decoder-only architecture that could handle much longer inputs than the encoder-decoder models common for sequence transduction at the time (<a href="https://arxiv.org/abs/1801.10198v1">Liu et al., 2018</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">One line of tokens: prompt tokens first, then generated tokens, with each new token looking back at all earlier ones</title>
+        <defs>
+          <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <rect x="20" y="60" width="90" height="44" rx="6"/><rect x="115" y="60" width="90" height="44" rx="6"/>
+          <rect x="210" y="60" width="90" height="44" rx="6"/><rect x="305" y="60" width="90" height="44" rx="6"/>
+          <rect x="400" y="60" width="90" height="44" rx="6" style="stroke: var(--accent)"/>
+          <rect x="495" y="60" width="90" height="44" rx="6" style="stroke: var(--accent)"/>
+          <path d="M540,104 C540,150 160,150 160,108" marker-end="url(#arrow4)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="65" y="88">Translate</text><text x="160" y="88">Le chat</text><text x="255" y="88">dort.</text><text x="350" y="88">English:</text>
+          <text x="445" y="88" style="fill: var(--accent)">The cat</text><text x="540" y="88" style="fill: var(--accent)">sleeps.</text>
+          <text x="207" y="40">Prompt (understood)</text><text x="495" y="40" style="fill: var(--accent)">Generated</text>
+          <text x="320" y="178" font-size="14">each new token looks back at the whole prompt</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. No separate input stream: the prompt is the first part of the same sequence, and generated tokens attend back to it.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"A decoder-only model can't really understand its input, because it has no encoder."</strong> This is tempting because the encoder is the part that was described as "reading". But understanding the prompt comes from the stack of attention layers, not from a part named "encoder". Each layer lets later tokens gather information from earlier ones, so by the time the model starts writing, its representation of the last prompt token has absorbed the whole prompt. The cost of masking is real, but it is a difference in <em>how</em> the input is read, not a loss of the ability to read it.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Another common mix-up</span>
+      <p><strong>"So encoders are obsolete."</strong> Not so. Encoder-only models are still a natural fit for understanding tasks such as classification and named entity recognition, and encoder-decoder models are still recommended for sequence-to-sequence tasks such as translation and summarization (<a href="https://huggingface.co/learn/llm-course/chapter1/4?fw=pt">Hugging Face LLM course</a>). The claim is narrower: for general-purpose, chat-style language models, the encoder is not <em>needed</em>.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A decoder-only model is asked to summarize an article. Where does the article go?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="There is no encoder in this model to send it to.">Into a separate encoder before generation</button></li>
+        <li><button type="button" data-correct="false" data-why="Training data is fixed at training time. The article for this request must be given at run time.">Into the model's training data beforehand</button></li>
+        <li><button type="button" data-correct="true" data-why="The article is placed in the prompt, so every generated token can attend back to it.">Into the prompt, before the summary starts</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details><summary>Show the answer</summary><p>It goes in the prompt, ahead of where the summary begins.</p></details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Why the field moved this way <span class="section-time">3 min</span></h2>
+    <p>Being <em>able</em> to drop the encoder does not by itself explain why people <em>did</em>. The reasons given in the sources I read are practical, and some are judgment calls rather than proven facts:</p>
+    <ul>
+      <li><strong>One simple training signal.</strong> Predicting the next token needs only raw text, with no paired input and output examples. The web provides oceans of it. Decoder-only models are pretrained this way (<a href="https://huggingface.co/learn/llm-course/chapter1/4?fw=pt">Hugging Face LLM course</a>).</li>
+      <li><strong>One model for many tasks.</strong> GPT-3 showed that scaling a single autoregressive model improved task-agnostic few-shot performance, sometimes competitive with fine-tuned systems (<a href="https://arxiv.org/abs/2005.14165">Brown et al., 2020</a>).</li>
+      <li><strong>Simpler design.</strong> One stack instead of two, and no cross-attention to build.</li>
+    </ul>
+    <p><strong>An everyday way to hold it.</strong> Think of two ways to help someone write a reply to a letter. In the first, one person reads the letter and passes a summary to a second person, who writes the reply. That is encoder then decoder. In the second, one person has the letter on the desk and writes the reply while glancing back at the letter whenever they like. That is decoder-only. The letter is not hidden from the writer; it is simply sitting earlier on the same page. The second setup needs fewer people and fewer hand-offs, and it works well enough that most chat models use it.</p>
+    <p><strong>What about the masked cells?</strong> Look again at Figure 3. The prompt tokens cannot see each other's futures, but the tokens that matter most for the answer, the ones being written, come after everything. They see the full prompt. Some research designs let the prompt part use full two-way attention and mask only the output part, but that is a refinement, and the core point of this lesson stands without it.</p>
+    <p><strong>Linear algebra check.</strong> Masking is just a rule about a matrix: keep the lower triangle, blank out the upper triangle. If you can picture a 3&times;3 grid with a diagonal, you already understand the idea that the whole decoder-only design depends on. Later lessons will fill in how the scores in each open cell are computed.</p>
+    <aside class="note">Honest caveat: there is no settled proof that decoder-only is better at equal size and training. Treat it as the architecture that scaled well and became standard for chat models, not as a law of nature. Blog posts that claim big speed advantages are often oversimplified, so check them against papers.</aside>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Using the lower-triangle rule, count how many "looks" a decoder makes on a 4-token text, versus an encoder.</p>
+      <ol>
+        <li>Encoder: every token looks at all 4, so 4 &times; 4 = 16 cells open.</li>
+        <li>Decoder: token 1 looks at 1 token, token 2 at 2, token 3 at 3, token 4 at 4.</li>
+        <li>Add them: 1 + 2 + 3 + 4 = 10 cells open.</li>
+        <li>The other 6 cells, above the diagonal, are the "future" that masking blocks.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Start the same way for a 5-token text. (a) How many cells are open for an encoder? (b) How many for a decoder? (c) How many are masked? Then explain in one sentence why the prompt of a chat model still gets "understood" despite the masked cells.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>(a) 5 &times; 5 = 25. (b) 1 + 2 + 3 + 4 + 5 = 15. (c) 25 &minus; 15 = 10 masked. Explanation: every generated token sits after the whole prompt, so it can attend to all of it, and the layers pass the prompt's information forward to the point where writing begins.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The original transformer split work into an encoder (reads the input, all tokens see all tokens) and a decoder (writes, seeing only earlier tokens).</li>
+        <li>A decoder-only model puts the input in the prompt, ahead of the output, so the same stack reads and writes.</li>
+        <li>Causal masking blocks the future; it limits how the prompt is read but does not stop it from being understood.</li>
+        <li>Decoder-only won for chat-style models because next-token training needs only raw text and one model covers many tasks. Encoders still suit some tasks.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain to a friend why GPT can translate a sentence even though it has no encoder.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://huggingface.co/learn/llm-course/chapter1/4?fw=pt">Hugging Face LLM course, chapter 1 on how transformers work</a>. It is free, written for learners, and sorts encoder, decoder and encoder-decoder models by what each is good for.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>: the original encoder-decoder transformer.</li>
+      <li><a href="https://arxiv.org/abs/1801.10198v1">Generating Wikipedia by Summarizing Long Sequences</a>: an early decoder-only proposal.</li>
+      <li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>: GPT-3, one autoregressive model for many tasks.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> I have not verified a community link in this session, so I am not adding one. Ask your class instructor or classmates to quiz you on this topic.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper, especially the linear algebra.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

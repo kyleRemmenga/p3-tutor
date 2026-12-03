@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls; the program rebuilds the input with all earlier history on each call. Choosing a shows the belief that the model remembers by itself."
+    },
+    {
+      "id": "q2",
+      "answer": 7500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000, call 2 sends 2,000 + 500 = 2,500, call 3 sends 2,500 + 500 = 3,000. The total is 7,500. An answer of 3,000 counts only the last call, and 2,000 counts the starting context once; both miss that the whole history is resent each call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Facts that outlive a request, such as training status and bookings, are the point of saved notes. A full transcript is bulky and mostly noise, manual pages can be retrieved again when needed, and the system prompt is already fixed in the program."
+    },
+    {
+      "id": "q4",
+      "answer": "Only the few retrieved passages go into the context, and since the context is resent on every model call, far fewer tokens are sent and paid for.",
+      "accepted": [
+        "Only the relevant passages are added to the context, so each call sends fewer tokens, and the context is resent every call.",
+        "The whole manual would be resent on every call; with search only a few passages are in the context, so fewer tokens are paid for.",
+        "Fewer tokens in the context on every model call, because only the needed passages are loaded."
+      ],
+      "rationale": "Cost follows tokens, and the whole context is resent at each step, so a small retrieved passage is much cheaper than a whole manual. A correct answer also may mention that recall is better with less context."
+    },
+    {
+      "id": "q5",
+      "answer": "Summarizing a conversation that is nearing the context window limit and starting a new context window with the summary.",
+      "accepted": [
+        "When the context nears its limit, the history is summarized and a new context starts with that summary.",
+        "Summarizing the history close to the context limit and continuing with the summary in a fresh window."
+      ],
+      "rationale": "Compaction is how a long request continues past the window limit: summarize, then restart with the summary. An answer that describes saving notes to a file describes note-taking, not compaction."
+    }
+  ]
+}

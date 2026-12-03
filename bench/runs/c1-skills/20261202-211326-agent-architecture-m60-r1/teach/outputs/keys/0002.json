@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model is stateless; each call sees only the text the program sends. The earlier messages were in the re-sent history. Options a and c assume the model itself retains something; option d treats the window as storage, but it is only the limit on one call's input."
+    },
+    {
+      "id": "q2",
+      "answer": 4650,
+      "tolerance": 0,
+      "rationale": "Call 1 input = 1,000 + 100 = 1,100. Call 2 = 1,100 + 550 = 1,650. Call 3 = 1,650 + 250 = 1,900. Total = 1,100 + 1,650 + 1,900 = 4,650. An answer of 1,900 counts only the last call; 1,950 would count only new material."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The failure is in the chunk: it lacks the context that tells the search what it is about. Prepending short chunk-specific context before indexing is Anthropic's Contextual Retrieval. A bigger window, a longer prompt or the whole manual do not change which chunk the search finds, and the whole manual brings back the cost and recall problems."
+    },
+    {
+      "id": "q4",
+      "answer": "Every call would re-send and bill all 200,000 tokens, and recall of the relevant passage tends to get worse as the window fills.",
+      "accepted": [
+        "It costs more because the full text is billed on every call, and accuracy drops as the context fills with irrelevant text",
+        "Cost: all tokens are billed each call. Accuracy: context rot makes the model worse at finding the relevant part"
+      ],
+      "rationale": "Two reasons are needed: cost (input is billed on every call, so the whole manual is paid for repeatedly) and accuracy (more tokens in the window tends to reduce recall of any one passage). Fitting in the window only means it is allowed, not that it is cheap or effective."
+    },
+    {
+      "id": "q5",
+      "answer": "The model's weights do not change in use and its context is cleared between sessions, so the system must store facts (notes or records) and load them into later contexts.",
+      "accepted": [
+        "The model does not learn between conversations; the program must save notes and read them back in the next session",
+        "Models are stateless, so you need external memory such as stored notes that get loaded into the next context"
+      ],
+      "rationale": "A deployed model does not learn from conversations and each session starts with an empty history. Anything to be known later must be written to storage by the system and read back into a future context."
+    }
+  ]
+}
